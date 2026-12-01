@@ -1,7 +1,7 @@
 {
- "generated_utc": "2026-12-01T04:15:54Z",
+ "generated_utc": "2026-12-01T05:14:01Z",
  "latest": {
-  "at_utc": "2026-12-01T04:15:48Z",
+  "at_utc": "2026-12-01T05:13:55Z",
   "constituents": {
    "EU-CRI-H100": [
     {
@@ -35,7 +35,7 @@
      "weight_pct": 10.0
     },
     {
-     "price_usd": 5.003689,
+     "price_usd": 4.722444,
      "provider": "vast.ai",
      "weight_pct": 20.0
     },
@@ -87,7 +87,7 @@
      "weight_pct": 7.692308
     },
     {
-     "price_usd": 5.003689,
+     "price_usd": 4.722444,
      "provider": "vast.ai",
      "weight_pct": 15.384615
     },
@@ -151,7 +151,7 @@
      "weight_pct": 20.0
     },
     {
-     "price_usd": 2.15,
+     "price_usd": 1.85,
      "provider": "nebius",
      "weight_pct": 20.0
     },
@@ -183,7 +183,7 @@
      "weight_pct": 16.666667
     },
     {
-     "price_usd": 2.15,
+     "price_usd": 1.85,
      "provider": "nebius",
      "weight_pct": 16.666667
     },
@@ -223,21 +223,21 @@
   },
   "origin": "intraday",
   "source_age_minutes": {
-   "azure_retail": 305,
-   "civo": 306,
-   "coreweave": 666,
-   "digitalocean": 306,
+   "azure_retail": 363,
+   "civo": 0,
+   "coreweave": 724,
+   "digitalocean": 0,
    "gpuhunt": 0,
    "hyperstack": 0,
-   "lambda_pricing": 306,
-   "latitude": 306,
-   "ovh": 306,
+   "lambda_pricing": 0,
+   "latitude": 0,
+   "ovh": 0,
    "runpod": 0,
-   "scaleway": 306,
-   "seeweb": 306,
+   "scaleway": 0,
+   "seeweb": 0,
    "static_yaml": 0,
    "vast_ai": 0,
-   "voltagepark": 306
+   "voltagepark": 0
   },
   "sources_missing": [
    "crusoe",
@@ -246,7 +246,7 @@
   "values": {
    "EU-CRI-A100": {
     "flags": "insufficient_sources",
-    "n_sources": 4,
+    "n_sources": 3,
     "value_eur": null,
     "value_usd": null
    },
@@ -1846,10 +1846,10 @@
   "civo": {
    "consecutive_failures": 0,
    "last_error": null,
-   "last_ok_utc": "2026-11-30T23:09:23Z"
+   "last_ok_utc": "2026-12-01T05:13:50Z"
   },
   "coreweave": {
-   "consecutive_failures": 1,
+   "consecutive_failures": 2,
    "last_error": "RuntimeError: coreweave: section heading '<h2 data-heading-class=\"\" class=\"heading-32-20\">On-demand GPU instances</h2>' appears 0x (need exactly 1) -- page reshaped; refusing to guess section bounds (the CPU tables below reuse the same row markup, and a JSON-LD block can repeat the heading text as d",
    "last_ok_utc": "2026-11-30T17:09:06Z"
   },
@@ -1861,52 +1861,52 @@
   "digitalocean": {
    "consecutive_failures": 0,
    "last_error": null,
-   "last_ok_utc": "2026-11-30T23:09:20Z"
+   "last_ok_utc": "2026-12-01T05:13:50Z"
   },
   "gpuhunt": {
    "consecutive_failures": 0,
    "last_error": null,
-   "last_ok_utc": "2026-12-01T04:15:41Z"
+   "last_ok_utc": "2026-12-01T05:13:48Z"
   },
   "hyperstack": {
    "consecutive_failures": 0,
    "last_error": null,
-   "last_ok_utc": "2026-12-01T04:15:41Z"
+   "last_ok_utc": "2026-12-01T05:13:51Z"
   },
   "lambda_pricing": {
    "consecutive_failures": 0,
    "last_error": null,
-   "last_ok_utc": "2026-11-30T23:09:27Z"
+   "last_ok_utc": "2026-12-01T05:13:50Z"
   },
   "latitude": {
    "consecutive_failures": 0,
    "last_error": null,
-   "last_ok_utc": "2026-11-30T23:09:26Z"
+   "last_ok_utc": "2026-12-01T05:13:50Z"
   },
   "ovh": {
    "consecutive_failures": 0,
    "last_error": null,
-   "last_ok_utc": "2026-11-30T23:09:27Z"
+   "last_ok_utc": "2026-12-01T05:13:53Z"
   },
   "runpod": {
    "consecutive_failures": 0,
    "last_error": null,
-   "last_ok_utc": "2026-12-01T04:15:40Z"
+   "last_ok_utc": "2026-12-01T05:13:48Z"
   },
   "scaleway": {
    "consecutive_failures": 0,
    "last_error": null,
-   "last_ok_utc": "2026-11-30T23:09:26Z"
+   "last_ok_utc": "2026-12-01T05:13:49Z"
   },
   "seeweb": {
    "consecutive_failures": 0,
    "last_error": null,
-   "last_ok_utc": "2026-11-30T23:09:21Z"
+   "last_ok_utc": "2026-12-01T05:13:48Z"
   },
   "static_yaml": {
    "consecutive_failures": 0,
    "last_error": null,
-   "last_ok_utc": "2026-12-01T04:15:39Z"
+   "last_ok_utc": "2026-12-01T05:13:47Z"
   },
   "together": {
    "consecutive_failures": 3,
@@ -1916,12 +1916,12 @@
   "vast_ai": {
    "consecutive_failures": 0,
    "last_error": null,
-   "last_ok_utc": "2026-12-01T04:15:48Z"
+   "last_ok_utc": "2026-12-01T05:13:55Z"
   },
   "voltagepark": {
    "consecutive_failures": 0,
    "last_error": null,
-   "last_ok_utc": "2026-11-30T23:09:24Z"
+   "last_ok_utc": "2026-12-01T05:13:50Z"
   }
  },
  "store_problems": {}
