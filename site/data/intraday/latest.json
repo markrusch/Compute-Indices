@@ -1,7 +1,7 @@
 {
- "generated_utc": "2026-12-02T08:16:51Z",
+ "generated_utc": "2026-12-02T09:14:27Z",
  "latest": {
-  "at_utc": "2026-12-02T08:16:45Z",
+  "at_utc": "2026-12-02T09:14:19Z",
   "constituents": {
    "EU-CRI-H100": [
     {
@@ -121,7 +121,7 @@
    ],
    "EU-CRI-H100-SPOT": [
     {
-     "price_usd": 3.692788,
+     "price_usd": 3.661025,
      "provider": "aws",
      "weight_pct": 20.0
     },
@@ -136,7 +136,7 @@
      "weight_pct": 20.0
     },
     {
-     "price_usd": 0.87,
+     "price_usd": 0.89,
      "provider": "nebius",
      "weight_pct": 20.0
     },
@@ -163,7 +163,7 @@
      "weight_pct": 20.0
     },
     {
-     "price_usd": 0.87,
+     "price_usd": 0.89,
      "provider": "nebius",
      "weight_pct": 20.0
     },
@@ -176,19 +176,19 @@
   },
   "origin": "intraday",
   "source_age_minutes": {
-   "azure_retail": 543,
-   "civo": 183,
-   "digitalocean": 183,
+   "azure_retail": 601,
+   "civo": 241,
+   "digitalocean": 241,
    "gpuhunt": 0,
-   "lambda_pricing": 183,
-   "latitude": 183,
-   "ovh": 183,
+   "lambda_pricing": 241,
+   "latitude": 241,
+   "ovh": 241,
    "runpod": 0,
-   "scaleway": 183,
-   "seeweb": 183,
+   "scaleway": 241,
+   "seeweb": 241,
    "static_yaml": 0,
    "vast_ai": 0,
-   "voltagepark": 183
+   "voltagepark": 241
   },
   "sources_missing": [
    "coreweave",
@@ -616,9 +616,9 @@
    {
     "date": "2026-12-02",
     "fixing_usd": null,
-    "n_points": 1,
-    "reason": "1 published value(s) in the window, 2 required",
-    "value_usd": null
+    "n_points": 2,
+    "reason": null,
+    "value_usd": 4.41
    },
    {
     "date": "2026-12-01",
@@ -723,9 +723,9 @@
    {
     "date": "2026-12-02",
     "fixing_usd": null,
-    "n_points": 1,
-    "reason": "1 published value(s) in the window, 2 required",
-    "value_usd": null
+    "n_points": 2,
+    "reason": null,
+    "value_usd": 4.39
    },
    {
     "date": "2026-12-01",
@@ -1044,9 +1044,9 @@
    {
     "date": "2026-12-02",
     "fixing_usd": null,
-    "n_points": 1,
-    "reason": "1 published value(s) in the window, 2 required",
-    "value_usd": null
+    "n_points": 2,
+    "reason": null,
+    "value_usd": 4.41
    },
    {
     "date": "2026-12-01",
@@ -1258,9 +1258,9 @@
    {
     "date": "2026-12-02",
     "fixing_usd": null,
-    "n_points": 1,
-    "reason": "1 published value(s) in the window, 2 required",
-    "value_usd": null
+    "n_points": 2,
+    "reason": null,
+    "value_usd": 2.755
    },
    {
     "date": "2026-12-01",
@@ -1365,9 +1365,9 @@
    {
     "date": "2026-12-02",
     "fixing_usd": null,
-    "n_points": 1,
-    "reason": "1 published value(s) in the window, 2 required",
-    "value_usd": null
+    "n_points": 2,
+    "reason": null,
+    "value_usd": 2.754
    },
    {
     "date": "2026-12-01",
@@ -1819,10 +1819,10 @@
   "gpuhunt": {
    "consecutive_failures": 0,
    "last_error": null,
-   "last_ok_utc": "2026-12-02T08:16:38Z"
+   "last_ok_utc": "2026-12-02T09:14:12Z"
   },
   "hyperstack": {
-   "consecutive_failures": 2,
+   "consecutive_failures": 3,
    "last_error": "RuntimeError: hyperstack: on-demand table header anchor 'On-Demand|GPU|Pricing|GPU|Model|VRAM|(GB)|Max|pCPUs|per|GPU|Max|RAM|(GB)|per|GPU|Pricing|Per|Hour' missing -- page reshaped; refusing to guess section bounds",
    "last_ok_utc": "2026-12-02T05:13:09Z"
   },
@@ -1844,7 +1844,7 @@
   "runpod": {
    "consecutive_failures": 0,
    "last_error": null,
-   "last_ok_utc": "2026-12-02T08:16:37Z"
+   "last_ok_utc": "2026-12-02T09:14:12Z"
   },
   "scaleway": {
    "consecutive_failures": 0,
@@ -1859,7 +1859,7 @@
   "static_yaml": {
    "consecutive_failures": 0,
    "last_error": null,
-   "last_ok_utc": "2026-12-02T08:16:36Z"
+   "last_ok_utc": "2026-12-02T09:14:11Z"
   },
   "together": {
    "consecutive_failures": 3,
@@ -1869,7 +1869,7 @@
   "vast_ai": {
    "consecutive_failures": 0,
    "last_error": null,
-   "last_ok_utc": "2026-12-02T08:16:44Z"
+   "last_ok_utc": "2026-12-02T09:14:19Z"
   },
   "voltagepark": {
    "consecutive_failures": 0,
