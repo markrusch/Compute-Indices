@@ -1,7 +1,7 @@
 {
- "generated_utc": "2026-12-03T22:11:31Z",
+ "generated_utc": "2026-12-03T23:14:26Z",
  "latest": {
-  "at_utc": "2026-12-03T22:11:24Z",
+  "at_utc": "2026-12-03T23:14:17Z",
   "constituents": {
    "EU-CRI-H100": [
     {
@@ -35,7 +35,7 @@
      "weight_pct": 10.0
     },
     {
-     "price_usd": 4.437889,
+     "price_usd": 3.913111,
      "provider": "vast.ai",
      "weight_pct": 20.0
     },
@@ -82,7 +82,7 @@
      "weight_pct": 8.333333
     },
     {
-     "price_usd": 4.437889,
+     "price_usd": 3.913111,
      "provider": "vast.ai",
      "weight_pct": 16.666667
     },
@@ -146,7 +146,7 @@
      "weight_pct": 20.0
     },
     {
-     "price_usd": 1.2,
+     "price_usd": 0.9,
      "provider": "nebius",
      "weight_pct": 20.0
     },
@@ -173,7 +173,7 @@
      "weight_pct": 20.0
     },
     {
-     "price_usd": 1.2,
+     "price_usd": 0.9,
      "provider": "nebius",
      "weight_pct": 20.0
     },
@@ -186,19 +186,19 @@
   },
   "origin": "intraday",
   "source_age_minutes": {
-   "azure_retail": 647,
-   "civo": 299,
-   "digitalocean": 299,
-   "gpuhunt": 0,
-   "lambda_pricing": 299,
-   "latitude": 299,
-   "ovh": 299,
-   "runpod": 0,
-   "scaleway": 299,
-   "seeweb": 647,
-   "static_yaml": 0,
-   "vast_ai": 0,
-   "voltagepark": 299
+   "azure_retail": 0,
+   "civo": 1,
+   "digitalocean": 1,
+   "gpuhunt": 1,
+   "lambda_pricing": 1,
+   "latitude": 1,
+   "ovh": 1,
+   "runpod": 1,
+   "scaleway": 1,
+   "seeweb": 1,
+   "static_yaml": 1,
+   "vast_ai": 1,
+   "voltagepark": 1
   },
   "sources_missing": [
    "coreweave",
@@ -209,7 +209,7 @@
   "values": {
    "EU-CRI-A100": {
     "flags": "insufficient_sources",
-    "n_sources": 3,
+    "n_sources": 4,
     "value_eur": null,
     "value_usd": null
    },
@@ -228,14 +228,14 @@
    "EU-CRI-H100": {
     "flags": "",
     "n_sources": 8,
-    "value_eur": 4.06227,
-    "value_usd": 4.41
+    "value_eur": 4.043847,
+    "value_usd": 4.39
    },
    "EU-CRI-H100-GLOBAL": {
     "flags": "",
     "n_sources": 10,
-    "value_eur": 4.043847,
-    "value_usd": 4.39
+    "value_eur": 3.604561,
+    "value_usd": 3.913111
    },
    "EU-CRI-H100-HS": {
     "flags": "insufficient_sources",
@@ -1804,12 +1804,12 @@
   "azure_retail": {
    "consecutive_failures": 0,
    "last_error": null,
-   "last_ok_utc": "2026-12-03T11:23:27Z"
+   "last_ok_utc": "2026-12-03T23:14:17Z"
   },
   "civo": {
    "consecutive_failures": 0,
    "last_error": null,
-   "last_ok_utc": "2026-12-03T17:12:06Z"
+   "last_ok_utc": "2026-12-03T23:13:03Z"
   },
   "coreweave": {
    "consecutive_failures": 3,
@@ -1824,12 +1824,12 @@
   "digitalocean": {
    "consecutive_failures": 0,
    "last_error": null,
-   "last_ok_utc": "2026-12-03T17:12:07Z"
+   "last_ok_utc": "2026-12-03T23:13:04Z"
   },
   "gpuhunt": {
    "consecutive_failures": 0,
    "last_error": null,
-   "last_ok_utc": "2026-12-03T22:11:19Z"
+   "last_ok_utc": "2026-12-03T23:13:01Z"
   },
   "hyperstack": {
    "consecutive_failures": 6,
@@ -1839,37 +1839,37 @@
   "lambda_pricing": {
    "consecutive_failures": 0,
    "last_error": null,
-   "last_ok_utc": "2026-12-03T17:12:08Z"
+   "last_ok_utc": "2026-12-03T23:12:59Z"
   },
   "latitude": {
    "consecutive_failures": 0,
    "last_error": null,
-   "last_ok_utc": "2026-12-03T17:12:07Z"
+   "last_ok_utc": "2026-12-03T23:13:04Z"
   },
   "ovh": {
    "consecutive_failures": 0,
    "last_error": null,
-   "last_ok_utc": "2026-12-03T17:12:11Z"
+   "last_ok_utc": "2026-12-03T23:13:10Z"
   },
   "runpod": {
    "consecutive_failures": 0,
    "last_error": null,
-   "last_ok_utc": "2026-12-03T22:11:18Z"
+   "last_ok_utc": "2026-12-03T23:13:00Z"
   },
   "scaleway": {
    "consecutive_failures": 0,
    "last_error": null,
-   "last_ok_utc": "2026-12-03T17:12:03Z"
+   "last_ok_utc": "2026-12-03T23:13:07Z"
   },
   "seeweb": {
-   "consecutive_failures": 1,
-   "last_error": "ConnectTimeout: HTTPSConnectionPool(host='www.seeweb.it', port=443): Max retries exceeded with url: /en/products/cloud-server-gpu (Caused by ConnectTimeoutError(<HTTPSConnection(host='www.seeweb.it', port=443) at 0x7f6833ad5910>, 'Connection to www.seeweb.it timed out. (connect timeout=30)'))",
-   "last_ok_utc": "2026-12-03T11:23:27Z"
+   "consecutive_failures": 0,
+   "last_error": null,
+   "last_ok_utc": "2026-12-03T23:13:01Z"
   },
   "static_yaml": {
    "consecutive_failures": 0,
    "last_error": null,
-   "last_ok_utc": "2026-12-03T22:11:17Z"
+   "last_ok_utc": "2026-12-03T23:12:59Z"
   },
   "together": {
    "consecutive_failures": 3,
@@ -1879,12 +1879,12 @@
   "vast_ai": {
    "consecutive_failures": 0,
    "last_error": null,
-   "last_ok_utc": "2026-12-03T22:11:24Z"
+   "last_ok_utc": "2026-12-03T23:13:07Z"
   },
   "voltagepark": {
    "consecutive_failures": 0,
    "last_error": null,
-   "last_ok_utc": "2026-12-03T17:12:07Z"
+   "last_ok_utc": "2026-12-03T23:13:04Z"
   }
  },
  "store_problems": {}
