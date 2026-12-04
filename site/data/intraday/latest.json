@@ -1,7 +1,7 @@
 {
- "generated_utc": "2026-12-04T21:09:06Z",
+ "generated_utc": "2026-12-04T22:08:18Z",
  "latest": {
-  "at_utc": "2026-12-04T21:08:56Z",
+  "at_utc": "2026-12-04T22:08:09Z",
   "constituents": {
    "EU-CRI-H100": [
     {
@@ -35,7 +35,7 @@
      "weight_pct": 10.0
     },
     {
-     "price_usd": 4.201022,
+     "price_usd": 4.602356,
      "provider": "vast.ai",
      "weight_pct": 20.0
     },
@@ -82,7 +82,7 @@
      "weight_pct": 8.333333
     },
     {
-     "price_usd": 4.201022,
+     "price_usd": 4.602356,
      "provider": "vast.ai",
      "weight_pct": 16.666667
     },
@@ -186,19 +186,19 @@
   },
   "origin": "intraday",
   "source_age_minutes": {
-   "azure_retail": 592,
-   "civo": 239,
-   "digitalocean": 239,
+   "azure_retail": 651,
+   "civo": 298,
+   "digitalocean": 298,
    "gpuhunt": 0,
-   "lambda_pricing": 239,
-   "latitude": 239,
-   "ovh": 239,
+   "lambda_pricing": 298,
+   "latitude": 298,
+   "ovh": 298,
    "runpod": 0,
-   "scaleway": 239,
-   "seeweb": 239,
+   "scaleway": 298,
+   "seeweb": 298,
    "static_yaml": 0,
    "vast_ai": 0,
-   "voltagepark": 239
+   "voltagepark": 298
   },
   "sources_missing": [
    "coreweave",
@@ -209,7 +209,7 @@
   "values": {
    "EU-CRI-A100": {
     "flags": "insufficient_sources",
-    "n_sources": 4,
+    "n_sources": 3,
     "value_eur": null,
     "value_usd": null
    },
@@ -228,8 +228,8 @@
    "EU-CRI-H100": {
     "flags": "",
     "n_sources": 8,
-    "value_eur": 4.054678,
-    "value_usd": 4.39
+    "value_eur": 4.07315,
+    "value_usd": 4.41
    },
    "EU-CRI-H100-GLOBAL": {
     "flags": "",
@@ -1829,10 +1829,10 @@
   "gpuhunt": {
    "consecutive_failures": 0,
    "last_error": null,
-   "last_ok_utc": "2026-12-04T21:08:50Z"
+   "last_ok_utc": "2026-12-04T22:08:03Z"
   },
   "hyperstack": {
-   "consecutive_failures": 5,
+   "consecutive_failures": 4,
    "last_error": "RuntimeError: hyperstack: on-demand table header anchor 'On-Demand|GPU|Pricing|GPU|Model|VRAM|(GB)|Max|pCPUs|per|GPU|Max|RAM|(GB)|per|GPU|Pricing|Per|Hour' missing -- page reshaped; refusing to guess section bounds",
    "last_ok_utc": null
   },
@@ -1854,7 +1854,7 @@
   "runpod": {
    "consecutive_failures": 0,
    "last_error": null,
-   "last_ok_utc": "2026-12-04T21:08:50Z"
+   "last_ok_utc": "2026-12-04T22:08:02Z"
   },
   "scaleway": {
    "consecutive_failures": 0,
@@ -1869,7 +1869,7 @@
   "static_yaml": {
    "consecutive_failures": 0,
    "last_error": null,
-   "last_ok_utc": "2026-12-04T21:08:49Z"
+   "last_ok_utc": "2026-12-04T22:08:01Z"
   },
   "together": {
    "consecutive_failures": 3,
@@ -1879,7 +1879,7 @@
   "vast_ai": {
    "consecutive_failures": 0,
    "last_error": null,
-   "last_ok_utc": "2026-12-04T21:08:56Z"
+   "last_ok_utc": "2026-12-04T22:08:09Z"
   },
   "voltagepark": {
    "consecutive_failures": 0,
