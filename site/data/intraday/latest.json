@@ -1,7 +1,7 @@
 {
- "generated_utc": "2026-12-04T18:12:13Z",
+ "generated_utc": "2026-12-04T19:07:55Z",
  "latest": {
-  "at_utc": "2026-12-04T18:12:07Z",
+  "at_utc": "2026-12-04T19:07:49Z",
   "constituents": {
    "EU-CRI-H100": [
     {
@@ -176,19 +176,19 @@
   },
   "origin": "intraday",
   "source_age_minutes": {
-   "azure_retail": 415,
-   "civo": 62,
-   "digitalocean": 62,
+   "azure_retail": 471,
+   "civo": 118,
+   "digitalocean": 118,
    "gpuhunt": 0,
-   "lambda_pricing": 62,
-   "latitude": 62,
-   "ovh": 62,
+   "lambda_pricing": 118,
+   "latitude": 118,
+   "ovh": 118,
    "runpod": 0,
-   "scaleway": 62,
-   "seeweb": 62,
+   "scaleway": 118,
+   "seeweb": 118,
    "static_yaml": 0,
    "vast_ai": 0,
-   "voltagepark": 62
+   "voltagepark": 118
   },
   "sources_missing": [
    "coreweave",
@@ -277,7 +277,7 @@
    },
    "EU-CRI-H200": {
     "flags": "insufficient_sources",
-    "n_sources": 3,
+    "n_sources": 4,
     "value_eur": null,
     "value_usd": null
    }
@@ -1819,10 +1819,10 @@
   "gpuhunt": {
    "consecutive_failures": 0,
    "last_error": null,
-   "last_ok_utc": "2026-12-04T18:12:00Z"
+   "last_ok_utc": "2026-12-04T19:07:42Z"
   },
   "hyperstack": {
-   "consecutive_failures": 4,
+   "consecutive_failures": 5,
    "last_error": "RuntimeError: hyperstack: on-demand table header anchor 'On-Demand|GPU|Pricing|GPU|Model|VRAM|(GB)|Max|pCPUs|per|GPU|Max|RAM|(GB)|per|GPU|Pricing|Per|Hour' missing -- page reshaped; refusing to guess section bounds",
    "last_ok_utc": null
   },
@@ -1844,7 +1844,7 @@
   "runpod": {
    "consecutive_failures": 0,
    "last_error": null,
-   "last_ok_utc": "2026-12-04T18:11:59Z"
+   "last_ok_utc": "2026-12-04T19:07:41Z"
   },
   "scaleway": {
    "consecutive_failures": 0,
@@ -1859,7 +1859,7 @@
   "static_yaml": {
    "consecutive_failures": 0,
    "last_error": null,
-   "last_ok_utc": "2026-12-04T18:11:59Z"
+   "last_ok_utc": "2026-12-04T19:07:40Z"
   },
   "together": {
    "consecutive_failures": 3,
@@ -1869,7 +1869,7 @@
   "vast_ai": {
    "consecutive_failures": 0,
    "last_error": null,
-   "last_ok_utc": "2026-12-04T18:12:07Z"
+   "last_ok_utc": "2026-12-04T19:07:49Z"
   },
   "voltagepark": {
    "consecutive_failures": 0,
