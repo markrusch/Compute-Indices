@@ -1,100 +1,90 @@
 {
- "generated_utc": "2026-12-04T11:09:41Z",
+ "generated_utc": "2026-12-04T12:14:15Z",
  "latest": {
-  "at_utc": "2026-12-04T10:10:08Z",
+  "at_utc": "2026-12-04T12:14:09Z",
   "constituents": {
    "EU-CRI-H100": [
     {
      "price_usd": 4.41,
      "provider": "digitalocean",
-     "weight_pct": 10.0
+     "weight_pct": 12.5
     },
     {
      "price_usd": 4.59,
      "provider": "lambdalabs",
-     "weight_pct": 10.0
+     "weight_pct": 12.5
     },
     {
      "price_usd": 4.5,
      "provider": "nebius",
-     "weight_pct": 10.0
+     "weight_pct": 12.5
     },
     {
      "price_usd": 4.39,
      "provider": "runpod",
-     "weight_pct": 20.0
+     "weight_pct": 25.0
     },
     {
-     "price_usd": 3.43739,
+     "price_usd": 3.428207,
      "provider": "scaleway",
-     "weight_pct": 10.0
+     "weight_pct": 12.5
     },
     {
-     "price_usd": 2.051784,
+     "price_usd": 2.046303,
      "provider": "seeweb",
-     "weight_pct": 10.0
-    },
-    {
-     "price_usd": 4.762444,
-     "provider": "vast.ai",
-     "weight_pct": 20.0
+     "weight_pct": 12.5
     },
     {
      "price_usd": 5.5625,
      "provider": "verda",
-     "weight_pct": 10.0
+     "weight_pct": 12.5
     }
    ],
    "EU-CRI-H100-GLOBAL": [
     {
      "price_usd": 2.99,
      "provider": "civo",
-     "weight_pct": 8.333333
+     "weight_pct": 10.0
     },
     {
      "price_usd": 4.41,
      "provider": "digitalocean",
-     "weight_pct": 8.333333
+     "weight_pct": 10.0
     },
     {
      "price_usd": 4.59,
      "provider": "lambdalabs",
-     "weight_pct": 8.333333
+     "weight_pct": 10.0
     },
     {
      "price_usd": 4.5,
      "provider": "nebius",
-     "weight_pct": 8.333333
+     "weight_pct": 10.0
     },
     {
      "price_usd": 4.39,
      "provider": "runpod",
-     "weight_pct": 16.666667
+     "weight_pct": 20.0
     },
     {
-     "price_usd": 3.43739,
+     "price_usd": 3.428207,
      "provider": "scaleway",
-     "weight_pct": 8.333333
+     "weight_pct": 10.0
     },
     {
-     "price_usd": 2.051784,
+     "price_usd": 2.046303,
      "provider": "seeweb",
-     "weight_pct": 8.333333
-    },
-    {
-     "price_usd": 4.762444,
-     "provider": "vast.ai",
-     "weight_pct": 16.666667
+     "weight_pct": 10.0
     },
     {
      "price_usd": 5.5625,
      "provider": "verda",
-     "weight_pct": 8.333333
+     "weight_pct": 10.0
     },
     {
      "price_usd": 1.99,
      "provider": "voltagepark",
-     "weight_pct": 8.333333
+     "weight_pct": 10.0
     }
    ],
    "EU-CRI-H100-NC": [
@@ -114,12 +104,12 @@
      "weight_pct": 16.666667
     },
     {
-     "price_usd": 3.43739,
+     "price_usd": 3.428207,
      "provider": "scaleway",
      "weight_pct": 16.666667
     },
     {
-     "price_usd": 2.051784,
+     "price_usd": 2.046303,
      "provider": "seeweb",
      "weight_pct": 16.666667
     },
@@ -146,7 +136,7 @@
      "weight_pct": 20.0
     },
     {
-     "price_usd": 0.79,
+     "price_usd": 0.87,
      "provider": "nebius",
      "weight_pct": 20.0
     },
@@ -173,7 +163,7 @@
      "weight_pct": 20.0
     },
     {
-     "price_usd": 0.79,
+     "price_usd": 0.87,
      "provider": "nebius",
      "weight_pct": 20.0
     },
@@ -186,19 +176,19 @@
   },
   "origin": "intraday",
   "source_age_minutes": {
-   "azure_retail": 655,
-   "civo": 299,
-   "digitalocean": 300,
+   "azure_retail": 57,
+   "civo": 57,
+   "digitalocean": 57,
    "gpuhunt": 0,
-   "lambda_pricing": 299,
-   "latitude": 299,
-   "ovh": 299,
+   "lambda_pricing": 57,
+   "latitude": 57,
+   "ovh": 57,
    "runpod": 0,
-   "scaleway": 300,
-   "seeweb": 300,
+   "scaleway": 59,
+   "seeweb": 57,
    "static_yaml": 0,
    "vast_ai": 0,
-   "voltagepark": 300
+   "voltagepark": 57
   },
   "sources_missing": [
    "coreweave",
@@ -227,14 +217,14 @@
    },
    "EU-CRI-H100": {
     "flags": "",
-    "n_sources": 8,
-    "value_eur": 4.06227,
+    "n_sources": 7,
+    "value_eur": 4.07315,
     "value_usd": 4.41
    },
    "EU-CRI-H100-GLOBAL": {
     "flags": "",
-    "n_sources": 10,
-    "value_eur": 4.043847,
+    "n_sources": 9,
+    "value_eur": 4.054678,
     "value_usd": 4.39
    },
    "EU-CRI-H100-HS": {
@@ -245,14 +235,14 @@
    },
    "EU-CRI-H100-MKT": {
     "flags": "insufficient_sources",
-    "n_sources": 2,
+    "n_sources": 1,
     "value_eur": null,
     "value_usd": null
    },
    "EU-CRI-H100-NC": {
     "flags": "no_executable_input",
     "n_sources": 6,
-    "value_eur": 4.06227,
+    "value_eur": 4.07315,
     "value_usd": 4.41
    },
    "EU-CRI-H100-PCIE": {
@@ -264,13 +254,13 @@
    "EU-CRI-H100-SPOT": {
     "flags": "no_executable_input",
     "n_sources": 5,
-    "value_eur": 2.563099,
+    "value_eur": 2.569964,
     "value_usd": 2.7825
    },
    "EU-CRI-H100-SPOT-GLOBAL": {
     "flags": "no_executable_input",
     "n_sources": 5,
-    "value_eur": 2.561947,
+    "value_eur": 2.568809,
     "value_usd": 2.78125
    },
    "EU-CRI-H100-SPOT-US": {
@@ -287,7 +277,7 @@
    },
    "EU-CRI-H200": {
     "flags": "insufficient_sources",
-    "n_sources": 3,
+    "n_sources": 4,
     "value_eur": null,
     "value_usd": null
    }
@@ -625,7 +615,7 @@
   "EU-CRI-H100": [
    {
     "date": "2026-12-04",
-    "fixing_usd": null,
+    "fixing_usd": 4.39,
     "n_points": 3,
     "reason": null,
     "value_usd": 4.41
@@ -732,7 +722,7 @@
   "EU-CRI-H100-GLOBAL": [
    {
     "date": "2026-12-04",
-    "fixing_usd": null,
+    "fixing_usd": 4.201022,
     "n_points": 3,
     "reason": null,
     "value_usd": 4.39
@@ -1053,7 +1043,7 @@
   "EU-CRI-H100-NC": [
    {
     "date": "2026-12-04",
-    "fixing_usd": null,
+    "fixing_usd": 4.41,
     "n_points": 3,
     "reason": null,
     "value_usd": 4.41
@@ -1267,7 +1257,7 @@
   "EU-CRI-H100-SPOT": [
    {
     "date": "2026-12-04",
-    "fixing_usd": null,
+    "fixing_usd": 2.7825,
     "n_points": 3,
     "reason": null,
     "value_usd": 2.7825
@@ -1374,7 +1364,7 @@
   "EU-CRI-H100-SPOT-GLOBAL": [
    {
     "date": "2026-12-04",
-    "fixing_usd": null,
+    "fixing_usd": 2.78125,
     "n_points": 3,
     "reason": null,
     "value_usd": 2.78125
@@ -1804,87 +1794,87 @@
   "azure_retail": {
    "consecutive_failures": 0,
    "last_error": null,
-   "last_ok_utc": "2026-12-03T23:14:17Z"
+   "last_ok_utc": "2026-12-04T11:16:32Z"
   },
   "civo": {
    "consecutive_failures": 0,
    "last_error": null,
-   "last_ok_utc": "2026-12-04T05:10:09Z"
+   "last_ok_utc": "2026-12-04T11:16:39Z"
   },
   "coreweave": {
-   "consecutive_failures": 3,
+   "consecutive_failures": 4,
    "last_error": "RuntimeError: coreweave: section heading '<h2 data-heading-class=\"\" class=\"heading-32-20\">On-demand GPU instances</h2>' appears 0x (need exactly 1) -- page reshaped; refusing to guess section bounds (the CPU tables below reuse the same row markup, and a JSON-LD block can repeat the heading text as data, not markup)",
    "last_ok_utc": null
   },
   "crusoe": {
-   "consecutive_failures": 3,
+   "consecutive_failures": 4,
    "last_error": "RuntimeError: crusoe: identity pin '<div class=\"pricing-heading is-d\">GPU model</div><div class=' found 0x page-wide (need exactly 1) -- page restructured or a lookalike section appeared; refusing to extract",
    "last_ok_utc": null
   },
   "digitalocean": {
    "consecutive_failures": 0,
    "last_error": null,
-   "last_ok_utc": "2026-12-04T05:10:08Z"
+   "last_ok_utc": "2026-12-04T11:16:40Z"
   },
   "gpuhunt": {
    "consecutive_failures": 0,
    "last_error": null,
-   "last_ok_utc": "2026-12-04T10:10:00Z"
+   "last_ok_utc": "2026-12-04T12:14:03Z"
   },
   "hyperstack": {
-   "consecutive_failures": 4,
+   "consecutive_failures": 5,
    "last_error": "RuntimeError: hyperstack: on-demand table header anchor 'On-Demand|GPU|Pricing|GPU|Model|VRAM|(GB)|Max|pCPUs|per|GPU|Max|RAM|(GB)|per|GPU|Pricing|Per|Hour' missing -- page reshaped; refusing to guess section bounds",
    "last_ok_utc": null
   },
   "lambda_pricing": {
    "consecutive_failures": 0,
    "last_error": null,
-   "last_ok_utc": "2026-12-04T05:10:09Z"
+   "last_ok_utc": "2026-12-04T11:16:41Z"
   },
   "latitude": {
    "consecutive_failures": 0,
    "last_error": null,
-   "last_ok_utc": "2026-12-04T05:10:09Z"
+   "last_ok_utc": "2026-12-04T11:16:40Z"
   },
   "ovh": {
    "consecutive_failures": 0,
    "last_error": null,
-   "last_ok_utc": "2026-12-04T05:10:16Z"
+   "last_ok_utc": "2026-12-04T11:16:37Z"
   },
   "runpod": {
    "consecutive_failures": 0,
    "last_error": null,
-   "last_ok_utc": "2026-12-04T10:09:59Z"
+   "last_ok_utc": "2026-12-04T12:14:02Z"
   },
   "scaleway": {
    "consecutive_failures": 0,
    "last_error": null,
-   "last_ok_utc": "2026-12-04T05:10:08Z"
+   "last_ok_utc": "2026-12-04T11:14:27Z"
   },
   "seeweb": {
    "consecutive_failures": 0,
    "last_error": null,
-   "last_ok_utc": "2026-12-04T05:10:06Z"
+   "last_ok_utc": "2026-12-04T11:16:32Z"
   },
   "static_yaml": {
    "consecutive_failures": 0,
    "last_error": null,
-   "last_ok_utc": "2026-12-04T10:09:59Z"
+   "last_ok_utc": "2026-12-04T12:14:02Z"
   },
   "together": {
-   "consecutive_failures": 3,
+   "consecutive_failures": 4,
    "last_error": "RuntimeError: together: no HGX H100 on-demand price in the table",
    "last_ok_utc": null
   },
   "vast_ai": {
    "consecutive_failures": 0,
    "last_error": null,
-   "last_ok_utc": "2026-12-04T10:10:08Z"
+   "last_ok_utc": "2026-12-04T12:14:09Z"
   },
   "voltagepark": {
    "consecutive_failures": 0,
    "last_error": null,
-   "last_ok_utc": "2026-12-04T05:10:08Z"
+   "last_ok_utc": "2026-12-04T11:16:40Z"
   }
  },
  "store_problems": {}
