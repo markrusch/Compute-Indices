@@ -1,12 +1,12 @@
 {
- "generated_utc": "2026-12-04T11:09:41Z",
+ "generated_utc": "2026-12-04T11:17:11Z",
  "note": "Values with status 'indicative' predate the spot series (v0.11.0, effective 2026-10-06) and are replayed, never published as prints. Volatility: standard deviation of daily log changes (spread: of daily USD changes), per day and annualised by sqrt(365); never across a gap.",
  "regions": {
   "eu": {
    "latest": {
-    "breakeven_overhead_pct": 59.35,
-    "date": "2026-12-03",
-    "discount_pct": 37.24,
+    "breakeven_overhead_pct": 57.77,
+    "date": "2026-12-04",
+    "discount_pct": 36.62,
     "on_demand": {
      "flags": "",
      "n_sources": 8,
@@ -17,25 +17,25 @@
      "flags": "no_executable_input",
      "n_sources": 5,
      "status": "print",
-     "value_usd": 2.755
+     "value_usd": 2.7825
     },
     "spread": {
      "flags": "",
      "n_sources": 2,
      "status": "print",
-     "value_usd": 1.635
+     "value_usd": 1.6075
     }
    },
    "outside_index": [
     {
-     "median_usd": 3.035625,
-     "offers": 6,
+     "median_usd": 3.195375,
+     "offers": 7,
      "provider": "azure",
      "tier": "interruptible",
      "why": "Low Priority, a retired product"
     },
     {
-     "median_usd": 0.653333,
+     "median_usd": 0.653334,
      "offers": 1,
      "provider": "vast.ai",
      "tier": "interruptible",
@@ -44,12 +44,12 @@
    ],
    "segments": [
     {
-     "median_spot_usd": 3.687006,
+     "median_spot_usd": 3.58625,
      "segment": "hyperscaler",
      "sellers": 3
     },
     {
-     "median_spot_usd": 1.827,
+     "median_spot_usd": 1.82575,
      "segment": "neocloud",
      "sellers": 2
     },
@@ -61,20 +61,20 @@
    ],
    "sellers": [
     {
-     "discount_pct": 53.81,
+     "discount_pct": 55.19,
      "in_spot_population": true,
      "on_demand_usd": 7.9808,
      "pairs": 2,
      "provider": "aws",
      "segment": "hyperscaler",
      "spot_above_on_demand": 0,
-     "spot_usd": 3.687006
+     "spot_usd": 3.58625
     },
     {
      "discount_pct": 81.52,
      "in_spot_population": true,
      "on_demand_usd": 14.37925,
-     "pairs": 3,
+     "pairs": 4,
      "provider": "azure",
      "segment": "hyperscaler",
      "spot_above_on_demand": 0,
@@ -91,24 +91,24 @@
      "spot_usd": 7.773148
     },
     {
-     "discount_pct": 80.0,
+     "discount_pct": 80.67,
      "in_spot_population": true,
      "on_demand_usd": 4.5,
      "pairs": 1,
      "provider": "nebius",
      "segment": "neocloud",
      "spot_above_on_demand": 0,
-     "spot_usd": 0.9
+     "spot_usd": 0.87
     },
     {
      "discount_pct": 50.0,
      "in_spot_population": true,
-     "on_demand_usd": 5.5075,
+     "on_demand_usd": 5.5625,
      "pairs": 9,
      "provider": "verda",
      "segment": "neocloud",
      "spot_above_on_demand": 0,
-     "spot_usd": 2.754
+     "spot_usd": 2.7815
     }
    ],
    "series": {
@@ -119,10 +119,10 @@
    "volatility": {
     "on_demand": {
      "30d": {
-      "annualised": 0.7270979321108857,
-      "changes": 25,
+      "annualised": 0.712565461713739,
+      "changes": 26,
       "needed": 20,
-      "per_period": 0.03805804517327127
+      "per_period": 0.0372973809072512
      },
      "7d": {
       "annualised": 0.06140581520871333,
@@ -131,82 +131,82 @@
       "per_period": 0.0032141272666394534
      },
      "hourly": {
-      "annualised": 0.2757500010135589,
-      "changes": 164,
+      "annualised": 0.2768959005106631,
+      "changes": 165,
       "needed": 48,
-      "per_period": 0.002946208442187146
+      "per_period": 0.0029584516289862654
      }
     },
     "spot": {
      "30d": {
-      "annualised": 0.3196343535901617,
-      "changes": 25,
+      "annualised": 0.314202218184983,
+      "changes": 26,
       "needed": 20,
-      "per_period": 0.016730426715074978
+      "per_period": 0.016446095752893
      },
      "7d": {
-      "annualised": 0.30854548689317557,
+      "annualised": 0.29884776232777277,
       "changes": 5,
       "needed": 5,
-      "per_period": 0.016150008904713332
+      "per_period": 0.015642406801491072
      },
      "hourly": {
-      "annualised": 0.23964005863413088,
-      "changes": 160,
+      "annualised": 0.23889944080668887,
+      "changes": 161,
       "needed": 48,
-      "per_period": 0.0025603973209029395
+      "per_period": 0.0025524843037220742
      }
     },
     "spread": {
      "30d": {
-      "annualised": 3.147980956057258,
-      "changes": 25,
+      "annualised": 3.0873145050576043,
+      "changes": 26,
       "needed": 20,
-      "per_period": 0.1647728540258781
+      "per_period": 0.16159742685069156
      },
      "7d": {
-      "annualised": 0.6429311000604961,
+      "annualised": 0.6086749692364553,
       "changes": 5,
       "needed": 5,
-      "per_period": 0.03365255183489061
+      "per_period": 0.03185950399802231
      }
     }
    }
   },
   "global": {
    "latest": {
-    "breakeven_overhead_pct": 30.48,
-    "date": "2026-12-03",
-    "discount_pct": 23.36,
+    "breakeven_overhead_pct": 51.05,
+    "date": "2026-12-04",
+    "discount_pct": 33.8,
     "on_demand": {
      "flags": "",
      "n_sources": 10,
      "status": "print",
-     "value_usd": 3.593227
+     "value_usd": 4.201022
     },
     "spot": {
      "flags": "no_executable_input",
      "n_sources": 5,
      "status": "print",
-     "value_usd": 2.75375
+     "value_usd": 2.78125
     },
     "spread": {
      "flags": "",
      "n_sources": 2,
      "status": "print",
-     "value_usd": 0.839477
+     "value_usd": 1.419772
     }
    },
    "outside_index": [
     {
-     "median_usd": 3.035625,
-     "offers": 6,
+     "median_usd": 3.195375,
+     "offers": 7,
      "provider": "azure",
      "tier": "interruptible",
      "why": "Low Priority, a retired product"
     },
     {
-     "median_usd": 0.653333,
+     "median_usd": 0.653334,
      "offers": 1,
      "provider": "vast.ai",
      "tier": "interruptible",
@@ -215,12 +215,12 @@
    ],
    "segments": [
     {
-     "median_spot_usd": 3.335663,
+     "median_spot_usd": 3.2117,
      "segment": "hyperscaler",
      "sellers": 3
     },
     {
-     "median_spot_usd": 1.827,
+     "median_spot_usd": 1.82575,
      "segment": "neocloud",
      "sellers": 2
     },
@@ -232,20 +232,20 @@
    ],
    "sellers": [
     {
-     "discount_pct": 61.51,
+     "discount_pct": 62.09,
      "in_spot_population": true,
      "on_demand_usd": 8.6,
      "pairs": 13,
      "provider": "aws",
      "segment": "hyperscaler",
      "spot_above_on_demand": 0,
-     "spot_usd": 3.335663
+     "spot_usd": 3.2117
     },
     {
      "discount_pct": 81.52,
      "in_spot_population": true,
      "on_demand_usd": 14.37925,
-     "pairs": 3,
+     "pairs": 4,
      "provider": "azure",
      "segment": "hyperscaler",
      "spot_above_on_demand": 0,
@@ -262,24 +262,24 @@
      "spot_usd": 6.263722
     },
     {
-     "discount_pct": 80.0,
+     "discount_pct": 80.67,
      "in_spot_population": true,
      "on_demand_usd": 4.5,
      "pairs": 1,
      "provider": "nebius",
      "segment": "neocloud",
      "spot_above_on_demand": 0,
-     "spot_usd": 0.9
+     "spot_usd": 0.87
     },
     {
      "discount_pct": 50.0,
      "in_spot_population": true,
-     "on_demand_usd": 5.5075,
+     "on_demand_usd": 5.5625,
      "pairs": 9,
      "provider": "verda",
      "segment": "neocloud",
      "spot_above_on_demand": 0,
-     "spot_usd": 2.754
+     "spot_usd": 2.7815
     }
    ],
    "series": {
@@ -290,56 +290,56 @@
    "volatility": {
     "on_demand": {
      "30d": {
-      "annualised": 0.6484139888675616,
-      "changes": 25,
+      "annualised": 0.8543506706023938,
+      "changes": 26,
       "needed": 20,
-      "per_period": 0.033939539351542626
+      "per_period": 0.04471875792742846
      },
      "7d": {
-      "annualised": 0.06140581520871333,
+      "annualised": 1.3366437535726945,
       "changes": 5,
       "needed": 5,
-      "per_period": 0.0032141272666394534
+      "per_period": 0.06996313166007267
      },
      "hourly": {
-      "annualised": 4.961087894691284,
-      "changes": 164,
+      "annualised": 4.956320012170395,
+      "changes": 165,
       "needed": 48,
-      "per_period": 0.053005979996544814
+      "per_period": 0.052955038289626354
      }
     },
     "spot": {
      "30d": {
-      "annualised": 0.31695747939942065,
-      "changes": 25,
+      "annualised": 0.31125236260138195,
+      "changes": 26,
       "needed": 20,
-      "per_period": 0.016590312716155162
+      "per_period": 0.01629169325482869
      },
      "7d": {
-      "annualised": 0.33599485757058944,
+      "annualised": 0.32526366495023595,
       "changes": 5,
       "needed": 5,
-      "per_period": 0.01758677463197381
+      "per_period": 0.017025078338432153
      },
      "hourly": {
-      "annualised": 0.24266959889008766,
-      "changes": 160,
+      "annualised": 0.24192073786448617,
+      "changes": 161,
       "needed": 48,
-      "per_period": 0.0025927659774586534
+      "per_period": 0.0025847648870958523
      }
     },
     "spread": {
      "30d": {
-      "annualised": 2.817222060555471,
-      "changes": 25,
+      "annualised": 3.503159365380584,
+      "changes": 26,
       "needed": 20,
-      "per_period": 0.14746014217436293
+      "per_period": 0.1833637416486149
      },
      "7d": {
-      "annualised": 0.7136081514038353,
+      "annualised": 5.229452675502953,
       "changes": 5,
       "needed": 5,
-      "per_period": 0.03735195778001466
+      "per_period": 0.2737220632411644
      }
     }
    }
@@ -347,7 +347,7 @@
   "us": {
    "latest": {
     "breakeven_overhead_pct": null,
-    "date": "2026-12-03",
+    "date": "2026-12-04",
     "discount_pct": null,
     "on_demand": {
      "flags": "insufficient_sources",
@@ -371,7 +371,7 @@
    "outside_index": [],
    "segments": [
     {
-     "median_spot_usd": 4.871396,
+     "median_spot_usd": 4.897168,
      "segment": "hyperscaler",
      "sellers": 2
     },
@@ -388,14 +388,14 @@
    ],
    "sellers": [
     {
-     "discount_pct": 57.81,
+     "discount_pct": 56.89,
      "in_spot_population": true,
      "on_demand_usd": 6.88,
      "pairs": 4,
      "provider": "aws",
      "segment": "hyperscaler",
      "spot_above_on_demand": 0,
-     "spot_usd": 3.204344
+     "spot_usd": 3.255888
     },
     {
      "discount_pct": 40.45,
@@ -423,7 +423,7 @@
      },
      "7d": {
       "annualised": null,
-      "changes": 4,
+      "changes": 3,
       "needed": 5,
       "per_period": null
      },
