@@ -1,51 +1,9 @@
 {
- "generated_utc": "2026-12-04T13:10:40Z",
+ "generated_utc": "2026-12-04T14:10:18Z",
  "latest": {
-  "at_utc": "2026-12-04T13:10:33Z",
+  "at_utc": "2026-12-04T14:10:08Z",
   "constituents": {
    "EU-CRI-H100": [
-    {
-     "price_usd": 4.41,
-     "provider": "digitalocean",
-     "weight_pct": 12.5
-    },
-    {
-     "price_usd": 4.59,
-     "provider": "lambdalabs",
-     "weight_pct": 12.5
-    },
-    {
-     "price_usd": 4.5,
-     "provider": "nebius",
-     "weight_pct": 12.5
-    },
-    {
-     "price_usd": 4.39,
-     "provider": "runpod",
-     "weight_pct": 25.0
-    },
-    {
-     "price_usd": 3.428207,
-     "provider": "scaleway",
-     "weight_pct": 12.5
-    },
-    {
-     "price_usd": 2.046303,
-     "provider": "seeweb",
-     "weight_pct": 12.5
-    },
-    {
-     "price_usd": 5.5625,
-     "provider": "verda",
-     "weight_pct": 12.5
-    }
-   ],
-   "EU-CRI-H100-GLOBAL": [
-    {
-     "price_usd": 2.99,
-     "provider": "civo",
-     "weight_pct": 10.0
-    },
     {
      "price_usd": 4.41,
      "provider": "digitalocean",
@@ -77,14 +35,66 @@
      "weight_pct": 10.0
     },
     {
+     "price_usd": 4.937022,
+     "provider": "vast.ai",
+     "weight_pct": 20.0
+    },
+    {
      "price_usd": 5.5625,
      "provider": "verda",
      "weight_pct": 10.0
+    }
+   ],
+   "EU-CRI-H100-GLOBAL": [
+    {
+     "price_usd": 2.99,
+     "provider": "civo",
+     "weight_pct": 8.333333
+    },
+    {
+     "price_usd": 4.41,
+     "provider": "digitalocean",
+     "weight_pct": 8.333333
+    },
+    {
+     "price_usd": 4.59,
+     "provider": "lambdalabs",
+     "weight_pct": 8.333333
+    },
+    {
+     "price_usd": 4.5,
+     "provider": "nebius",
+     "weight_pct": 8.333333
+    },
+    {
+     "price_usd": 4.39,
+     "provider": "runpod",
+     "weight_pct": 16.666667
+    },
+    {
+     "price_usd": 3.428207,
+     "provider": "scaleway",
+     "weight_pct": 8.333333
+    },
+    {
+     "price_usd": 2.046303,
+     "provider": "seeweb",
+     "weight_pct": 8.333333
+    },
+    {
+     "price_usd": 4.937022,
+     "provider": "vast.ai",
+     "weight_pct": 16.666667
+    },
+    {
+     "price_usd": 5.5625,
+     "provider": "verda",
+     "weight_pct": 8.333333
     },
     {
      "price_usd": 1.99,
      "provider": "voltagepark",
-     "weight_pct": 10.0
+     "weight_pct": 8.333333
     }
    ],
    "EU-CRI-H100-NC": [
@@ -121,7 +131,7 @@
    ],
    "EU-CRI-H100-SPOT": [
     {
-     "price_usd": 3.176912,
+     "price_usd": 3.145575,
      "provider": "aws",
      "weight_pct": 20.0
     },
@@ -136,7 +146,7 @@
      "weight_pct": 20.0
     },
     {
-     "price_usd": 0.89,
+     "price_usd": 0.79,
      "provider": "nebius",
      "weight_pct": 20.0
     },
@@ -148,7 +158,7 @@
    ],
    "EU-CRI-H100-SPOT-GLOBAL": [
     {
-     "price_usd": 3.2117,
+     "price_usd": 3.263075,
      "provider": "aws",
      "weight_pct": 20.0
     },
@@ -163,7 +173,7 @@
      "weight_pct": 20.0
     },
     {
-     "price_usd": 0.89,
+     "price_usd": 0.79,
      "provider": "nebius",
      "weight_pct": 20.0
     },
@@ -176,19 +186,19 @@
   },
   "origin": "intraday",
   "source_age_minutes": {
-   "azure_retail": 114,
-   "civo": 113,
-   "digitalocean": 113,
+   "azure_retail": 173,
+   "civo": 173,
+   "digitalocean": 173,
    "gpuhunt": 0,
-   "lambda_pricing": 113,
-   "latitude": 113,
-   "ovh": 113,
+   "lambda_pricing": 173,
+   "latitude": 173,
+   "ovh": 173,
    "runpod": 0,
-   "scaleway": 116,
-   "seeweb": 114,
+   "scaleway": 175,
+   "seeweb": 173,
    "static_yaml": 0,
    "vast_ai": 0,
-   "voltagepark": 113
+   "voltagepark": 173
   },
   "sources_missing": [
    "coreweave",
@@ -217,13 +227,13 @@
    },
    "EU-CRI-H100": {
     "flags": "",
-    "n_sources": 7,
+    "n_sources": 8,
     "value_eur": 4.07315,
     "value_usd": 4.41
    },
    "EU-CRI-H100-GLOBAL": {
     "flags": "",
-    "n_sources": 9,
+    "n_sources": 10,
     "value_eur": 4.054678,
     "value_usd": 4.39
    },
@@ -235,7 +245,7 @@
    },
    "EU-CRI-H100-MKT": {
     "flags": "insufficient_sources",
-    "n_sources": 1,
+    "n_sources": 2,
     "value_eur": null,
     "value_usd": null
    },
@@ -1802,12 +1812,12 @@
    "last_ok_utc": "2026-12-04T11:16:39Z"
   },
   "coreweave": {
-   "consecutive_failures": 4,
+   "consecutive_failures": 3,
    "last_error": "RuntimeError: coreweave: section heading '<h2 data-heading-class=\"\" class=\"heading-32-20\">On-demand GPU instances</h2>' appears 0x (need exactly 1) -- page reshaped; refusing to guess section bounds (the CPU tables below reuse the same row markup, and a JSON-LD block can repeat the heading text as data, not markup)",
    "last_ok_utc": null
   },
   "crusoe": {
-   "consecutive_failures": 4,
+   "consecutive_failures": 3,
    "last_error": "RuntimeError: crusoe: identity pin '<div class=\"pricing-heading is-d\">GPU model</div><div class=' found 0x page-wide (need exactly 1) -- page restructured or a lookalike section appeared; refusing to extract",
    "last_ok_utc": null
   },
@@ -1819,10 +1829,10 @@
   "gpuhunt": {
    "consecutive_failures": 0,
    "last_error": null,
-   "last_ok_utc": "2026-12-04T13:10:27Z"
+   "last_ok_utc": "2026-12-04T14:10:02Z"
   },
   "hyperstack": {
-   "consecutive_failures": 5,
+   "consecutive_failures": 4,
    "last_error": "RuntimeError: hyperstack: on-demand table header anchor 'On-Demand|GPU|Pricing|GPU|Model|VRAM|(GB)|Max|pCPUs|per|GPU|Max|RAM|(GB)|per|GPU|Pricing|Per|Hour' missing -- page reshaped; refusing to guess section bounds",
    "last_ok_utc": null
   },
@@ -1844,7 +1854,7 @@
   "runpod": {
    "consecutive_failures": 0,
    "last_error": null,
-   "last_ok_utc": "2026-12-04T13:10:26Z"
+   "last_ok_utc": "2026-12-04T14:10:01Z"
   },
   "scaleway": {
    "consecutive_failures": 0,
@@ -1859,17 +1869,17 @@
   "static_yaml": {
    "consecutive_failures": 0,
    "last_error": null,
-   "last_ok_utc": "2026-12-04T13:10:25Z"
+   "last_ok_utc": "2026-12-04T14:10:00Z"
   },
   "together": {
-   "consecutive_failures": 4,
+   "consecutive_failures": 3,
    "last_error": "RuntimeError: together: no HGX H100 on-demand price in the table",
    "last_ok_utc": null
   },
   "vast_ai": {
    "consecutive_failures": 0,
    "last_error": null,
-   "last_ok_utc": "2026-12-04T13:10:33Z"
+   "last_ok_utc": "2026-12-04T14:10:08Z"
   },
   "voltagepark": {
    "consecutive_failures": 0,
