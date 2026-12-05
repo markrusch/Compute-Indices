@@ -1,5 +1,5 @@
 {
- "as_of": "2026-12-04",
+ "as_of": "2026-12-05",
  "calibration": [
   {
    "backfilled": false,
@@ -56,7 +56,7 @@
    "bias": null,
    "coverage": null,
    "horizon_days": 91,
-   "n_closed": 8,
+   "n_closed": 9,
    "n_nonoverlapping": 1,
    "required": 20,
    "rmse": null
@@ -86,12 +86,12 @@
   {
    "backfilled": false,
    "component": "L",
-   "date": "2026-12-04",
+   "date": "2026-12-05",
    "detail": {
     "commit_days": 30,
     "covers_days": 30,
     "kind": "reserved",
-    "price_usd": 4.099505,
+    "price_usd": 3.712634,
     "seller": "vast.ai:214845"
    },
    "horizon_days": 30,
@@ -101,17 +101,17 @@
    "p50": null,
    "p90": null,
    "revision": 1,
-   "value_usd": 4.099505
+   "value_usd": 3.712634
   },
   {
    "backfilled": false,
    "component": "L",
-   "date": "2026-12-04",
+   "date": "2026-12-05",
    "detail": {
     "commit_days": 91,
     "covers_days": 91,
     "kind": "rate_card",
-    "price_usd": 1.94886,
+    "price_usd": 1.94418,
     "seller": "seeweb"
    },
    "horizon_days": 91,
@@ -121,17 +121,17 @@
    "p50": null,
    "p90": null,
    "revision": 1,
-   "value_usd": 1.94886
+   "value_usd": 1.94418
   },
   {
    "backfilled": false,
    "component": "L",
-   "date": "2026-12-04",
+   "date": "2026-12-05",
    "detail": {
     "commit_days": 182,
     "covers_days": 182,
     "kind": "rate_card",
-    "price_usd": 1.84059,
+    "price_usd": 1.83617,
     "seller": "seeweb"
    },
    "horizon_days": 182,
@@ -141,17 +141,17 @@
    "p50": null,
    "p90": null,
    "revision": 1,
-   "value_usd": 1.84059
+   "value_usd": 1.83617
   },
   {
    "backfilled": false,
    "component": "L",
-   "date": "2026-12-04",
+   "date": "2026-12-05",
    "detail": {
     "commit_days": 365,
     "covers_days": 365,
     "kind": "rate_card",
-    "price_usd": 1.743147,
+    "price_usd": 1.738961,
     "seller": "seeweb"
    },
    "horizon_days": 365,
@@ -161,19 +161,19 @@
    "p50": null,
    "p90": null,
    "revision": 1,
-   "value_usd": 1.743147
+   "value_usd": 1.738961
   },
   {
    "backfilled": false,
    "component": "M",
-   "date": "2026-12-04",
+   "date": "2026-12-05",
    "detail": {
     "q_r_units": "variance per day x 1e6, log price",
     "versions": {
      "0.11.1": {
       "days": 30,
-      "level_usd": 4.394553,
-      "prints": 72,
+      "level_usd": 4.392572,
+      "prints": 73,
       "q": 177.827941,
       "r": 562.341325
      }
@@ -181,24 +181,24 @@
    },
    "horizon_days": 30,
    "method_version": "1.0.0+4b8640d50d57",
-   "n_inputs": 72,
-   "p10": 4.137572,
-   "p50": 4.390409,
-   "p90": 4.658695,
+   "n_inputs": 73,
+   "p10": 4.136309,
+   "p50": 4.38843,
+   "p90": 4.655917,
    "revision": 1,
-   "value_usd": 4.395113
+   "value_usd": 4.393109
   },
   {
    "backfilled": false,
    "component": "M",
-   "date": "2026-12-04",
+   "date": "2026-12-05",
    "detail": {
     "q_r_units": "variance per day x 1e6, log price",
     "versions": {
      "0.11.1": {
       "days": 91,
-      "level_usd": 4.394553,
-      "prints": 72,
+      "level_usd": 4.392572,
+      "prints": 73,
       "q": 177.827941,
       "r": 562.341325
      }
@@ -206,24 +206,24 @@
    },
    "horizon_days": 91,
    "method_version": "1.0.0+4b8640d50d57",
-   "n_inputs": 72,
-   "p10": 3.976841,
-   "p50": 4.382507,
-   "p90": 4.829555,
+   "n_inputs": 73,
+   "p10": 3.975401,
+   "p50": 4.380532,
+   "p90": 4.826949,
    "revision": 1,
-   "value_usd": 4.395113
+   "value_usd": 4.393109
   },
   {
    "backfilled": false,
    "component": "M",
-   "date": "2026-12-04",
+   "date": "2026-12-05",
    "detail": {
     "q_r_units": "variance per day x 1e6, log price",
     "versions": {
      "0.11.1": {
       "days": 182,
-      "level_usd": 4.394553,
-      "prints": 72,
+      "level_usd": 4.392572,
+      "prints": 73,
       "q": 177.827941,
       "r": 562.341325
      }
@@ -231,24 +231,24 @@
    },
    "horizon_days": 182,
    "method_version": "1.0.0+4b8640d50d57",
-   "n_inputs": 72,
-   "p10": 3.817859,
-   "p50": 4.370711,
-   "p90": 5.003618,
+   "n_inputs": 73,
+   "p10": 3.816382,
+   "p50": 4.36874,
+   "p90": 5.001043,
    "revision": 1,
-   "value_usd": 4.395113
+   "value_usd": 4.393109
   },
   {
    "backfilled": false,
    "component": "M",
-   "date": "2026-12-04",
+   "date": "2026-12-05",
    "detail": {
     "q_r_units": "variance per day x 1e6, log price",
     "versions": {
      "0.11.1": {
       "days": 365,
-      "level_usd": 4.394553,
-      "prints": 72,
+      "level_usd": 4.392572,
+      "prints": 73,
       "q": 177.827941,
       "r": 562.341325
      }
@@ -256,17 +256,17 @@
    },
    "horizon_days": 365,
    "method_version": "1.0.0+4b8640d50d57",
-   "n_inputs": 72,
-   "p10": 3.594836,
-   "p50": 4.347073,
-   "p90": 5.256719,
+   "n_inputs": 73,
+   "p10": 3.593378,
+   "p50": 4.345113,
+   "p90": 5.254111,
    "revision": 1,
-   "value_usd": 4.395113
+   "value_usd": 4.393109
   },
   {
    "backfilled": false,
    "component": "T",
-   "date": "2026-12-04",
+   "date": "2026-12-05",
    "detail": {
     "gap": "1 of 3 eligible sellers at 1 month",
     "sellers": [
@@ -289,7 +289,7 @@
   {
    "backfilled": false,
    "component": "T",
-   "date": "2026-12-04",
+   "date": "2026-12-05",
    "detail": {
     "gap": "2 of 3 eligible sellers at 3 months",
     "sellers": [
@@ -316,7 +316,7 @@
   {
    "backfilled": false,
    "component": "T",
-   "date": "2026-12-04",
+   "date": "2026-12-05",
    "detail": {
     "gap": "2 of 3 eligible sellers at 6 months",
     "sellers": [
@@ -343,7 +343,7 @@
   {
    "backfilled": false,
    "component": "T",
-   "date": "2026-12-04",
+   "date": "2026-12-05",
    "detail": {
     "gap": "1 of 3 eligible sellers at 12 months",
     "sellers": [
