@@ -29,7 +29,7 @@ FIX = Path(__file__).parent / "fixtures" / "computable"
 ROUTES = {
     "lambda.ai/pricing": "lambda/pricing.html",
     # CoreWeave, Hyperstack and Crusoe are read by TCI's own recipes since December 2026
-    # (see tests/test_collectors_reshaped_2026_12.py); their routes serve today's pages.
+    # (see tests/test_collectors_reshaped.py); their routes serve today's pages.
     # Hyperstack's stock feed stays the 25 August capture the placement tests describe.
     "hyperstack.cloud/gpu-pricing": "hyperstack/gpu-pricing-2026-12-04.html",
     "gpu-stock.hyperstack": "hyperstack/gpu-stock.json",

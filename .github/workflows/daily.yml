@@ -141,16 +141,28 @@ jobs:
             rm -rf "$SAVE"
             mkdir -p "$SAVE"
             cp -r data/record "$SAVE/record"
-            cp data/eucri.db* "$SAVE/"
+            # Each file by name: a glob that matches nothing is an error under bash -e and
+            # would abort the one path that keeps today's session.
+            for f in data/eucri.db data/eucri.db-wal data/eucri.db-shm; do
+              if [ -f "$f" ]; then cp "$f" "$SAVE/"; fi
+            done
             cp config/term_schedules.yaml "$SAVE/term_schedules.yaml"
-            git fetch origin main
+            # A transient fetch failure here would end the step under bash -e with the
+            # session unpushed, the 2 December failure by another route; try twice.
+            git fetch origin main || { sleep 10; git fetch origin main; }
             git reset --hard origin/main
             rm -f data/eucri.db data/eucri.db-wal data/eucri.db-shm
-            cp "$SAVE"/eucri.db* data/
+            for f in eucri.db eucri.db-wal eucri.db-shm; do
+              if [ -f "$SAVE/$f" ]; then cp "$SAVE/$f" data/; fi
+            done
             cp "$SAVE/term_schedules.yaml" config/term_schedules.yaml
             python -m tci.run record restore --from "$SAVE/record"
             python -m tci.run record sync
-            DAY="$(date -u +%F)" python -c 'import os, sys; from tci import commands, db; c = db.connect(); commands.export_csv(c); sys.exit(0 if commands._maybe_outputs(c, os.environ["DAY"]) else 1)'
+            # The record matters more than the pages. If the outputs failed this morning
+            # they will fail again here, and stopping would leave the batch unpushed; the
+            # next run rebuilds every page from the record anyway.
+            DAY="$(date -u +%F)" python -c 'import os, sys; from tci import commands, db; c = db.connect(); commands.export_csv(c); sys.exit(0 if commands._maybe_outputs(c, os.environ["DAY"]) else 1)' \
+              || echo "::warning::published files not rebuilt after the reset; pushing the record anyway"
           done
           if [ "$PUSHED" != "1" ]; then exit 1; fi
 
