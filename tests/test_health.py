@@ -130,3 +130,18 @@ def test_it_runs_on_a_read_only_connection(tmp_path) -> None:  # type: ignore[no
     c.close()
     ro = db.connect_readonly(path)
     assert health.check(ro, DAYS[-1]) == []
+
+
+def test_a_gap_that_goes_on_stays_on_the_issue(conn: sqlite3.Connection) -> None:
+    """A series that printed for weeks and then gapped for six sessions running is still
+    reported: the seven-session window alone would have dropped it after four, and closed
+    the issue while the series was still dark."""
+    days = [f"2026-10-{d:02d}" for d in range(1, 32)] + DAYS
+    for day in days[:-6]:
+        _session(conn, day, good=True, us_value=4.4)
+    for day in days[-6:]:
+        _session(conn, day, good=True, us_value=None)
+    conn.commit()
+    assert [(p.kind, p.subject) for p in health.check(conn, days[-1])] == [
+        ("series_gap", "EU-CRI-H100-US")
+    ]

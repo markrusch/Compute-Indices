@@ -30,8 +30,12 @@ from dataclasses import dataclass
 WINDOW = 7
 MIN_RECENT_DAYS = 4
 
-# Published series watched for a fresh gap. A series that has never printed is a coverage
-# fact, published on the reliability page; it is not news every morning.
+# Published series watched for a gap. A series counts as printing if it printed on at
+# least MIN_RECENT_PRINTS of the previous SERIES_WINDOW sessions, so a gap that goes on for
+# weeks stays on the issue instead of dropping off once the short window empties. A series
+# that has never printed is a coverage fact, published on the reliability page; it is not
+# news every morning.
+SERIES_WINDOW = 30
 MIN_RECENT_PRINTS = 4
 
 
@@ -121,7 +125,7 @@ def _recent_print_count(conn: sqlite3.Connection, series: str, dates: list[str])
 def check(conn: sqlite3.Connection, utc_date: str) -> list[Problem]:
     """Every problem visible in the record for one session, most serious first."""
     problems: list[Problem] = []
-    sessions = _sessions(conn, utc_date, WINDOW + 1)
+    sessions = _sessions(conn, utc_date, SERIES_WINDOW + 1)
     if utc_date not in sessions:
         last = sessions[-1] if sessions else "never"
         problems.append(Problem(
@@ -129,19 +133,20 @@ def check(conn: sqlite3.Connection, utc_date: str) -> list[Problem]:
             f"no index run is stored for this date; the last one is {last}",
         ))
         return problems
-    history = [d for d in sessions if d < utc_date][-WINDOW:]
+    long_history = [d for d in sessions if d < utc_date][-SERIES_WINDOW:]
+    history = long_history[-WINDOW:]
 
     # Published series that were printing and gapped today.
     for row in sorted(_latest_rows(conn, utc_date), key=lambda r: r["series"]):
         if row["value_usd"] is not None:
             continue
-        recent = _recent_print_count(conn, row["series"], history)
+        recent = _recent_print_count(conn, row["series"], long_history)
         if recent >= MIN_RECENT_PRINTS:
             problems.append(Problem(
                 "series_gap", row["series"],
                 f"gapped today ({row['flags'] or 'no reason stored'}, "
                 f"{row['n_sources']} providers) after {recent} prints in the previous "
-                f"{len(history)} sessions",
+                f"{len(long_history)} sessions",
             ))
 
     # Sources that had been reporting and stored nothing today.
