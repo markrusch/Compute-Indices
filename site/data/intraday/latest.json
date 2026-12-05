@@ -1,7 +1,7 @@
 {
- "generated_utc": "2026-12-05T02:13:21Z",
+ "generated_utc": "2026-12-05T03:11:15Z",
  "latest": {
-  "at_utc": "2026-12-05T02:13:11Z",
+  "at_utc": "2026-12-05T03:11:10Z",
   "constituents": {
    "EU-CRI-H100": [
     {
@@ -35,7 +35,7 @@
      "weight_pct": 10.0
     },
     {
-     "price_usd": 4.277111,
+     "price_usd": 6.670356,
      "provider": "vast.ai",
      "weight_pct": 20.0
     },
@@ -82,7 +82,7 @@
      "weight_pct": 8.333333
     },
     {
-     "price_usd": 4.277111,
+     "price_usd": 6.670356,
      "provider": "vast.ai",
      "weight_pct": 16.666667
     },
@@ -186,19 +186,19 @@
   },
   "origin": "intraday",
   "source_age_minutes": {
-   "azure_retail": 183,
-   "civo": 184,
-   "digitalocean": 184,
+   "azure_retail": 241,
+   "civo": 242,
+   "digitalocean": 242,
    "gpuhunt": 0,
-   "lambda_pricing": 184,
-   "latitude": 184,
-   "ovh": 184,
+   "lambda_pricing": 242,
+   "latitude": 242,
+   "ovh": 242,
    "runpod": 0,
-   "scaleway": 184,
-   "seeweb": 184,
+   "scaleway": 242,
+   "seeweb": 242,
    "static_yaml": 0,
    "vast_ai": 0,
-   "voltagepark": 184
+   "voltagepark": 242
   },
   "sources_missing": [
    "coreweave",
@@ -228,8 +228,8 @@
    "EU-CRI-H100": {
     "flags": "",
     "n_sources": 8,
-    "value_eur": 4.054678,
-    "value_usd": 4.39
+    "value_eur": 4.07315,
+    "value_usd": 4.41
    },
    "EU-CRI-H100-GLOBAL": {
     "flags": "",
@@ -1829,10 +1829,10 @@
   "gpuhunt": {
    "consecutive_failures": 0,
    "last_error": null,
-   "last_ok_utc": "2026-12-05T02:13:05Z"
+   "last_ok_utc": "2026-12-05T03:11:02Z"
   },
   "hyperstack": {
-   "consecutive_failures": 4,
+   "consecutive_failures": 5,
    "last_error": "RuntimeError: hyperstack: on-demand table header anchor 'On-Demand|GPU|Pricing|GPU|Model|VRAM|(GB)|Max|pCPUs|per|GPU|Max|RAM|(GB)|per|GPU|Pricing|Per|Hour' missing -- page reshaped; refusing to guess section bounds",
    "last_ok_utc": null
   },
@@ -1854,7 +1854,7 @@
   "runpod": {
    "consecutive_failures": 0,
    "last_error": null,
-   "last_ok_utc": "2026-12-05T02:13:04Z"
+   "last_ok_utc": "2026-12-05T03:11:02Z"
   },
   "scaleway": {
    "consecutive_failures": 0,
@@ -1869,7 +1869,7 @@
   "static_yaml": {
    "consecutive_failures": 0,
    "last_error": null,
-   "last_ok_utc": "2026-12-05T02:13:03Z"
+   "last_ok_utc": "2026-12-05T03:11:01Z"
   },
   "together": {
    "consecutive_failures": 3,
@@ -1879,7 +1879,7 @@
   "vast_ai": {
    "consecutive_failures": 0,
    "last_error": null,
-   "last_ok_utc": "2026-12-05T02:13:11Z"
+   "last_ok_utc": "2026-12-05T03:11:09Z"
   },
   "voltagepark": {
    "consecutive_failures": 0,
