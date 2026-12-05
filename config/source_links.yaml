@@ -75,10 +75,6 @@ collectors:
     label: "gpuhunt (dstack open-source catalogues)"
     url: https://github.com/dstackai/gpuhunt
     endpoint: "AWS, Azure, GCP, OCI, Nebius, Verda and Lambda catalogue prices"
-  static_yaml:
-    label: "Hand-kept rate cards (retired)"
-    url: https://github.com/markrusch/Compute-Indices/tree/main/config/providers
-    endpoint: "config/providers/*.yaml; no constituent priced from them since v0.7.0 (notice 2026-N4)"
   scaleway:
     label: "Scaleway Instance API"
     url: https://www.scaleway.com/en/pricing/gpu/
