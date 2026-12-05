@@ -1029,6 +1029,21 @@ def cmd_backfill(args: argparse.Namespace) -> int:
     end = datetime.strptime(args.date_to, "%Y-%m-%d")
     if end < start:
         raise SystemExit("--to before --from")
+    # The price index chains each print from the stored print before it. A new revision of
+    # one session in the middle of its history would leave every later stored print
+    # chained from a state that no longer exists, so none of them would reproduce (found in
+    # review on 5 December 2026). A backfill that touches it must run to its last print.
+    entry = price_index_entry()
+    if entry is not None:
+        cfg = config.load_factors(config_dir=entry.params_dir).chain
+        last = (series_read.latest_print(conn, cfg.series) if cfg is not None else None)
+        if (last is not None and args.date_to >= entry.effective_from
+                and args.date_to < last["date"]):
+            raise SystemExit(
+                f"{cfg.series if cfg else 'the price index'} has stored prints to "
+                f"{last['date']}; a backfill that recomputes any of its sessions must run "
+                f"--to {last['date']} or later, or the later prints will not reproduce"
+            )
     day = start
     while day <= end:
         utc_date = day.strftime("%Y-%m-%d")

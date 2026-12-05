@@ -130,7 +130,8 @@ artifact whenever its commit does not land. Never add a table to the record that
 something already committed elsewhere.
 
 **The database is append-only.** Triggers block UPDATE and DELETE on `observations`,
-`daily_index` and `weight_sets`. A correction is a new revision. Every read must take
+`daily_index`, `weight_sets` and, from migration 0014, `constituents` (the price index
+chains from its stored rows). A correction is a new revision. Every read must take
 `MAX(revision)` per `(date, series)` or it will republish a value that was withdrawn.
 
 **The methodology is hash-locked and versioned by date.** The lock covers the head

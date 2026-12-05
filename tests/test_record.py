@@ -240,7 +240,7 @@ def test_commit_refuses_a_row_deleted_from_the_cache(tmp_path: Path) -> None:
     record.init(_rec(tmp_path), cache)
     _session(cache, "r2", "2026-12-02")
     c = db.connect(cache)
-    c.execute("DELETE FROM constituents WHERE date = '2026-12-01'")  # no trigger guards it
+    c.execute("DELETE FROM fx WHERE date = '2026-11-30'")  # no trigger guards it
     c.commit()
     c.close()
     with pytest.raises(RecordError, match="lacks 1 row.*never deleted"):
@@ -446,12 +446,12 @@ def test_a_migration_after_the_bootstrap_is_replayed_where_it_happened(
     record.init(_rec(tmp_path), cache)
     original = db._migration_files
     extra = (9999, "9999_test_extra.sql",
-             "ALTER TABLE constituents ADD COLUMN note TEXT;\n"
+             "ALTER TABLE fx ADD COLUMN note TEXT;\n"
              "CREATE TABLE extra (id INTEGER PRIMARY KEY, blob BLOB, x REAL);")
     monkeypatch.setattr(db, "_migration_files", lambda: [*original(), extra])
     _session(cache, "r2", "2026-12-02")
     c = db.connect(cache)
-    c.execute("UPDATE constituents SET note = 'new column' WHERE date = '2026-12-02'")
+    c.execute("UPDATE fx SET note = 'new column' WHERE date = '2026-11-30'")
     c.execute("INSERT INTO extra (blob, x) VALUES (?, ?)", (b"\x01\x02", float("inf")))
     c.commit()
     c.close()
@@ -459,7 +459,7 @@ def test_a_migration_after_the_bootstrap_is_replayed_where_it_happened(
     header = w.files[0].header
     assert "9999_test_extra.sql" in header["migrations"]
     assert "9999_test_extra.sql" not in record.load_chain(_rec(tmp_path))[0].header["migrations"]
-    assert header["tables"]["constituents"]["columns"][-1] == "note"
+    assert header["tables"]["fx"]["columns"][-1] == "note"
     assert _same(cache, _rebuild(tmp_path))
 
     monkeypatch.setattr(db, "_migration_files", original)

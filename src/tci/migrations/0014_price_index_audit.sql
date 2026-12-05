@@ -18,3 +18,14 @@ ALTER TABLE constituents ADD COLUMN ref_date TEXT;
 ALTER TABLE constituents ADD COLUMN ref_price_native REAL;
 ALTER TABLE constituents ADD COLUMN relative REAL;
 ALTER TABLE constituents ADD COLUMN products TEXT;
+
+-- From this migration `constituents` holds state, not only audit: the price index reads
+-- each seller's references back from `products` and `currency`, so an edited row would
+-- move every later print. Nothing in the code updates or deletes a constituent (a
+-- correction is a new revision, as for daily_index), so the table gets the same triggers
+-- as observations and daily_index. Added after the review of 5 December 2026 found it was
+-- the only table in the calculation's chain without them.
+CREATE TRIGGER cons_no_update BEFORE UPDATE ON constituents
+  BEGIN SELECT RAISE(ABORT, 'constituents are immutable'); END;
+CREATE TRIGGER cons_no_delete BEFORE DELETE ON constituents
+  BEGIN SELECT RAISE(ABORT, 'constituents are immutable'); END;

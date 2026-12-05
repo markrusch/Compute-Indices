@@ -393,3 +393,30 @@ def test_the_basis_page_says_retired_from_9_december(conn: sqlite3.Connection) -
     assert "Retired from" in tile and "Not yet computed" not in tile
     assert series_read.current_print(conn, site.BASIS_SERIES, "2026-12-11") is None
     assert series_read.current_print(conn, site.BASIS_SERIES, "2026-12-08") is not None
+
+
+def test_a_constituent_cannot_be_edited_or_deleted(tmp_path) -> None:  # type: ignore[no-untyped-def]
+    """From 0014 the price index chains from `products` and `currency` in stored rows, so
+    an edit would move every later print without a revision. The review of 5 December 2026
+    found `constituents` was the one table in that chain with no triggers."""
+    import sqlite3 as _sqlite3
+
+    import pytest as _pytest
+
+    from tci import db as _db
+
+    c = _db.connect(tmp_path / "t.db")
+    _db.migrate(c)
+    c.execute("INSERT INTO runs (run_id, utc_date, source, started_utc, status)"
+              " VALUES ('r', '2026-12-09', 'index', '2026-12-09T11:00:00Z', 'ok')")
+    c.execute("INSERT INTO daily_index (date, series, revision, value_usd, n_sources,"
+              " n_executable, flags, methodology_version, computed_at, run_id) VALUES"
+              " ('2026-12-09', 'EU-CRI-H100-PI', 1, 100.0, 5, 0, '', '0.12.0', 'now', 'r')")
+    c.execute("INSERT INTO constituents (date, series, revision, provider, source, tier,"
+              " price_usd, weight, included, products) VALUES ('2026-12-09',"
+              " 'EU-CRI-H100-PI', 1, 'a', 'a', 'list', 4.0, 20.0, 1, '8:4.000000')")
+    c.commit()
+    with _pytest.raises(_sqlite3.IntegrityError, match="immutable"):
+        c.execute("UPDATE constituents SET products = '8:5.000000'")
+    with _pytest.raises(_sqlite3.IntegrityError, match="immutable"):
+        c.execute("DELETE FROM constituents")

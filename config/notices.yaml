@@ -41,9 +41,10 @@ notices:
       on 4 December against 100 on 22 September; over the same sessions the headline went
       from $3.49 to $4.39/GPU-hr (+25.8%). The tie rule, applied to the last ten stored
       sessions, gives a headline of $4.39 instead of $4.41/GPU-hr on 24, 25, 26, 27 and 28
-      November and the published value on the other five; the 7-day mean, the composite
-      and the EU on-demand to spot spread follow it on those days, and no other series
-      changes. EU-CRI-H100-BASIS-US prints for the last time on 8 December.
+      November and the published value on the other five. The composite and the EU
+      on-demand to spot spread follow it on those days, and the 7-day mean on every one of
+      the ten, since each of their windows holds at least one of those days. No other
+      series changes. EU-CRI-H100-BASIS-US prints for the last time on 8 December.
     body: |
       **Why a price index.** The headline is a weighted median over seven or eight
       sellers, so on every print it equals one seller's posted price. From 22 September to
@@ -71,7 +72,12 @@ notices:
       once, and the day's change is the geometric mean of their relatives. At least five
       matched sellers are needed, and a day the headline gaps is a gap here too. A seller
       that is absent is compared with its own last price when it returns, for up to 30
-      days, so a change made while it was away is counted once and not lost.
+      days, so a change made while it was away is counted once and not lost. A seller
+      with no usable earlier price, a new one or one away longer than that, takes the
+      day as its starting point even when the index gaps that day, so a panel that turns
+      over can print again the next day. A seller whose currency differs from its earlier
+      price is not compared. If the index does not print for more than 30 days it gaps
+      until a later version sets a new base.
 
       **What it read on the stored sessions.** Replayed from 22 September, it reaches
       115.94 on 4 December. It moved by more than 2% on three sessions, each one seller's

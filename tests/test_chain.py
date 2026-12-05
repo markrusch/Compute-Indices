@@ -226,6 +226,42 @@ def test_a_headline_gap_is_a_gap_and_changes_no_reference() -> None:
     assert prints[2].value_usd == round(100.0 * geo(5.0 / 4.0, 1, 1, 1, 1), 6)
 
 
+def test_a_panel_that_turns_over_recovers_on_the_next_session() -> None:
+    """Sellers a-g at the base; from the next day a-d stay and x, y, z arrive. Four
+    matches is below the gate, so that day gaps. Before 5 December 2026 a gap set no
+    references, the newcomers never got one, and the index gapped every day until a-d's
+    references went stale, after which it could never print again (found in review). The
+    newcomers now take a reference on the gapped session; a-d keep theirs, so their change
+    since the base is still counted, once, on the next print."""
+    base = {**flat(), "f": 4.0, "g": 4.0}
+    turned = {"a": 4.4, "b": 4.0, "c": 4.0, "d": 4.0, "x": 3.0, "y": 5.0, "z": 6.0}
+    moved = {**turned, "x": 3.3}
+    prints, _ = run(
+        ("2026-11-01", panel(base)),
+        ("2026-11-02", panel(turned)),
+        ("2026-11-03", panel(moved)),
+    )
+    gap = prints[1]
+    assert gap.value_usd is None and gap.flags == "insufficient_matches"
+    assert row(gap, "x").exclusion_reason == "entered"
+    resumed = prints[2]
+    assert resumed.flags == "" and resumed.n_sources == 7
+    assert row(resumed, "a").ref_date == "2026-11-01"
+    assert row(resumed, "x").ref_date == "2026-11-02"
+    assert resumed.value_usd == round(100.0 * geo(4.4 / 4.0, 1, 1, 1, 3.3 / 3.0, 1, 1), 6)
+
+
+def test_a_level_older_than_thirty_days_gaps_until_a_new_base() -> None:
+    """With references now set on gapped sessions, a long run of gaps could otherwise end
+    in a print that carries a month-old level across a stretch nothing measured."""
+    days = [("2026-11-01", panel(flat()))]
+    days += [(f"2026-11-{d:02d}", panel({"a": 4.0, "b": 4.0})) for d in range(2, 31)]
+    days += [("2026-12-02", panel(flat(a=4.4)))]
+    prints, state = run(*days)
+    assert prints[-1].value_usd is None and prints[-1].flags == "level_stale"
+    assert state.level_date == "2026-11-01"
+
+
 def _absent_from_2_to_30_november() -> list[tuple[str, tuple[chain.SellerQuote, ...]]]:
     """f is a constituent on 1 November only; the index prints daily without it."""
     days = [("2026-11-01", panel({**flat(), "f": 3.0}))]

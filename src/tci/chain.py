@@ -39,15 +39,16 @@ size it lists, on both sessions, is compared on that price, because for it the s
 stock and not a product. RunPod is the case (see _assess); without it, its $3.49 to
 $3.99 move of 9 October 2026 would never have entered the index.
 
-Only printed sessions supply references. A session on which the chain gaps leaves every
-reference where it was, so the next print chains from the last printed level and each
-seller's relative spans the gap: a price change on a gapped day is neither lost nor
-counted twice. The same rule spans a seller's own absence. A reference older than
+Printed sessions supply references. A session on which the chain gaps leaves every
+matched seller's reference where it was, so the next print chains from the last printed
+level and each such seller's relative spans the gap: a price change on a gapped day is
+neither lost nor counted twice. The same rule spans a seller's own absence. A reference older than
 `max_reference_age_days` is not used; the seller re-enters without a relative, and its
-change over that absence is not measured. A consequence worth knowing: if the chain does
-not print for longer than that, no seller has a usable reference and it cannot print
-again until a new base is set, which is a methodology decision rather than something this
-module may do on its own (it would mean carrying a level across the gap).
+change over that absence is not measured. A seller with no usable reference gets one on a
+session that gaps for too few matches (see advance), so a panel that turns over can
+recover. If the chain does not print for longer than `max_reference_age_days`, it gaps as
+`level_stale` until a new base is set, which is a methodology decision rather than
+something this module may do on its own (it would mean carrying a level across the gap).
 
 Equal-weight geometric means at both stages (a Jevons chain). For a fixed set of sellers
 a chained geometric mean telescopes exactly into the direct comparison, so a price that
@@ -97,6 +98,10 @@ MIXED_CURRENCY = "mixed_currency"
 # reason; nothing on a gapped print becomes a reference.
 INSUFFICIENT_MATCHES = "insufficient_matches"
 HEADLINE_GAP = "headline_gap"
+# The last printed level is older than max_reference_age_days. Resuming would carry a
+# level across a stretch in which no change could be measured; a new base is a
+# methodology decision, so the index gaps until a version sets one.
+LEVEL_STALE = "level_stale"
 BASE = "base"
 
 
@@ -312,13 +317,19 @@ def compute_link(
     else:
         resting = [s for s in sellers if s.reason is None]
 
+    level_age = (
+        (on - date_type.fromisoformat(state.level_date)).days
+        if state.level_date is not None else 0
+    )
     if not headline_printed:
         flag = HEADLINE_GAP
+    elif not is_base and level_age > cfg.max_reference_age_days:
+        flag = LEVEL_STALE
     elif len(resting) < cfg.min_matched:
         flag = INSUFFICIENT_MATCHES
     else:
         flag = BASE if is_base else ""
-    gap = flag in (HEADLINE_GAP, INSUFFICIENT_MATCHES)
+    gap = flag in (HEADLINE_GAP, INSUFFICIENT_MATCHES, LEVEL_STALE)
 
     value: float | None = None
     if not gap:
@@ -385,14 +396,35 @@ def _row(s: _Seller, gap_flag: str, n_matched: int, jump_flag_pct: float) -> Con
 
 
 def advance(state: ChainState, print_: IndexPrint) -> ChainState:
-    """The state after a session: unchanged by a gap; after a print, its level, and a new
-    reference for every seller that was a constituent of it.
+    """The state after a session: after a print, its level, and a new reference for every
+    seller that was a constituent of it; after a gap for too few matches, a reference for
+    the sellers that had none to match against, and nothing else.
 
     The one place a reference is set, whether the print was computed a moment ago or read
     back from the record, so the replay and the record cannot disagree about it.
+
+    WHY A GAP CAN SET REFERENCES. If only printed sessions set them, a panel that turns
+    over can never print again: from 4 continuing sellers and 3 newcomers the session gaps
+    for want of 5 matches, the newcomers never get a reference, and every later session
+    gaps the same way until the old references go stale (found in review on 5 December
+    2026, with sellers A-G at the base and A-D plus X, Y, Z thereafter). A seller that
+    entered, or whose reference was stale or matched no product, carries no relative, so
+    giving it a reference on the gapped session counts nothing twice and loses nothing
+    that could have been measured. A seller that did match keeps its old reference: its
+    change since then is not yet in the level, and the next print must still count it.
+    A gap because the headline did not print, or because the level is stale, sets nothing.
     """
     if print_.value_usd is None:
-        return state
+        if print_.flags != INSUFFICIENT_MATCHES:
+            return state
+        refs = dict(state.references)
+        for c in print_.constituents:
+            if c.exclusion_reason in CONSTITUENT_REASONS:
+                refs[c.provider] = Reference(
+                    date=print_.date, currency=c.currency,
+                    prices=parse_products(c.products or ""),
+                )
+        return ChainState(level=state.level, level_date=state.level_date, references=refs)
     refs = dict(state.references)
     for c in print_.constituents:
         if c.included or c.exclusion_reason in CONSTITUENT_REASONS:

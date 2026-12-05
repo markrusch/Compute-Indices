@@ -40,7 +40,21 @@ all 3,623 published digests match.
 - **`effect` reported a retired series as unchanged.** It read the stored row of a series
   the later version no longer computes, so 0.11.1 against 0.12.0 showed the basis as
   "0.0 -> 0.0". It now reports "not computed".
+- **`constituents` is append-only from migration 0014.** The price index reads each
+  seller's references back from `products` and `currency`, so an edited row would move
+  every later print without a revision. Nothing updates or deletes a constituent; the
+  table now has the same triggers as `observations` and `daily_index`.
+- **A backfill that recomputes a price index session must run to its last print.**
+  Otherwise every later stored print chains from a state that no longer exists and none
+  of them reproduces; `backfill` refuses such a range.
 - 0.11.1 frozen under `config/methodology/0.11.1/`. `tci.chain` is type-checked strictly.
+
+Changed after an independent review of this version on 5 December, before any 0.12.0
+print exists: a session that gaps for too few matches now gives a reference to the
+sellers that had none (an entrant, or one whose reference was stale), because without it
+a panel that turned over could never print again; and a level older than 30 days gaps as
+`level_stale` instead of resuming. Neither changes the replayed path, which has no such
+session.
 
 **Found, not fixed: the tie defect is larger than 0.11.1 recorded.** Recomputed with the
 stated rule, 35 stored values took the upper price on an exact tie, not 3: 16 headline
@@ -51,8 +65,12 @@ the rule; on 24 to 28 November it published $4.41 against $4.39. The 7-day serie
 composite and the EU spot spread inherit the headline's. Whether to correct them is a
 decision under the correction policy.
 
-**Found, not fixed: the price index cannot restart itself.** If it does not print for
-more than 30 days, no seller has a usable reference, and a new base needs a version.
+**Found, not fixed: the price index's starting state is the replay of every stored
+headline session before 9 December.** A headline print added later for an earlier date,
+such as restoring 2 December from `data/recovered/`, changes that replay, and every stored
+price index print would stop reproducing. That decision has to be taken before 9 December,
+or a later version has to set a new base. After a gap of more than 30 days the index
+also needs a new base, by design.
 
 **Found, not fixed: one seller drives half the price index.** Verda's catalogue price
 rose by about 1% on most sessions, from $3.37 to $5.56/GPU-hr, and accounts for 49.5% of

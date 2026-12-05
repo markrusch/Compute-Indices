@@ -8,7 +8,7 @@ TCI Research Note 2026-06 · 5 December 2026 · The Compute Indices
 
 ## Abstract
 
-TCI-CRI-H100, the EU/EEA reference print for an H100 SXM GPU-hour, read $3.49/GPU-hr on 22 September 2026 and $4.39/GPU-hr on 4 December. The rise of 25.79% is RunPod's: RunPod moved from $3.49 to $4.39 over the same period, and its price was the print on both dates. Across the 63 printed sessions in the window, RunPod's price was the print on 36, alone or tied with Lambda. On 17 sessions the print was DigitalOcean's $4.41/GPU-hr, a price DigitalOcean has not changed since it entered the panel.
+TCI-CRI-H100, the EU/EEA reference print for an H100 SXM GPU-hour, read $3.49/GPU-hr on 22 September 2026 and $4.39/GPU-hr on 4 December. The rise of 25.79% is RunPod's: RunPod moved from $3.49 to $4.39 over the same period, and its price was the print on both dates. Across the 63 printed sessions in the window, RunPod's price was the print on 36, alone or tied with Lambda. On 17 sessions the print was DigitalOcean's $4.41/GPU-hr, a price DigitalOcean has not changed since it entered the panel; on 12 of those 17 the print sat on a weight tie that the published value broke upwards, as the limitations section sets out.
 
 The sellers did different things.
 - **Verda** raised its on-demand price on most days, from $3.37 to $5.56/GPU-hr (+65.3%).
@@ -27,11 +27,11 @@ The reference print is a lower weighted median. On a panel of seven or eight sel
 
 The day's admitted offers, recomputed from the stored record, show which offer the print landed on in each of the 63 sessions from 22 September to 4 December:
 - RunPod's price was the print on 36. On 22 of those it was tied with Lambda's 8-GPU price.
-- DigitalOcean's was the print on 17.
+- DigitalOcean's was the print on 17, twelve of them on a weight tie broken upwards (see the limitations).
 - Scaleway's was the print on 7, six of them its 2-GPU price.
 - Verda, Nebius and vast.ai each set it once.
 
-A print that equals one seller's price inherits that seller's habits. RunPod reprices rarely and in large steps. DigitalOcean has not repriced at all. The reference print was therefore flat on 41 of 62 steps, and moved by more than 2% on 9.
+A print that equals one seller's price inherits that seller's habits. RunPod reprices rarely and in large steps. DigitalOcean has not repriced at all. The reference print was therefore flat on 41 of 62 steps (38 under the stated tie rule), and moved by more than 2% on 9.
 
 ## What moved it
 
@@ -80,7 +80,7 @@ Scaleway added an 8-GPU H100 SXM instance on 6 November at €3.17/GPU-hr, below
 
 ## The low end did not move
 
-Seeweb was the cheapest seller in the panel on both dates, at €1.89/GPU-hr, unchanged since the index began reading Seeweb's price page on 14 September. The most expensive fixed-price seller went from DigitalOcean's $4.41 to Verda's $5.56/GPU-hr. In dollars, the highest fixed-price seller cost 2.03 times the lowest on 22 September and 2.72 times on 4 December.
+Seeweb was the cheapest seller in the panel on both dates, at €1.89/GPU-hr, unchanged since the index began reading Seeweb's price page on 15 September. The most expensive fixed-price seller went from DigitalOcean's $4.41 to Verda's $5.56/GPU-hr. In dollars, the highest fixed-price seller cost 2.03 times the lowest on 22 September and 2.72 times on 4 December.
 
 The tightening this autumn was a repricing by some neoclouds, not by European sellers in general. The sellers with dynamic or frequently revised prices passed demand through: Verda daily, RunPod and Nebius in steps. The regional operators with annual rate cards did not, or have not yet. An index whose panel leans towards either group reports a different autumn, and the difference is a property of the panel rather than of the market.
 
@@ -116,7 +116,7 @@ Over the 63 sessions the index moved by more than 2% on three days, and each of 
 | 9 October | +2.22% | RunPod +14.3% |
 | 16 November | +2.12% | Lambda +14.7% across its three sizes |
 
-Its path length was 16.6%, against 78.8% for the reference print over the same sessions. The path length is the sum of absolute daily moves. Measured that way, about four-fifths of the reference print's movement in the window was the panel changing rather than prices changing.
+Its path length was 16.6%, against 78.8% for the reference print over the same sessions; the path length is the sum of absolute daily moves. Under the stated tie rule the reference print's path would have been 71.3%, so 7.4 points of it are the tie error described in the limitations. The rest of the difference is sellers entering and leaving, vast.ai's among them, which the index excludes by construction and the reference print does not. The two paths are therefore not a clean measure of how much of the print's movement was composition, but the order of magnitude is not in doubt.
 
 Verda accounts for 49.5% of the index's log change; on its own, it would have lifted the index by 7.60%. One dynamically priced seller setting half of a seven-seller index is the price of equal weights on a thin panel, and it is stated rather than corrected. The alternative, weighting by some measure of size, would raise Verda's share and RunPod's, not lower them.
 

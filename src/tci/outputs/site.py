@@ -226,6 +226,7 @@ FLAG_TEXT: dict[str, str] = {
     "stale": "source older than the staleness limit",
     "no_print": "no print computed for this session",
     "insufficient_matches": "too few sellers matched against their own earlier price",
+    "level_stale": "no print for longer than the index can chain across",
     "headline_gap": "the headline did not print",
 }
 
@@ -1549,7 +1550,7 @@ PI_SERIES = "EU-CRI-H100-PI"
 
 
 def price_setters(conn: sqlite3.Connection, date: str) -> list[tuple[str, int | None]]:
-    """The offers the headline print equals: (provider, GPU count), cheapest name first.
+    """The offers the headline print equals: (provider, GPU count), by provider name.
 
     A lower weighted median over seven or eight sellers always lands on one offer, and on
     a weight tie two sellers can share it. The audit table shows each provider's own
@@ -1635,23 +1636,40 @@ def _price_index_section(ctx: SiteContext) -> str:
     were stock. This section answers the other question, with every move attributed to the
     sellers that made it, so a reader never has to infer which of the two a number is.
     """
-    view = _pi_view(ctx)
+    # An observer of the record: a failure here costs this section, never the page and
+    # never the daily push that waits on the page (see daily.yml's retry).
+    try:
+        view = _pi_view(ctx)
+    except Exception:  # noqa: BLE001
+        log.exception("%s: the price index section could not be built", ctx.date)
+        return ""
     if view is None or not any(p.value is not None for p in view.points):
         return ""
     printed = [p for p in view.points if p.value is not None]
     last = printed[-1]
     base = printed[0]
+    # Today's point, which may be a gap: a gap is shown as one, never as the last value.
+    today = view.points[-1] if view.points and view.points[-1].date == ctx.date else None
+    gapped_today = today is not None and today.value is None
     month_ago = (date_type.fromisoformat(last.date) - timedelta(days=WINDOW_DAYS)).isoformat()
     before = [p for p in printed if p.date <= month_ago]
-    m30 = _pct(last.value, before[-1].value) if before else None
+    m30_from = before[-1] if before else None
+    m30 = _pct(last.value, m30_from.value) if m30_from else None
     since_base = _pct(last.value, base.value)
     indicative = last.date < view.effective
-    status = (
-        f'<span class="chip chip--neutral"><span>Indicative until '
-        f'{_e(_human_date(view.effective))}</span></span>'
-        if indicative
-        else '<span class="chip chip--good"><span>Published daily</span></span>'
-    )
+    if gapped_today:
+        assert today is not None
+        status = (
+            f'<span class="chip chip--warning">{_icon("warn")}<span>No print this session'
+            f" &#183; {_e(_flag_words(today.flags) or 'gapped')}</span></span>"
+        )
+    elif indicative:
+        status = (
+            f'<span class="chip chip--neutral"><span>Indicative until '
+            f'{_e(_human_date(view.effective))}</span></span>'
+        )
+    else:
+        status = '<span class="chip chip--good"><span>Published daily</span></span>'
 
     # Per seller: its own change since base (the product of its relatives over the links it
     # was matched in) and its share of the index's log change (sum of weight x log relative).
@@ -1665,13 +1683,17 @@ def _price_index_section(ctx: SiteContext) -> str:
     for point, item in zip(view.points, view.prints, strict=True):
         rows = _pi_constituents(item)
         moved: list[tuple[str, float]] = []
+        if point.date == last.date:
+            # "Price now" is the last printed session's price, and only for sellers in it:
+            # a seller that has left the panel has no price now.
+            latest_price = {}
         for c in rows:
             rel = c["relative"] if isinstance(c, sqlite3.Row) else c.relative
             weight = c["weight"] if isinstance(c, sqlite3.Row) else c.weight
             provider = c["provider"] if isinstance(c, sqlite3.Row) else c.provider
             native = c["price_native"] if isinstance(c, sqlite3.Row) else c.price_native
             ccy = c["currency"] if isinstance(c, sqlite3.Row) else c.currency
-            if native is not None and ccy:
+            if point.date == last.date and native is not None and ccy:
                 latest_price[provider] = (ccy, native)
             if point.value is None or rel is None or not weight:
                 continue
@@ -1689,12 +1711,13 @@ def _price_index_section(ctx: SiteContext) -> str:
 
     seller_rows = []
     for provider in sorted(own, key=lambda p: -abs(contrib.get(p, 0.0))):
-        ccy, price = latest_price.get(provider, ("", float("nan")))
-        sym = {"USD": "$", "EUR": "&#8364;"}.get(ccy, "")
+        quoted = latest_price.get(provider)
+        sym = {"USD": "$", "EUR": "&#8364;"}.get(quoted[0], "") if quoted else ""
+        price_cell = f"{sym}{_num(quoted[1])}" if quoted else "not in the last print"
         share = contrib[provider] / total_log * 100.0 if abs(total_log) > 1e-12 else None
         seller_rows.append(
             f'<tr><th scope="row">{_e(provider)}</th>'
-            f'<td class="ta-r num">{sym}{_num(price)}</td>'
+            f'<td class="ta-r num">{price_cell}</td>'
             f'<td class="ta-r">{_delta((own[provider] - 1.0) * 100.0, 1)}</td>'
             f'<td class="ta-r num">{"&#8212;" if share is None else f"{share:.0f}%"}</td></tr>'
         )
@@ -1735,13 +1758,22 @@ def _price_index_section(ctx: SiteContext) -> str:
             f'<div class="tile__foot"><span class="u">{foot}</span></div></article>'
         )
 
+    level_foot = (
+        f"last printed {_e(_human_date(last.date))}; no print this session"
+        if gapped_today else "index level"
+    )
     tiles = (
         tile(_nbsp_series(PI_SERIES), _e(_human_date(last.date)), _num(last.value),
-             "index level")
+             level_foot)
         + tile("Since base", _e(_human_date(base.date)), _delta(since_base, 1),
                f"the reference print: {_delta(ref_change, 1)}")
-        + tile(f"{WINDOW_DAYS} days", f"since {_e(_human_date(month_ago))}", _delta(m30, 1),
-               f"matched sellers today: {_matched_today(view)}")
+        # Measured from the last print on or before 30 days back, and labelled with that
+        # print's date: before the review of 5 December 2026 it said "since 4 Nov" and
+        # measured from 26 Oct, the last session before ten lost ones.
+        + tile(f"{WINDOW_DAYS} days",
+               f"since {_e(_human_date(m30_from.date))}" if m30_from else "no print that far back",
+               _delta(m30, 1),
+               f"matched sellers this session: {_matched_today(view, ctx.date)}")
     )
     return f"""<section class="section" id="price-index" aria-labelledby="s-pi">
     <div class="section__head"><div>
@@ -1766,12 +1798,13 @@ def _price_index_section(ctx: SiteContext) -> str:
   </section>"""
 
 
-def _matched_today(view: _PiView) -> int:
-    for point, item in zip(reversed(view.points), reversed(view.prints), strict=True):
-        if point.value is not None:
-            rows = _pi_constituents(item)
+def _matched_today(view: _PiView, date: str) -> int:
+    """Matched sellers on THIS session's print; 0 when it gapped or there is none. Not the
+    last printed session's count, which on a gap day is yesterday's number shown as today's."""
+    for point, item in zip(view.points, view.prints, strict=True):
+        if point.date == date and point.value is not None:
             return sum(
-                1 for c in rows
+                1 for c in _pi_constituents(item)
                 if (c["included"] if isinstance(c, sqlite3.Row) else c.included)
             )
     return 0
@@ -1799,10 +1832,19 @@ def _watchlist(ctx: SiteContext, series_list: tuple[str, ...]) -> str:
         return ""
     gate = ctx.factors.aggregation.min_providers
     names = ", ".join(_nbsp_series(s) for s in quiet)
+    flags = {
+        (row["flags"] or "") for s in quiet
+        if (row := current_print(ctx.conn, s, ctx.date)) is not None
+    }
+    reason = (
+        f"has been below the {gate}-provider gate on every session in the last "
+        f"{WINDOW_DAYS} days"
+        if flags and all(f.split(",")[0] == "insufficient_sources" for f in flags)
+        else f"has not printed in the last {WINDOW_DAYS} days"
+    )
     return (
         f'<p class="section__dek">Not printing: {names}. Each is computed every session and '
-        f"has been below the {gate}-provider gate on every session in the last "
-        f'{WINDOW_DAYS} days; <a href="reliability.html">the reliability page</a> lists '
+        f'{reason}; <a href="reliability.html">the reliability page</a> lists '
         "every gap with its reason.</p>"
     )
 

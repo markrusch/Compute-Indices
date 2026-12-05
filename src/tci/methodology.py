@@ -187,7 +187,10 @@ current panel.
    significant digits so that it is the same on every platform. Fewer than
    {c.min_matched} matched sellers is a gap (`insufficient_matches`), and so is a day the
    headline gaps (`headline_gap`). A gap stays a gap: the next print chains from the last
-   printed level, and each seller's reference already spans the gap.
+   printed level, and each matched seller's reference already spans the gap. On a session
+   that gaps for too few matches, a seller that had no usable reference takes that
+   session as its reference; it carried no relative, so nothing is counted twice, and a
+   panel that turns over can print again the next day.
 6. Seller relatives beyond ±{f.jump_flag_pct:g}% are flagged `jump` and not excluded.
 
 Each seller is compared with its own last price across an absence, so a fall taken while
@@ -197,9 +200,9 @@ this chain clear of the ratchet described in §3.1, for absences up to
 fixed set of sellers a chained geometric mean equals the direct comparison, so a price
 that rises and falls back leaves the level where it was.
 
-If the index does not print for more than {c.max_reference_age_days} days, no seller has a
-usable reference and it cannot print again until a new base is set by a methodology
-version.
+If the index does not print for more than {c.max_reference_age_days} days, it gaps as
+`level_stale` until a methodology version sets a new base: resuming would carry a level
+across a stretch in which no change could be measured.
 
 The sessions from the base date to the effective date of the version that introduced the
 series are replayed from stored observations, each normalised under the version live on
