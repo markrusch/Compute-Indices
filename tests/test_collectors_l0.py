@@ -28,17 +28,20 @@ from tci.vendor.computable.sources.coreweave import parse_coreweave
 FIX = Path(__file__).parent / "fixtures" / "computable"
 ROUTES = {
     "lambda.ai/pricing": "lambda/pricing.html",
-    "hyperstack.cloud/gpu-pricing": "hyperstack/gpu-pricing.html",
+    # CoreWeave, Hyperstack and Crusoe are read by TCI's own recipes since December 2026
+    # (see tests/test_collectors_reshaped_2026_12.py); their routes serve today's pages.
+    # Hyperstack's stock feed stays the 25 August capture the placement tests describe.
+    "hyperstack.cloud/gpu-pricing": "hyperstack/gpu-pricing-2026-12-04.html",
     "gpu-stock.hyperstack": "hyperstack/gpu-stock.json",
     "latitude.sh/pricing": "latitude/pricing_excerpt.html",
-    "coreweave.com/pricing": "coreweave/pricing.html",
+    "coreweave.com/pricing": "coreweave/pricing-2026-12-04.html",
     "bare-metal/locations": "voltagepark/locations.json",
     "instant-deploy-presets": "voltagepark/instant_deploy_presets.json",
     "virtual-machines/instant/locations": "voltagepark/vm_instant_locations.json",
     "digitalocean.com": "digitalocean/droplets_pricing.html",
     "civo.com/pricing": "civo/pricing_excerpt.html",
     "civo.com/ai/cloud-gpu": "civo/cloud_gpu_hub_excerpt.html",
-    "crusoe.ai": "crusoe/pricing.html",
+    "crusoe.ai": "crusoe/pricing-2026-12-04.html",
     "api.ovh.com/1.0/order/catalog": "ovh/order_catalog_public_cloud_fr.json",
     "api.us.ovhcloud.com/1.0/order/catalog": "ovh/order_catalog_public_cloud_us.json",
     "api.ovh.com/v1/dedicated": "ovh/dedicated_availabilities_eu.json",
@@ -91,23 +94,23 @@ def test_civo_publishes_a_term_structure(collected: dict[str, list]) -> None:
     assert all(o.country is None for o in collected["civo"])  # the page names no region
 
 
-def test_coreweave_continent_labels_map_to_one_representative_country_each(
+def test_coreweave_rows_are_placed_only_where_its_availability_matrix_offers_them(
     collected: dict[str, list]
 ) -> None:
-    """CoreWeave states only 'NORTH AMERICA' / 'EUROPE', never a country. Mapping either
-    to a specific code is an approximation authorised directly by Mark (2026-09-12) for
-    TCI's EU-vs-US framing, not a claim the source itself makes -- see
-    `computable_sources._coreweave_country`. This only checks the mapping is wired and
-    total: every collected row gets one of the two countries, never a guess at a third."""
-    from tci.collectors.computable_sources import _COREWEAVE_COUNTRY
+    """The redesigned page names no region. Each label is placed in the countries whose
+    general-access zones offer it, per CoreWeave's own documentation
+    (`computable_sources.COREWEAVE_PLACEMENT`); nothing is placed by guess."""
+    from tci.collectors.computable_sources import COREWEAVE_PLACEMENT
 
     rows = collected["coreweave"]
     assert rows, "fixture produced no coreweave rows"
-    seen = {(o.region, o.country) for o in rows}
-    assert seen, "no rows to check"
-    for region, country in seen:
-        assert country == _COREWEAVE_COUNTRY[region]
-    assert {r for r, _c in seen} <= {"NORTH AMERICA", "EUROPE"}
+    for o in rows:
+        label = _sku(o)
+        assert label in COREWEAVE_PLACEMENT, label
+        assert o.country in COREWEAVE_PLACEMENT[label]
+        assert o.region.startswith(f"{o.country} (")
+    h100 = {(o.tier, o.country) for o in rows if o.gpu_model == "H100_SXM"}
+    assert h100 == {("list", "US"), ("spot", "US")}  # no European zone offers H100
 
 
 def test_tenor_ranges_and_floors_are_not_given_a_tenor(collected: dict[str, list]) -> None:
