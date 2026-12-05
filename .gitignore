@@ -17,8 +17,16 @@ dist/
 .ruff_cache/
 .pytest_cache/
 
-# NOTE: data/eucri.db and site/ outputs ARE committed by design (audit trail).
-# SQLite's WAL sidecars are not: they belong to an open connection, not to the record.
+# site/ outputs ARE committed by design. data/eucri.db is not, since December 2026: it
+# reached 97.9 MB against GitHub's 100 MB file limit. The record is data/record/, and
+# `tci.run record sync` builds the database from it. The state file says which batches
+# the local database was built from, and is local too.
+data/eucri.db
+data/.record-cache.json
+# Scratch space `record sync` replays into, beside the database so the result can be
+# renamed into place; left behind only by a killed process.
+data/tci-record-*/
+# SQLite's WAL sidecars belong to an open connection, not to the record.
 data/*.db-wal
 data/*.db-shm
 # Held only while a sweep runs; one left behind by a killed runner must not be committed.

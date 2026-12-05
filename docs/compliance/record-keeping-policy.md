@@ -30,7 +30,7 @@ is public and is not deleted.
 
 | Record | Where | How it is protected today | Retention |
 |---|---|---|---|
-| Raw observations, every candidate price | `observations` in `data/eucri.db` | Triggers `obs_no_update` and `obs_no_delete` block UPDATE and DELETE | Indefinitely |
+| Raw observations, every candidate price | `observations` in `data/eucri.db`, built from `data/record/` | Triggers `obs_no_update` and `obs_no_delete` block UPDATE and DELETE | Indefinitely |
 | Prints and revisions | `daily_index` | Triggers `dix_no_update`, `dix_no_delete`. A correction is a new revision, reads take `MAX(revision)` | Indefinitely |
 | Constituent sets: every candidate, price, weight, inclusion, reason | `constituents`, `site/data/prints/YYYY-MM-DD.json` | Published with a sha256 digest | Indefinitely |
 | Weight sets | `weight_sets` | Append-only triggers | Indefinitely |
@@ -57,8 +57,11 @@ history is copied by anyone who clones it.
 **What does not.** These are stated because the policy would otherwise imply more than is
 true.
 
-- `data/eucri.db` is committed daily by the GitHub Action to `main`. GitHub is the only
-  authoritative copy the administrator controls. [TO CONFIRM: any independent off-platform
+- The record is committed daily by the GitHub Action to `main`, as one batch file under
+  `data/record/` per commit, each carrying the sha256 of the one before; `data/eucri.db` is
+  built from those batches and is not itself committed (from 5 December 2026; before
+  that the database file was committed daily). GitHub is the only authoritative copy the
+  administrator controls. [TO CONFIRM: any independent off-platform
   backup. If none exists, one should be set up, and it should be tested by restoring
   from it.]
 - Triggers can be dropped by anyone with file access; migration 0004 drops and recreates the

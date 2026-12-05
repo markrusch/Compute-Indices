@@ -23,7 +23,7 @@ standard; `control-framework-map.md` is a mapping only.
 | Asset | Where | Why it matters |
 |---|---|---|
 | Source repository and history | GitHub, public | The audit trail of code, methodology and prints |
-| Database `data/eucri.db` and published files under `site/` | Repository | Raw observations and prints; append-only |
+| The record `data/record/` (hash-chained batches; `data/eucri.db` is built from it) and published files under `site/` | Repository | Raw observations and prints; append-only |
 | Intraday log `data/intraday/` | Repository | Research record; hash-verified on read |
 | Private contributor store | Outside the repository, `TCI_PRIVATE_DIR` (default `~/.tci-private`) on the operator's machine | Contributed prices and contributor identity; confidential |
 | Operator's GitHub account and the Actions token | GitHub | Can commit to `main`, which publishes |

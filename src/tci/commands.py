@@ -30,7 +30,6 @@ from tci.collectors.gpuhunt_ import GpuHuntCollector
 from tci.collectors.runpod import RunPodCollector
 from tci.collectors.scaleway import ScalewayCollector
 from tci.collectors.seeweb import SeewebCollector
-from tci.collectors.static_yaml import StaticYamlCollector
 from tci.collectors.together import TogetherCollector
 from tci.collectors.vast_ai import VastAiCollector
 from tci.collectors.vast_reserved import VastReservedCollector
@@ -56,7 +55,11 @@ def collectors_for_daily() -> list[base.Collector]:
     # Order is irrelevant to the calculation. Collectors not named in the live version's
     # panel store rows that no print reads (see factors.yaml `panel`).
     return [
-        VastAiCollector(), RunPodCollector(), GpuHuntCollector(), StaticYamlCollector(),
+        # StaticYamlCollector left the daily set on 5 December 2026. No panel entry has
+        # read it since v0.7.0 (2 October), so it ran every day, returned nothing by design,
+        # and `canary` counted it as a broken source on every pull request that touched a
+        # collector. Its stored rows stay in the record and still feed the prints they fed.
+        VastAiCollector(), RunPodCollector(), GpuHuntCollector(),
         ScalewayCollector(), AzureRetailCollector(), SeewebCollector(), TogetherCollector(),
         *computable_collectors(),
         # Last: its spaced requests start well after vast_ai's own book has been read.
@@ -520,9 +523,9 @@ def compute_all_series(
 
     run_id = str(uuid.uuid4())
     conn.execute(
-        "INSERT INTO runs (run_id, utc_date, source, started_utc, status)"
-        " VALUES (?, ?, 'index', ?, 'running')",
-        (run_id, utc_date, db.utc_now_iso()),
+        "INSERT INTO runs (run_id, utc_date, source, started_utc, status, git_sha)"
+        " VALUES (?, ?, 'index', ?, 'running', ?)",
+        (run_id, utc_date, db.utc_now_iso(), db.code_sha()),
     )
     conn.commit()
 
