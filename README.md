@@ -50,7 +50,8 @@ Why it was rebuilt in v0.3.0, and what was wrong before:
 python -m venv .venv
 .venv/Scripts/activate            # Windows; source .venv/bin/activate on Linux
 pip install -e .[dev]
-python -m tci.run migrate       # create data/eucri.db
+python -m tci.run record sync   # build data/eucri.db from the record in data/record/
+python -m tci.run migrate       # bring its schema up to date
 python -m tci.run daily         # collect today's observations + compute all series
 python -m tci.run constituents --date 2026-07-18
 pytest
@@ -60,6 +61,7 @@ pytest
 
 | Command | Purpose |
 |---|---|
+| `record sync\|commit\|build\|verify` | the record: `sync` builds `data/eucri.db` from `data/record/` (and refuses rather than drop a row only the database holds); `commit --label L` writes the database's new rows as a batch, kept only if a replay reproduces every table; `build --db PATH` makes a fresh database; `verify` checks the sha256 chain, rebuilds, and compares. Also `init`, `restore --from DIR`, `extract` |
 | `migrate` | apply database migrations |
 | `daily [--date D]` | run collectors (idempotent per source+day), compute all series, regenerate the site, CSV and charts |
 | `constituents --date D [--series S]` | full audit table for a print (IOSCO P13/P16) |
@@ -83,8 +85,10 @@ pytest
   static provider price entries with `last_verified` dates
 - `src/tci/` — collectors (fail-soft, 1 request/source/day, honest User-Agent),
   normalisation, index calculation, outputs
-- `data/eucri.db` — SQLite, committed; observations and prints are append-only
-  (trigger-enforced)
+- `data/record/` — the record: one gzip'd JSON-lines batch per commit, each chained to
+  the last by sha256 and never rewritten. `data/eucri.db` is SQLite built from it by
+  `record sync` and is not committed (it reached 97.9 MB of GitHub's 100 MB file limit);
+  observations and prints are append-only (trigger-enforced) in both
 - `site/` — the published site, **regenerated from the database on every daily run** by
   `src/tci/outputs/site.py`; do not hand-edit the HTML. Pages: `index.html`
   (dashboard), `basis.html` (the EU-US basis), `term.html` (commitment discounts),
@@ -170,7 +174,7 @@ code does not carry rights in the data a program produces, so they are stated se
 |---|---|
 | **Software** — `src/`, `tests/`, build config | [Apache&nbsp;2.0](LICENSE) |
 | **Documentation and research** — `METHODOLOGY.md`, `GOVERNANCE.md`, `SOURCES.md`, `DESIGN.md`, `STYLE.md`, `research/*.md` | [CC&nbsp;BY&nbsp;4.0](LICENSE-docs) |
-| **Index data** — `site/data/`, `data/eucri.db` | [DATA-TERMS.md](DATA-TERMS.md) |
+| **Index data** — `site/data/`, `data/record/` and the `data/eucri.db` built from it | [DATA-TERMS.md](DATA-TERMS.md) |
 
 The methodology is openly licensed on purpose: a benchmark that cannot be checked is not
 a benchmark, and this repo already claims every print is recomputable from public sources.
