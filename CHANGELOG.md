@@ -3,6 +3,62 @@
 All methodology-affecting changes require an entry here **before** the lock regenerates
 (see GOVERNANCE.md §1). Format: version, date, what changed, why.
 
+## 0.12.0 — announced 2026-12-08, effective 2026-12-09 (notice 2026-N10)
+
+No stored print changes: all 1,787 live prints recompute to their published values and
+all 3,623 published digests match.
+
+- **A price index beside the headline.** The headline equals one seller's posted price
+  on every print and moves when the panel does. From 22 September to 4 December it was
+  unchanged on 41 of 62 steps. Eight of its nine moves above 2% fell on sessions when
+  RunPod or vast.ai entered or left the panel; one, 9 October, was RunPod repricing. Its
+  rise over the period, $3.49 to $4.39/GPU-hr (+25.8%), is exactly RunPod's own change.
+  `EU-CRI-H100-PI` (published as TCI-CRI-H100-PI, `src/tci/chain.py`, now hash-locked)
+  compares each of the headline's sellers with its own prices on the last print it was
+  part of, node size by node size, in the currency it quotes, and takes the equal-weight
+  geometric mean over matched sellers. vast.ai is left out by name: on the admitted EU
+  rows no session listed more than one machine the session before had. Replayed from its
+  base of 100 on 22 September it reads 115.94 on 4 December, with three moves above 2%,
+  each one seller's price (Nebius 1 October, RunPod 9 October, Lambda 16 November), and a
+  path length of 16.6% against the headline's 78.8%. Matched by node size, Scaleway's new
+  8-GPU instance on 6 November moves nothing; a seller-level price read it as −0.83%.
+  RunPod publishes one price and lists whichever node is in stock, so it is compared on
+  that price; matched by size alone, its +14.3% on 9 October would never have entered.
+  The sessions before 9 December are published as indicative values (`latest.json`,
+  `indicative`), and the first print chains from them. Migration 0014 adds the audit
+  columns (`currency`, `price_native`, `ref_date`, `ref_price_native`, `relative`,
+  `products`); `reproduce` checks every one.
+- **An exact tie goes to the lower price.** `aggregation.tie_tolerance` is 1e-9 (0 under
+  every earlier version). Across the 153 stored books that cleared the gate, the nearest
+  cumulative weight that was not an exact tie was 0.95% from half, so the tolerance
+  decides ties and nothing else.
+- **EU-CRI-H100-BASIS-US retired.** It printed $0.00 on 35 of its 43 prints to 4
+  December: RunPod, Lambda and DigitalOcean charge one price in every region and sat at
+  the median of both legs, so it measured how far the two panels overlapped. Its prints
+  stay in the record and reproduce under their versions; `basis.html` says it is
+  retired.
+- **`effect` reported a retired series as unchanged.** It read the stored row of a series
+  the later version no longer computes, so 0.11.1 against 0.12.0 showed the basis as
+  "0.0 -> 0.0". It now reports "not computed".
+- 0.11.1 frozen under `config/methodology/0.11.1/`. `tci.chain` is type-checked strictly.
+
+**Found, not fixed: the tie defect is larger than 0.11.1 recorded.** Recomputed with the
+stated rule, 35 stored values took the upper price on an exact tie, not 3: 16 headline
+prints (12 and 28 September, 10 October, 9, 10, 12, 13, 18 to 21 and 24 to 28 November)
+and 19 EU-CRI-H100-NC prints (16 October to 15 November). On 9 November the headline
+published $4.41/GPU-hr where the rule gives $4.19, so its +10.5% move was +5.0% under
+the rule; on 24 to 28 November it published $4.41 against $4.39. The 7-day series, the
+composite and the EU spot spread inherit the headline's. Whether to correct them is a
+decision under the correction policy.
+
+**Found, not fixed: the price index cannot restart itself.** If it does not print for
+more than 30 days, no seller has a usable reference, and a new base needs a version.
+
+**Found, not fixed: one seller drives half the price index.** Verda's catalogue price
+rose by about 1% on most sessions, from $3.37 to $5.56/GPU-hr, and accounts for 49.5% of
+the index's log change from 22 September to 4 December. Its price matches Verda's own
+page ($5.563/h on 5 December). It is stated on the dashboard beside the index.
+
 ## The record becomes a log — 2026-12-05 — no methodology change
 
 `data/eucri.db` was 97,914,880 bytes on 4 December 2026, against the 104,857,600 GitHub
@@ -93,6 +149,28 @@ headline on 36 of the 63 sessions to 4 December and is its only executable fixed
 input. The replacement, `GET https://api.runpod.io/v2/catalog/gpus`, carries the same
 fields (secure price, availability by node size, datacentres) but returns 401 without
 an API key scoped `catalog:read`.
+
+## Dashboard: the price index, the seller at the print, and no wall of gaps — 2026-12-05 — no methodology change
+
+Nothing in the calculation path. Every stored print recomputes unchanged.
+
+- **The dashboard shows what sellers did to their prices.** Beside the reference print,
+  a section for TCI-CRI-H100-PI: level, change since base and over 30 days, a chart,
+  each seller's own price change and its share of the index's move, and every move of 1%
+  or more with the sellers that made it. Before 9 December its values are labelled
+  indicative.
+- **Every print names the seller it landed on.** The print card's "Set by" is recomputed
+  from the session's admitted offers, not matched against the audit table, because the
+  audit shows each provider's own median: on 24 September and 5 October the print was
+  Scaleway's 2-GPU price while Scaleway's median was its 4-GPU one. Over 22 September to
+  4 December the print was RunPod's on 36 sessions (22 tied with Lambda's 8-GPU price),
+  DigitalOcean's on 17, Scaleway's on 7, and Verda's, Nebius's and vast.ai's once each.
+- **The "Vendor-neutral" card said "no single source sets the price".** On every one of
+  those 63 prints one seller's price was the print. The card now says so and points to
+  the price index.
+- **Series that have not printed in 30 sessions are one line, not a tile each.** The
+  dashboard showed eight gaps and seven "never published" tiles above the fold. They are
+  still computed every session and listed on the reliability page with their reasons.
 
 ## Endpoints, provenance and the Sources panel — 2026-10-10 — no methodology change
 

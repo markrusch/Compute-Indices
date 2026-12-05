@@ -157,8 +157,8 @@ and every superseded version is frozen under `config/methodology/<version>/` wit
 rendered METHODOLOGY.md. Only providers, collectors and classes named in the version's
 `panel` reach a print; a new collector stores rows from day one and moves nothing until a
 version admits it. Any change to `config/factors.yaml`, `config/sovereign.yaml`,
-`config/methodology/succession.yaml`, `src/tci/index.py`, `src/tci/normalise.py`, or
-`src/tci/weights.py` fails CI unless the version is bumped, the CHANGELOG has an entry, and
+`config/methodology/succession.yaml`, `src/tci/index.py`, `src/tci/normalise.py`,
+`src/tci/weights.py` or `src/tci/chain.py` fails CI unless the version is bumped, the CHANGELOG has an entry, and
 the lock is regenerated, and it takes effect only from the effective date its notice
 states. A change to a frozen version is refused outright, and a code change that alters
 any stored print fails `tests/test_reproduce.py`. Scheduled weight reviews execute

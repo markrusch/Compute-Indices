@@ -49,7 +49,7 @@ As of methodology v0.3.0 none of 1, 2, 4, 5, 6 or 7 is met.
 The methodology is everything that can change a published print: the parameters
 (`config/factors.yaml`, `config/sovereign.yaml`), the order in which versions take effect
 (`config/methodology/succession.yaml`), and the calculation code (`src/tci/index.py`,
-`src/tci/normalise.py`, `src/tci/weights.py`). A sha256 over these files is recorded in
+`src/tci/normalise.py`, `src/tci/weights.py`, and from v0.12.0 `src/tci/chain.py`). A sha256 over these files is recorded in
 `METHODOLOGY.lock`, together with one hash per superseded version's frozen parameters. CI
 fails whenever the working tree no longer matches the lock; the lock generator refuses to
 record a changed hash under an unchanged released version, and refuses any change to a

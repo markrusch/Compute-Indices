@@ -21,6 +21,89 @@
 # yet quantifiable and why.
 
 notices:
+  - id: 2026-N10
+    title: A price index for the EU H100 sellers, the weighted median's tie settled
+      exactly, and the EU-US basis retired
+    announced: 2026-12-08
+    effective: 2026-12-09
+    version: 0.12.0
+    status: announced
+    summary: >-
+      EU-CRI-H100-PI (published as TCI-CRI-H100-PI) is a new series that measures how the
+      prices of the headline's sellers change: each seller against its own earlier prices,
+      node size by node size, in the currency it quotes, so that a seller entering or
+      leaving the panel does not move it. The weighted median settles an exact 50% weight
+      tie on the lower price, as the methodology states, rather than on the last bit of a
+      floating-point sum. EU-CRI-H100-BASIS-US is retired.
+    effect_on_level: >-
+      Prints dated before 9 December keep the version they record and recompute unchanged.
+      The price index, replayed over the stored sessions from its base date, reads 115.94
+      on 4 December against 100 on 22 September; over the same sessions the headline went
+      from $3.49 to $4.39/GPU-hr (+25.8%). The tie rule, applied to the last ten stored
+      sessions, gives a headline of $4.39 instead of $4.41/GPU-hr on 24, 25, 26, 27 and 28
+      November and the published value on the other five; the 7-day mean, the composite
+      and the EU on-demand to spot spread follow it on those days, and no other series
+      changes. EU-CRI-H100-BASIS-US prints for the last time on 8 December.
+    body: |
+      **Why a price index.** The headline is a weighted median over seven or eight
+      sellers, so on every print it equals one seller's posted price. From 22 September to
+      4 December 2026 it was unchanged on 41 of its 62 steps from one session to the next,
+      and of its nine steps larger than 2%, eight fell on sessions when RunPod or vast.ai
+      entered or left the panel, among them +10.5% on 9 November, -9.5% on 11 November
+      and +12.8% on 12 November. One, on 9 October, was RunPod changing its price. The headline remains the
+      answer to what an H100 GPU-hour costs in the EU/EEA on the day. The price index
+      answers how much the sellers' prices moved, and is published beside it.
+
+      **How a session is chained.** The index prices exactly the sellers the headline
+      admits that day, except vast.ai: its price is a marketplace book, and from 22
+      September to 4 December no session listed more than one machine that the session
+      before had also listed, so it has no earlier price of its own to be compared with. A
+      seller's products are its node sizes. Each is compared with its price on the last
+      session on which the index printed and the seller was in it, in the currency the
+      seller quotes, so Scaleway and Seeweb are compared in euros and the index does not
+      move with EUR/USD. A node size the seller did not list on that session has no
+      relative: Scaleway's 8-GPU instance, listed from 6 November below the per-GPU price
+      of its 2- and 4-GPU instances, moved nothing. A seller that quotes one price for
+      every size it lists is compared on that price when the sizes differ, because for it
+      the size records stock: RunPod publishes one H100 price and lists the largest node
+      in stock, which differed from the previous one on 31 of the 56 sessions RunPod was
+      compared. Each matched seller counts
+      once, and the day's change is the geometric mean of their relatives. At least five
+      matched sellers are needed, and a day the headline gaps is a gap here too. A seller
+      that is absent is compared with its own last price when it returns, for up to 30
+      days, so a change made while it was away is counted once and not lost.
+
+      **What it read on the stored sessions.** Replayed from 22 September, it reaches
+      115.94 on 4 December. It moved by more than 2% on three sessions, each one seller's
+      price change: Nebius from $3.85 to $4.50/GPU-hr on 1 October (+2.40%), RunPod from
+      $3.49 to $3.99/GPU-hr on 9 October (+2.22%), and Lambda by +14.7% across its 2-, 4-
+      and 8-GPU instances on 16 November (+2.12%). Most of the smaller steps are Verda,
+      whose catalogue price rose by about 1% on most sessions, from $3.37 to $5.56/GPU-hr.
+
+      **Before 9 December.** The index has no print before its effective date. The
+      sessions from 22 September to 8 December are replayed from stored observations, each
+      under the version live on it; those values are published labelled indicative, are
+      never stored as prints, and the 9 December print chains from the last of them.
+
+      **The tie rule.** Every weight in the headline is built from small integers, so on
+      most sessions the sellers below the middle hold exactly half the weight and the
+      stated rule returns the lower of two prices. A floating-point sum is exact only to
+      its last bit, and when it fell one bit short of half the print took the upper price.
+      Under this version cumulative weight within a relative 1e-9 of half counts as half.
+      Across the 153 stored books that cleared the gate, the nearest cumulative weight that
+      was not an exact tie was 0.95% from half, so the tolerance decides ties and nothing
+      else.
+
+      **The basis.** Up to 4 December, EU-CRI-H100-BASIS-US printed $0.00 on 35 of its 43
+      prints. RunPod, Lambda and DigitalOcean charge one price in every region and sat at
+      the median of both legs, so the spread measured how far the two panels overlapped
+      rather than what the region costs. The US series is unchanged and continues; the
+      basis's prints stay in the record under the versions that computed them.
+
+      **What does not change.** The unit definition, the estimator, the trim, the weights,
+      the concentration cap, the publication gate, the panel and every other series. Prints
+      dated before 9 December keep the version they record.
+
   - id: 2026-N9
     title: The weighted median sums its weights the same way on every Python version
     announced: 2026-10-10
