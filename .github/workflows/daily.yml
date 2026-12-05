@@ -11,6 +11,7 @@ concurrency:
 
 permissions:
   contents: write
+  issues: write             # the pipeline-health issue, and nothing else
 
 jobs:
   daily:
@@ -25,7 +26,18 @@ jobs:
           python-version: "3.11"
       - name: Install
         run: pip install -e .
+      # data/eucri.db is no longer committed: it reached 97.9 MB on 4 December 2026, and
+      # GitHub refuses a file at 100 MB. The record is data/record/, and the database is
+      # built from it here. On the first run after the switch the record is empty, and
+      # the tracked database is exported as its first batch (the cutover).
+      - name: Build the database from the record
+        run: python -m tci.run record sync
+      # Runs even if the build failed. Today's prices cannot be collected tomorrow, so
+      # they are collected regardless: a run on an unbuildable record writes into an empty
+      # database, `record commit` then refuses to push it, and the database is kept as
+      # the run's artifact.
       - name: Daily run (collect + compute + outputs)
+        if: success() || failure()
         env:
           ENTSOE_TOKEN: ${{ secrets.ENTSOE_TOKEN }}
           SHADEFORM_API_KEY: ${{ secrets.SHADEFORM_API_KEY }}
@@ -56,11 +68,11 @@ jobs:
       # Runs even when the step above failed. Observations are live prices that cannot
       # honestly be re-collected for a past date, so a day's raw data is irreplaceable
       # the moment the runner is torn down. Committing it is strictly better than losing
-      # it: the worst case is a database with rows and no recomputed print, which the
+      # it: the worst case is a record with rows and no recomputed print, which the
       # next run fixes, and `backfill` can recompute from stored observations at any
       # time. Four sessions of collection were thrown away in September 2026 because
       # this step was skipped whenever anything upstream failed.
-      - name: Commit data + outputs
+      - name: Commit the record + outputs
         if: success() || failure()
         run: |
           git config user.name "tci-bot"
@@ -69,36 +81,33 @@ jobs:
           SUFFIX=""
           if [ "${{ job.status }}" != "success" ]; then SUFFIX=" (partial: run failed)"; fi
 
-          # Bounded retry, not a single fallback. data/eucri.db is SQLite, so even one
-          # `git pull --rebase` conflict on it is not real content to reconcile line by
-          # line - every "main moved" case is handled the same way, by resetting to the
-          # new tip and recomputing from scratch (collection is dated and idempotent per
-          # day, so redoing it costs nothing) rather than attempting to merge two
-          # independently-generated trees. A single fallback attempt was not enough: on
-          # 2026-09-16 it rebuilt once and recommitted, then the final unconditional push
-          # still failed (exit 128) because main advanced a SECOND time during the ~3
-          # minutes the rebuild took, with nothing left to retry past that. Three
-          # attempts costs at most a few extra minutes against a race that, empirically,
-          # has never needed more than one retry to clear.
-          #
           # The step fails unless today's commit reached main. From 27 October to 6
           # November 2026 every push was refused because data/eucri.db had passed
-          # GitHub's 100 MB file limit, and this step still ended green: the loop below
-          # printed "::error::" and fell out with exit 0. Eleven sessions were lost before
-          # anyone looked. A refusal that is not a race now stops the loop at once
-          # (retrying cannot shrink the file) and fails the job.
-          LIMIT=104857600   # GitHub's hard limit per file
-          WARN=89128960     # 85 MiB: about two weeks of growth before the limit
-          SIZE=$(stat -c%s data/eucri.db)
-          if [ "$SIZE" -ge "$LIMIT" ]; then
-            echo "::error::data/eucri.db is ${SIZE} bytes, over GitHub's 100 MiB limit; it cannot be pushed. The database is kept as this run's artifact."
-            exit 1
-          elif [ "$SIZE" -ge "$WARN" ]; then
-            echo "::warning::data/eucri.db is ${SIZE} bytes; GitHub refuses it at 104857600"
-          fi
+          # GitHub's 100 MB file limit, and this step still ended green. A refusal that
+          # is not a race stops the loop at once and fails the job.
+          #
+          # A race is retried up to three times. On 2026-09-16 main advanced twice during
+          # one run. On 2 December 2026 the push failed with "cannot lock ref" because the
+          # hourly job pushed in the same second, and the loop, which only knew "fetch
+          # first" and "non-fast-forward", gave up on a race it could have won; that
+          # session survives only as an artifact.
+          SAVE="$RUNNER_TEMP/daily-save"
           PUSHED=0
           for attempt in 1 2 3; do
-            git add data/eucri.db site/ config/term_schedules.yaml
+            # The session as a new file in data/record/, verified by replay before it is
+            # kept. Nothing is written if the database holds nothing new.
+            python -m tci.run record commit --label "daily${SUFFIX}"
+            # GitHub warns at 50 MB and refuses at 100 MB. A day's batch is a few hundred
+            # kilobytes, so a large one means something is wrong; it is kept, not pushed.
+            BIG=$(find data/record -name '*.jsonl.gz' -size +52428800c)
+            if [ -n "$BIG" ]; then
+              echo "::error::batch file over 50 MB, not pushed: ${BIG}"
+              exit 1
+            fi
+            # The cutover: from the first run of this workflow the database is a cache,
+            # and the index stops tracking it. A no-op on every later run.
+            git rm --cached --quiet --ignore-unmatch data/eucri.db
+            git add data/record site/ config/term_schedules.yaml
             if git diff --cached --quiet; then
               echo "nothing to commit"
               PUSHED=1
@@ -110,33 +119,96 @@ jobs:
               break
             fi
             cat "$RUNNER_TEMP/push.err"
-            if ! grep -q "fetch first\|non-fast-forward" "$RUNNER_TEMP/push.err"; then
-              echo "::error::push refused for a reason a retry cannot fix; today's run is not committed. The database is kept as this run's artifact."
+            if ! grep -Eq "fetch first|non-fast-forward|cannot lock ref|failed to update ref" "$RUNNER_TEMP/push.err"; then
+              echo "::error::push refused for a reason a retry cannot fix; today's run is not committed. The database and the batch are kept as this run's artifact."
               break
             fi
-            echo "::warning::push rejected on attempt ${attempt}/3; main advanced during this run, rebuilding today's outputs on top of it"
-            # Fetch first. A rejected push does not move origin/main, so without this the
-            # reset lands on the same stale commit the run started from, the rebuild is
-            # pushed against the same old parent, and every attempt is rejected the same
-            # way. The `git pull --rebase` this loop replaced fetched as a side effect; the
-            # loop lost that, and a race could not be recovered from at all.
+            if [ "$attempt" = "3" ]; then
+              echo "::error::still losing the race after 3 attempts; today's run is not committed. The database and the batch are kept as this run's artifact."
+              break
+            fi
+            echo "::warning::push rejected on attempt ${attempt}/3; main advanced during this run, putting today's batch on top of it"
+            # The race is nearly always the hourly job, which never writes data/record/,
+            # so today's batch is still the next file of main's record. Keep it, the
+            # database and the term schedule aside, reset to the new main, and put them
+            # back; `record restore` refuses unless main's record is a prefix of ours.
+            # The database is saved too because at the cutover main still tracks it, and
+            # the reset would put the morning's copy over today's session.
+            #
+            # Nothing is recomputed. The old loop reran `tci.run daily`, which on a
+            # database that already holds the session stores a second revision of every
+            # print; only the published files are rebuilt, on top of main's newer pages.
+            rm -rf "$SAVE"
+            mkdir -p "$SAVE"
+            cp -r data/record "$SAVE/record"
+            cp data/eucri.db* "$SAVE/"
+            cp config/term_schedules.yaml "$SAVE/term_schedules.yaml"
             git fetch origin main
             git reset --hard origin/main
-            if [ "$attempt" = "3" ]; then
-              echo "::error::still losing the race after 3 attempts; today's run is not committed"
-            else
-              python -m tci.run daily
-            fi
+            rm -f data/eucri.db data/eucri.db-wal data/eucri.db-shm
+            cp "$SAVE"/eucri.db* data/
+            cp "$SAVE/term_schedules.yaml" config/term_schedules.yaml
+            python -m tci.run record restore --from "$SAVE/record"
+            python -m tci.run record sync
+            DAY="$(date -u +%F)" python -c 'import os, sys; from tci import commands, db; c = db.connect(); commands.export_csv(c); sys.exit(0 if commands._maybe_outputs(c, os.environ["DAY"]) else 1)'
           done
           if [ "$PUSHED" != "1" ]; then exit 1; fi
 
+      # Fail-soft collectors never fail this job, so a source that stops matching its page
+      # leaves no trace a person sees. From 10 November to 4 December 2026 four of them did,
+      # Together for 24 sessions and CoreWeave long enough to gap the US series, and nobody
+      # looked. One issue stays open while `tci.run health` lists anything; it is edited
+      # and commented on only when the list changes, and closed when it clears. Never
+      # fails the job: the session is already committed or kept as the artifact.
+      - name: Pipeline health issue
+        if: success() || failure()
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+        run: |
+          set +e
+          python -m tci.run health > "$RUNNER_TEMP/health.md"
+          STATUS=$?
+          set -e
+          cat "$RUNNER_TEMP/health.md" >> "$GITHUB_STEP_SUMMARY"
+          if [ "$STATUS" != "0" ] && [ "$STATUS" != "3" ]; then
+            echo "::warning::tci.run health exited ${STATUS}; the issue is left as it is"
+            exit 0
+          fi
+          TITLE="Pipeline health"
+          NUM=$(gh api "repos/${REPO}/issues?state=open&per_page=100" \
+                  --jq ".[] | select(.title == \"${TITLE}\" and .pull_request == null) | .number" \
+                | head -n 1) || NUM=""
+          FP=$(grep -o 'health-fingerprint:[0-9a-f]*' "$RUNNER_TEMP/health.md" || true)
+          if [ "$STATUS" = "3" ]; then
+            if [ -z "$NUM" ]; then
+              gh api "repos/${REPO}/issues" -f title="$TITLE" \
+                -F body=@"$RUNNER_TEMP/health.md" > /dev/null || echo "::warning::could not open the health issue"
+            else
+              OLD=$(gh api "repos/${REPO}/issues/${NUM}" --jq '.body' \
+                    | grep -o 'health-fingerprint:[0-9a-f]*' || true)
+              if [ "$OLD" != "$FP" ]; then
+                gh api -X PATCH "repos/${REPO}/issues/${NUM}" -F body=@"$RUNNER_TEMP/health.md" > /dev/null || true
+                gh api "repos/${REPO}/issues/${NUM}/comments" -F body=@"$RUNNER_TEMP/health.md" > /dev/null || true
+              fi
+            fi
+          elif [ -n "$NUM" ]; then
+            gh api "repos/${REPO}/issues/${NUM}/comments" -F body=@"$RUNNER_TEMP/health.md" > /dev/null || true
+            gh api -X PATCH "repos/${REPO}/issues/${NUM}" -f state=closed > /dev/null || true
+          fi
+
       # When the commit did not land, the day's collection exists only on this runner.
-      # Keep the database so the session can be recovered rather than re-collected,
-      # which is impossible for a past date.
-      - name: Keep the database if it was not committed
+      # Keep the database and every batch file so the session can be recovered rather
+      # than re-collected, which is impossible for a past date. The 2 December 2026
+      # session was recovered from exactly this artifact.
+      - name: Keep the database and the record if they were not committed
         if: failure()
         uses: actions/upload-artifact@v4
         with:
           name: eucri-db-${{ github.run_id }}
-          path: data/eucri.db
+          path: |
+            data/eucri.db
+            data/record/
+            ${{ runner.temp }}/daily-save/
+          if-no-files-found: warn
           retention-days: 90
