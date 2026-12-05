@@ -19,7 +19,7 @@ from typing import Any
 import yaml
 
 from tci import DISCLAIMER, __version__, series_read
-from tci.commands import COMPOSITE, SERIES_BY_CLASS
+from tci.commands import COMPOSITE, SERIES_BY_CLASS, price_index_entry, price_index_replay
 from tci.config import CONFIG_DIR, load_factors, load_static_providers
 from tci.db import utc_now_iso
 from tci.reproduce import PRINTS_DIR, canonical_print, constituents_of, digest, print_digest
@@ -44,13 +44,58 @@ ALL_SERIES = [
     "EU-CRI-H100-NC", "EU-CRI-H100-HS", "EU-CRI-H100-PCIE",
     "EU-CRI-H200", "EU-CRI-B200", "EU-CRI-B300", "EU-CRI-A100", COMPOSITE,
     # v0.6.0: the US reference leg and the EU-US basis (value = EU minus US, $/GPU-hr).
+    # The basis is retired from v0.12.0 (9 December 2026) and stays listed on purpose: the
+    # snapshot reads current_print, so it drops out on the first session it is not
+    # computed and appears on every session it still is, with no edit on either day.
     "EU-CRI-H100-US", "EU-CRI-H100-BASIS-US",
     # v0.9.0: the same H100 series over every country.
     "EU-CRI-H100-GLOBAL",
     # v0.11.0: spot per region, and on-demand minus spot.
     "EU-CRI-H100-SPOT", "EU-CRI-H100-SPOT-US", "EU-CRI-H100-SPOT-GLOBAL",
     "EU-CRI-H100-SPOTSPREAD", "EU-CRI-H100-SPOTSPREAD-US", "EU-CRI-H100-SPOTSPREAD-GLOBAL",
+    # v0.12.0: the price index over the headline's sellers (a level, base 100).
+    "EU-CRI-H100-PI",
 ]
+
+PRICE_INDEX_NAME = "EU H100 price index — matched sellers, constant currency"
+
+
+def price_index_meta(conn: sqlite3.Connection) -> dict[str, Any] | None:
+    """What a reader needs to use the price index: its definition, base and the
+    indicative values replayed before its first print.
+
+    The indicative values are not prints. They have no digest, no row in the database and
+    no entry under `points`; they are what the first print chains from, published so that
+    the chain can be followed from its base date rather than taken on trust.
+    """
+    entry = price_index_entry()
+    if entry is None:
+        return None
+    cfg = load_factors(config_dir=entry.params_dir).chain
+    assert cfg is not None
+    prints, _ = price_index_replay(conn, entry.effective_from)
+    return {
+        "series": cfg.series,
+        "name": PRICE_INDEX_NAME,
+        "definition": (
+            "Chained price index over the sellers the EU H100 headline admits, except offer"
+            f" books ({', '.join(sorted(cfg.exclude_offer_books))}). Each seller's node"
+            " sizes are compared with their own prices on the last print the seller was"
+            " part of, in the currency it quotes; the day's change is the equal-weight"
+            " geometric mean over sellers with a match. METHODOLOGY.md section 3.3."
+        ),
+        "unit": f"index, base {cfg.base_value:g} on {cfg.base_date}",
+        "base": {"date": cfg.base_date, "value": cfg.base_value},
+        "effective_from": entry.effective_from,
+        "methodology_version": entry.version,
+        "notice": entry.notice,
+        "min_matched": cfg.min_matched,
+        "indicative": [
+            {"date": p.date, "value": p.value_usd, "n_matched": p.n_sources,
+             "flags": p.flags, "indicative": True}
+            for p in prints
+        ],
+    }
 
 
 # Revision resolution is tci.series_read's job, not this module's. The three readers
@@ -602,7 +647,16 @@ def write_curve(conn: sqlite3.Connection, out_dir: Path | None = None) -> Path |
 
 
 
-def write_series_api(conn: sqlite3.Connection, out_dir: Path | None = None) -> list[Path]:
+def _unit(series: str, price_index: dict[str, Any] | None) -> str:
+    if price_index is not None and series == price_index["series"]:
+        return str(price_index["unit"])
+    return "USD per GPU-hour" if series != COMPOSITE else "index, base 100"
+
+
+def write_series_api(
+    conn: sqlite3.Connection, out_dir: Path | None = None,
+    price_index: dict[str, Any] | None = None,
+) -> list[Path]:
     """One file per series holding its whole history, plus a catalogue naming them all.
 
     `latest.json` gives today across every series and the per-date print files give one
@@ -620,6 +674,10 @@ def write_series_api(conn: sqlite3.Connection, out_dir: Path | None = None) -> l
     written: list[Path] = []
 
     names = [r[0] for r in conn.execute("SELECT DISTINCT series FROM daily_index ORDER BY series")]
+    # The price index has a file from the day it is announced: before its first print it
+    # holds no points and the indicative values the first print will chain from.
+    if price_index is not None and price_index["series"] not in names:
+        names = sorted([*names, price_index["series"]])
     catalogue: list[dict[str, Any]] = []
     for series in names:
         points = []
@@ -647,16 +705,23 @@ def write_series_api(conn: sqlite3.Connection, out_dir: Path | None = None) -> l
                 "digest": pd[1] if pd else None,
             })
         path = target / "series" / f"{series}.json"
+        body: dict[str, Any] = {
+            "schema_version": API_VERSION,
+            "series": series,
+            "unit": _unit(series, price_index),
+            "note": "A null value_usd is a session that did not print; flags carry the"
+                    " reason. Never interpolate across one. Digest = sha256 over the"
+                    " canonical print; verify with python -m tci.run reproduce --published.",
+            "points": points,
+        }
+        meta: dict[str, Any] = {}
+        if price_index is not None and series == price_index["series"]:
+            meta = {k: price_index[k] for k in ("name", "definition", "base",
+                                                 "effective_from", "methodology_version",
+                                                 "notice")}
+            body |= meta | {"indicative": price_index["indicative"]}
         path.write_text(
-            json.dumps({
-                "schema_version": API_VERSION,
-                "series": series,
-                "unit": "USD per GPU-hour" if series != COMPOSITE else "index, base 100",
-                "note": "A null value_usd is a session that did not print; flags carry the"
-                        " reason. Never interpolate across one. Digest = sha256 over the"
-                        " canonical print; verify with python -m tci.run reproduce --published.",
-                "points": points,
-            }, indent=1, sort_keys=True) + "\n",
+            json.dumps(body, indent=1, sort_keys=True) + "\n",
             encoding="utf-8", newline="\n",
         )
         written.append(path)
@@ -667,6 +732,7 @@ def write_series_api(conn: sqlite3.Connection, out_dir: Path | None = None) -> l
             "last_date": points[-1]["date"] if points else None,
             "n_sessions": len(points),
             "n_printed": sum(1 for p in points if p["value_usd"] is not None),
+            **meta,
         })
 
     index_path = target / "index.json"
@@ -758,12 +824,21 @@ def generate(conn: sqlite3.Connection) -> Path:
             if cons:
                 payload["constituents"][series] = cons
         payload["weight_review"] = _weight_review(conn, head["date"])
+    # The price index's indicative values, before and beside its prints. Guarded: a
+    # failure here costs the indicative block and never the snapshot or the print files.
+    price_index: dict[str, Any] | None = None
+    try:
+        price_index = price_index_meta(conn)
+    except Exception:  # noqa: BLE001
+        log.exception("webdata: price index indicative values not written")
+    if price_index is not None:
+        payload["indicative"] = {price_index["series"]: price_index}
 
     OUT_PATH.write_text(
         json.dumps(payload, indent=2, ensure_ascii=False) + "\n", encoding="utf-8", newline="\n"
     )
     write_prints(conn)
-    write_series_api(conn)
+    write_series_api(conn, price_index=price_index)
     # The term table is research beside the index. A failure in it is logged and must
     # never stop the day's prints and site from being written.
     try:

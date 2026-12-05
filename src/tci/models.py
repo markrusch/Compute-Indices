@@ -67,6 +67,19 @@ class Constituent:
     included: bool
     exclusion_reason: str | None = None
     flags: str = ""
+    # v0.12.0, the price index only (migration 0014); None for every other series, whose
+    # rows store these columns as NULL. See tci.chain for what each one means.
+    currency: str | None = None
+    price_native: float | None = None
+    ref_date: str | None = None
+    ref_price_native: float | None = None
+    relative: float | None = None
+    products: str | None = None
+
+    @property
+    def chain_audit(self) -> bool:
+        """Whether this row carries the price index's audit columns."""
+        return self.products is not None
 
 
 @dataclass(frozen=True)

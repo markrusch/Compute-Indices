@@ -43,7 +43,7 @@ from typing import Any
 import yaml
 
 from tci import DISCLAIMER, attributes, intake, mlperf, reliability, series_read
-from tci.commands import COMPOSITE, HEADLINE, SERIES_7D
+from tci.commands import COMPOSITE, HEADLINE, SERIES_7D, price_index_entry, price_index_replay
 from tci.config import (
     Factors,
     SuccessionEntry,
@@ -163,6 +163,7 @@ SERIES_LABEL: dict[str, str] = {
     "EU-CRI-H100-SPOTSPREAD": "EU/EEA on-demand minus spot, USD per GPU-hour",
     "EU-CRI-H100-SPOTSPREAD-US": "US on-demand minus spot, USD per GPU-hour",
     "EU-CRI-H100-SPOTSPREAD-GLOBAL": "Global on-demand minus spot, USD per GPU-hour",
+    "EU-CRI-H100-PI": "EU H100 price index — matched sellers, constant currency",
 }
 
 # The three regional views of the headline, in tab order: (key, tab label, long label,
@@ -224,6 +225,9 @@ FLAG_TEXT: dict[str, str] = {
     "base": "base value",
     "stale": "source older than the staleness limit",
     "no_print": "no print computed for this session",
+    "insufficient_matches": "too few sellers matched against their own earlier price",
+    "level_stale": "no print for longer than the index can chain across",
+    "headline_gap": "the headline did not print",
 }
 
 # Constituent exclusion reasons, as short flag codes. A truncated word is not a flag.
@@ -1259,7 +1263,7 @@ def _series_table(ctx: SiteContext) -> str:
     """
     region = ctx.factors.reference_unit.location.replace("_", "/")
     rows = []
-    for series in HEADLINE_TABLE:
+    for series in (s for s in HEADLINE_TABLE if s == HEADLINE or _printing(ctx, s)):
         row = current_print(ctx.conn, series, ctx.date)
         if row is None:
             price = '<td class="ta-r u">&#8212;</td>'
@@ -1289,7 +1293,8 @@ def _series_table(ctx: SiteContext) -> str:
     <th scope="col" class="ta-r">{WINDOW_DAYS}d &#916;</th>
   </tr></thead>
   <tbody>{"".join(rows)}</tbody>
-</table></div>"""
+</table></div>
+{_watchlist(ctx, HEADLINE_TABLE)}"""
 
 
 def _pillars(ctx: SiteContext) -> str:
@@ -1302,11 +1307,17 @@ def _pillars(ctx: SiteContext) -> str:
             "a print are hash-locked. Every print can be rebuilt from public sources by "
             "anyone with the repo.",
         ),
+        # Until 5 December 2026 this card said "no single source sets the price". On every
+        # print from 22 September to 4 December one seller's posted price was the print
+        # (RunPod alone or tied on 36 of 63, DigitalOcean on 17). The cap limits weight; it
+        # cannot stop a median of seven sellers landing on one of them. Say what is true.
         (
             "sq", "Vendor-neutral",
             "A weighted median over offers from marketplaces, neoclouds and sovereign "
-            f"operators, gated at {gate} providers, with a {cap}% concentration cap — "
-            "no single source sets the price.",
+            f"operators, gated at {gate} providers, with a {cap}% cap on any one "
+            "provider's weight. On a panel this size the median is one seller's price, "
+            "so every print names that seller, and the price index beside it measures "
+            "what sellers changed.",
         ),
         (
             "rule", "Open methodology",
@@ -1525,6 +1536,7 @@ def _print_card(ctx: SiteContext) -> str:
       <div><dt>EUR companion</dt><dd class="num">{eur}</dd></div>
       <div><dt>ECB EUR/USD</dt><dd class="num">{fx}</dd></div>
       <div><dt>Providers</dt><dd class="num">{head["n_sources"]} in panel</dd></div>
+      <div><dt>Set by</dt><dd>{_setter_text(ctx)}</dd></div>
       <div><dt>Estimator</dt><dd>{_e(ctx.factors.aggregation.estimator.replace("_", " "))}</dd>
       </div>
       <div><dt>Methodology</dt><dd><a href="methodology.html">
@@ -1534,10 +1546,313 @@ def _print_card(ctx: SiteContext) -> str:
 </section>"""
 
 
+PI_SERIES = "EU-CRI-H100-PI"
+
+
+def price_setters(conn: sqlite3.Connection, date: str) -> list[tuple[str, int | None]]:
+    """The offers the headline print equals: (provider, GPU count), by provider name.
+
+    A lower weighted median over seven or eight sellers always lands on one offer, and on
+    a weight tie two sellers can share it. The audit table shows each provider's own
+    median, which is not always the offer the print landed on (24 September 2026 printed
+    Scaleway's 2-GPU price while Scaleway's median was its 4-GPU one), so this recomputes
+    the day's admitted offers rather than matching the audit rows.
+    """
+    from tci.commands import _headline_session
+    from tci.index import provider_offers
+
+    stored = series_read.head_value(conn, HEADLINE, date)
+    if stored is None:
+        return []
+    try:
+        subset, population, _, _, f = _headline_session(conn, date)
+    except Exception:  # noqa: BLE001  (an observer: never the reason a page fails to build)
+        log.exception("%s: could not recompute the headline's offers", date)
+        return []
+    kept, _ = provider_offers(subset, f, date, population)
+    value = float(stored)
+    hits = {
+        (provider, o.gpu_count)
+        for provider, offers in kept.items()
+        for o in offers
+        if abs(o.price_usd - value) <= 1e-6
+    }
+    return sorted(hits, key=lambda h: (h[0], h[1] or 0))
+
+
+def _setter_text(ctx: SiteContext) -> str:
+    setters = price_setters(ctx.conn, ctx.date)
+    if not setters:
+        return "&#8212;"
+    names: dict[str, list[str]] = {}
+    for provider, count in setters:
+        names.setdefault(provider, []).append(f"{count}-GPU" if count else "listed size")
+    return ", ".join(
+        f"{_e(p)} ({_e('/'.join(sizes))})" for p, sizes in sorted(names.items())
+    ) + (" &#183; tie" if len(names) > 1 else "")
+
+
+@dataclass(frozen=True)
+class _PiView:
+    points: list[Point]  # base to today, indicative and official together
+    prints: list[Any]  # IndexPrint or stored rows with constituents, same order
+    effective: str
+    version: str
+    notice: str
+
+
+def _pi_view(ctx: SiteContext) -> _PiView | None:
+    """The price index from its base to today: indicative before its first print, stored
+    prints after. None when no version defines it."""
+    entry = price_index_entry()
+    if entry is None:
+        return None
+    effective = entry.effective_from
+    tomorrow = (date_type.fromisoformat(ctx.date) + timedelta(days=1)).isoformat()
+    replayed, _ = price_index_replay(ctx.conn, min(effective, tomorrow))
+    prints: list[Any] = list(replayed)
+    points = [Point(p.date, p.value_usd, None, p.flags) for p in replayed]
+    if ctx.date >= effective:
+        for p in series_history(ctx.conn, PI_SERIES, since=effective):
+            if p.date > ctx.date:
+                break
+            points.append(p)
+            prints.append(series_read.constituents_for(ctx.conn, PI_SERIES, p.date))
+    return _PiView(points, prints, effective, entry.version, entry.notice or "")
+
+
+def _pi_constituents(item: Any) -> list[Any]:
+    """Constituent rows of one PI print, from a replayed IndexPrint or a stored print."""
+    if hasattr(item, "constituents"):
+        return list(item.constituents)
+    return list(item)
+
+
+def _price_index_section(ctx: SiteContext) -> str:
+    """TCI-CRI-H100-PI beside the reference print: what sellers did to their own prices.
+
+    The reference print answers what the middle seller charges today; from 22 September to
+    4 December 2026 its +25.8% was exactly one seller's change and most of its large moves
+    were stock. This section answers the other question, with every move attributed to the
+    sellers that made it, so a reader never has to infer which of the two a number is.
+    """
+    # An observer of the record: a failure here costs this section, never the page and
+    # never the daily push that waits on the page (see daily.yml's retry).
+    try:
+        view = _pi_view(ctx)
+    except Exception:  # noqa: BLE001
+        log.exception("%s: the price index section could not be built", ctx.date)
+        return ""
+    if view is None or not any(p.value is not None for p in view.points):
+        return ""
+    printed = [p for p in view.points if p.value is not None]
+    last = printed[-1]
+    base = printed[0]
+    # Today's point, which may be a gap: a gap is shown as one, never as the last value.
+    today = view.points[-1] if view.points and view.points[-1].date == ctx.date else None
+    gapped_today = today is not None and today.value is None
+    month_ago = (date_type.fromisoformat(last.date) - timedelta(days=WINDOW_DAYS)).isoformat()
+    before = [p for p in printed if p.date <= month_ago]
+    m30_from = before[-1] if before else None
+    m30 = _pct(last.value, m30_from.value) if m30_from else None
+    since_base = _pct(last.value, base.value)
+    indicative = last.date < view.effective
+    if gapped_today:
+        assert today is not None
+        status = (
+            f'<span class="chip chip--warning">{_icon("warn")}<span>No print this session'
+            f" &#183; {_e(_flag_words(today.flags) or 'gapped')}</span></span>"
+        )
+    elif indicative:
+        status = (
+            f'<span class="chip chip--neutral"><span>Indicative until '
+            f'{_e(_human_date(view.effective))}</span></span>'
+        )
+    else:
+        status = '<span class="chip chip--good"><span>Published daily</span></span>'
+
+    # Per seller: its own change since base (the product of its relatives over the links it
+    # was matched in) and its share of the index's log change (sum of weight x log relative).
+    import math
+
+    own: dict[str, float] = {}
+    contrib: dict[str, float] = {}
+    links: list[tuple[str, float, list[tuple[str, float]]]] = []
+    latest_price: dict[str, tuple[str, float]] = {}
+    prev_value: float | None = None
+    for point, item in zip(view.points, view.prints, strict=True):
+        rows = _pi_constituents(item)
+        moved: list[tuple[str, float]] = []
+        if point.date == last.date:
+            # "Price now" is the last printed session's price, and only for sellers in it:
+            # a seller that has left the panel has no price now.
+            latest_price = {}
+        for c in rows:
+            rel = c["relative"] if isinstance(c, sqlite3.Row) else c.relative
+            weight = c["weight"] if isinstance(c, sqlite3.Row) else c.weight
+            provider = c["provider"] if isinstance(c, sqlite3.Row) else c.provider
+            native = c["price_native"] if isinstance(c, sqlite3.Row) else c.price_native
+            ccy = c["currency"] if isinstance(c, sqlite3.Row) else c.currency
+            if point.date == last.date and native is not None and ccy:
+                latest_price[provider] = (ccy, native)
+            if point.value is None or rel is None or not weight:
+                continue
+            own[provider] = own.get(provider, 1.0) * rel
+            contrib[provider] = contrib.get(provider, 0.0) + weight / 100.0 * math.log(rel)
+            if abs(rel - 1.0) > 1e-12:
+                moved.append((provider, rel))
+        if point.value is not None and prev_value:
+            link = point.value / prev_value - 1.0
+            if abs(link) >= 0.01:
+                links.append((point.date, link, sorted(moved, key=lambda m: -abs(m[1] - 1))))
+        if point.value is not None:
+            prev_value = point.value
+    total_log = math.log(last.value / base.value) if base.value and last.value else 0.0
+
+    seller_rows = []
+    for provider in sorted(own, key=lambda p: -abs(contrib.get(p, 0.0))):
+        quoted = latest_price.get(provider)
+        sym = {"USD": "$", "EUR": "&#8364;"}.get(quoted[0], "") if quoted else ""
+        price_cell = f"{sym}{_num(quoted[1])}" if quoted else "not in the last print"
+        share = contrib[provider] / total_log * 100.0 if abs(total_log) > 1e-12 else None
+        seller_rows.append(
+            f'<tr><th scope="row">{_e(provider)}</th>'
+            f'<td class="ta-r num">{price_cell}</td>'
+            f'<td class="ta-r">{_delta((own[provider] - 1.0) * 100.0, 1)}</td>'
+            f'<td class="ta-r num">{"&#8212;" if share is None else f"{share:.0f}%"}</td></tr>'
+        )
+    link_rows = "".join(
+        f"<li><span class=\"num\">{_e(_human_date(d))}</span>: index "
+        f"{'+' if link >= 0 else '&#8722;'}{abs(link) * 100:.2f}%"
+        + (" &#8212; " + ", ".join(
+            f"{_e(p)} {'+' if r >= 1 else '&#8722;'}{abs(r - 1) * 100:.1f}%" for p, r in moved[:3]
+        ) if moved else "")
+        + "</li>"
+        for d, link, moved in links
+    )
+    chart = line_chart(view.points, symbol=display_series(PI_SERIES), ccy="", dp=2)
+    caveat = (
+        f"Values before {_e(_human_date(view.effective))} are indicative: recomputed from"
+        f" the stored record under the rules of v{_e(view.version)} (notice"
+        f" {_e(view.notice)}), not published prints."
+        if base.date < view.effective
+        else ""
+    )
+    ref_change = _pct(
+        ctx.head["value_usd"] if ctx.head is not None else None,
+        value_on_or_before(ctx.conn, HEADLINE, base.date),
+    )
+    moves = (
+        '<p class="section__dek">Moves of 1% or more, and who made them:</p>'
+        f'<ul class="plain">{link_rows}</ul>'
+        if link_rows
+        else ""
+    )
+
+    def tile(sym: str, note: str, value: str, foot: str) -> str:
+        return (
+            f'<article class="tile"><div class="tile__head"><span class="tile__sym">{sym}'
+            f'</span><span class="tile__note">{note}</span></div>'
+            f'<div class="tile__body"><div class="tile__num"><span class="tile__val num">'
+            f"{value}</span></div></div>"
+            f'<div class="tile__foot"><span class="u">{foot}</span></div></article>'
+        )
+
+    level_foot = (
+        f"last printed {_e(_human_date(last.date))}; no print this session"
+        if gapped_today else "index level"
+    )
+    tiles = (
+        tile(_nbsp_series(PI_SERIES), _e(_human_date(last.date)), _num(last.value),
+             level_foot)
+        + tile("Since base", _e(_human_date(base.date)), _delta(since_base, 1),
+               f"the reference print: {_delta(ref_change, 1)}")
+        # Measured from the last print on or before 30 days back, and labelled with that
+        # print's date: before the review of 5 December 2026 it said "since 4 Nov" and
+        # measured from 26 Oct, the last session before ten lost ones.
+        + tile(f"{WINDOW_DAYS} days",
+               f"since {_e(_human_date(m30_from.date))}" if m30_from else "no print that far back",
+               _delta(m30, 1),
+               f"matched sellers this session: {_matched_today(view, ctx.date)}")
+    )
+    return f"""<section class="section" id="price-index" aria-labelledby="s-pi">
+    <div class="section__head"><div>
+      <h2 class="section__h" id="s-pi">What sellers did to their prices</h2>
+      <p class="section__dek">{_nbsp_series(PI_SERIES)} compares every seller in the
+      headline with its own earlier prices, node size by node size and in the currency it
+      quotes, so a seller going out of stock or adding a size moves nothing. Equal weight per
+      seller; vast.ai is left out because its price is a different machine each day. Base
+      {_num(base.value)} on {_e(_human_date(base.date))}. {caveat}</p></div>
+      <div class="section__link">{status}</div></div>
+    <div class="tiles">{tiles}</div>
+    {chart}
+    <div class="scroll-x"><table class="stable">
+      <caption class="vh">Each seller's own price change since the base date, and its share
+      of the index's move</caption>
+      <thead><tr><th scope="col">Seller</th>
+      <th scope="col" class="ta-r">Price now (median size)</th>
+      <th scope="col" class="ta-r">Own change</th>
+      <th scope="col" class="ta-r">Share of move</th></tr></thead>
+      <tbody>{"".join(seller_rows)}</tbody></table></div>
+    {moves}
+  </section>"""
+
+
+def _matched_today(view: _PiView, date: str) -> int:
+    """Matched sellers on THIS session's print; 0 when it gapped or there is none. Not the
+    last printed session's count, which on a gap day is yesterday's number shown as today's."""
+    for point, item in zip(view.points, view.prints, strict=True):
+        if point.date == date and point.value is not None:
+            return sum(
+                1 for c in _pi_constituents(item)
+                if (c["included"] if isinstance(c, sqlite3.Row) else c.included)
+            )
+    return 0
+
+
+def _printing(ctx: SiteContext, series: str) -> bool:
+    """Whether a series printed today or on any session in the last WINDOW_DAYS."""
+    row = current_print(ctx.conn, series, ctx.date)
+    if row is not None and row["value_usd"] is not None:
+        return True
+    since = (date_type.fromisoformat(ctx.date) - timedelta(days=WINDOW_DAYS)).isoformat()
+    return any(p.value is not None for p in series_history(ctx.conn, series, since=since))
+
+
+def _watchlist(ctx: SiteContext, series_list: tuple[str, ...]) -> str:
+    """One line for the series that have not printed in WINDOW_DAYS sessions.
+
+    Until 5 December 2026 each of them had a tile or a row of its own: the dashboard showed
+    eight gaps and seven "never published" tiles above the fold, which read as a broken
+    product rather than as a thin panel. They are still computed every session, and every
+    gap is still on the reliability page with its reason.
+    """
+    quiet = [s for s in series_list if not _printing(ctx, s)]
+    if not quiet:
+        return ""
+    gate = ctx.factors.aggregation.min_providers
+    names = ", ".join(_nbsp_series(s) for s in quiet)
+    flags = {
+        (row["flags"] or "") for s in quiet
+        if (row := current_print(ctx.conn, s, ctx.date)) is not None
+    }
+    reason = (
+        f"has been below the {gate}-provider gate on every session in the last "
+        f"{WINDOW_DAYS} days"
+        if flags and all(f.split(",")[0] == "insufficient_sources" for f in flags)
+        else f"has not printed in the last {WINDOW_DAYS} days"
+    )
+    return (
+        f'<p class="section__dek">Not printing: {names}. Each is computed every session and '
+        f'{reason}; <a href="reliability.html">the reliability page</a> lists '
+        "every gap with its reason.</p>"
+    )
+
+
 def _tiles(ctx: SiteContext) -> str:
     dates = _window(ctx.date, 14)
     out = []
-    for series in TILES:
+    for series in (s for s in TILES if _printing(ctx, s)):
         row = current_print(ctx.conn, series, ctx.date)
         label = SERIES_LABEL.get(series, series)
         head = (
@@ -2293,13 +2608,15 @@ def _dashboard(ctx: SiteContext, notes: list[Note]) -> str:
     {_print_card(ctx)}
   </section>
 
+  {_price_index_section(ctx)}
+
   <section class="section" id="indices" aria-labelledby="s-today">
     <div class="section__head"><div>
       <h2 class="section__h" id="s-today">Headline series &#8212; today</h2>
-      <p class="section__dek">One row per class the index prices, for the
-      {_e(_human_date(ctx.date))} session. A class below the provider gate keeps its row and
-      states the gate it missed; the last good value is never promoted into today's slot.
-      </p></div>
+      <p class="section__dek">One row per class that has printed in the last {WINDOW_DAYS}
+      sessions, for the {_e(_human_date(ctx.date))} session. A class below the provider gate
+      today keeps its row and states the gate it missed; the last good value is never
+      promoted into today's slot.</p></div>
       <div class="section__link">{live}</div></div>
     {_series_table(ctx)}
   </section>
@@ -2307,9 +2624,11 @@ def _dashboard(ctx: SiteContext, notes: list[Note]) -> str:
   <section class="section" aria-labelledby="s-sub">
     <div class="section__head"><div>
       <h2 class="section__h" id="s-sub">Sub-indices</h2>
-      <p class="section__dek">The segment and variant cuts of the headline. A series below
-      the provider gate keeps its slot and shows a gap with the reason.</p></div></div>
+      <p class="section__dek">The segment and variant cuts of the headline that have printed
+      in the last {WINDOW_DAYS} sessions. A series below the provider gate today keeps its
+      tile and shows a gap with the reason.</p></div></div>
     {_tiles(ctx)}
+    {_watchlist(ctx, tuple(s for s in TILES if s not in HEADLINE_TABLE))}
   </section>
 
   <section class="section" aria-labelledby="s-chart">
@@ -3517,7 +3836,23 @@ def _basis_entry() -> SuccessionEntry | None:
     )
 
 
-def _basis_tile(ctx: SiteContext, series: str, label: str, signed: bool = False) -> str:
+def _basis_retirement() -> SuccessionEntry | None:
+    """The first version, after one that defines the EU-US basis, that does not (v0.12.0).
+
+    From its effective date the basis has no print, which a live page must not present as
+    "not yet computed" or as a gap: it is retired, and says so.
+    """
+    defined = False
+    for e in load_succession():
+        if BASIS_SERIES in load_factors(e.params_dir).basis_series:
+            defined = True
+        elif defined:
+            return e
+    return None
+
+
+def _basis_tile(ctx: SiteContext, series: str, label: str, signed: bool = False,
+                retired: SuccessionEntry | None = None) -> str:
     row = current_print(ctx.conn, series, ctx.date)
     head = (
         f'<div class="tile__head"><span class="tile__sym">{_nbsp_series(series)}</span>'
@@ -3527,6 +3862,12 @@ def _basis_tile(ctx: SiteContext, series: str, label: str, signed: bool = False)
         '<div class="tile__body"><div class="tile__gap">'
         '<span class="tile__dash">&#8212;&#8212;</span></div></div>'
     )
+    if row is None and retired is not None:
+        return (
+            f'<article class="tile tile--gap">{head}{dash}<div class="tile__foot">'
+            '<span class="chip chip--neutral"><span>Retired from '
+            f"{_e(_human_date(retired.effective_from))}</span></span></div></article>"
+        )
     if row is None:
         return (
             f'<article class="tile tile--gap">{head}{dash}<div class="tile__foot">'
@@ -3678,9 +4019,36 @@ def _basis(ctx: SiteContext) -> str:
         return ""
     effective = entry.effective_from
     live = effective <= ctx.generated_at[:10]
-    dates = _window(ctx.date, 60)
+    retirement = _basis_retirement()
+    retired = (retirement if retirement is not None
+               and retirement.effective_from <= ctx.date else None)
+    last = latest_print(ctx.conn, BASIS_SERIES)
+    # A retired series' chart ends at its last print, not in a run of empty sessions.
+    dates = _window(last["date"] if retired is not None and last is not None else ctx.date, 60)
     notice = _e(entry.notice or "")
-    if live:
+    month = ""
+    if retired is not None:
+        r_notice = _e(retired.notice or "")
+        # The last session that printed a number: the basis gapped on its final sessions
+        # whenever the US leg did, and "the last print" must not name a gap.
+        final = previous_published(ctx.conn, BASIS_SERIES, retired.effective_from)
+        status = (
+            '<span class="chip chip--neutral"><span>Retired from '
+            f"{_e(_human_date(retired.effective_from))}</span></span>"
+        )
+        chart = line_chart(
+            _windowed(series_history(ctx.conn, BASIS_SERIES, since=dates[0]), dates),
+            symbol=display_series(BASIS_SERIES),
+        )
+        month = (
+            f"Retired from {_e(_human_date(retired.effective_from))} under methodology"
+            f' v{_e(retired.version)} (notice <a href="notices.html#{r_notice}">{r_notice}'
+            "</a>): the spread measured how far the two panels overlapped rather than what"
+            " the region costs."
+            + (f" The last value it printed was ${_num(final[1])}/GPU-hr, on"
+               f" {_e(_human_date(final[0]))}." if final else "")
+        )
+    elif live:
         status = (
             '<span class="chip chip--good"><span>In effect since '
             f"{_e(_human_date(effective))}</span></span>"
@@ -3726,9 +4094,10 @@ def _basis(ctx: SiteContext) -> str:
     <div class="tiles">
       {_basis_tile(ctx, HEADLINE, "EU/EEA")}
       {_basis_tile(ctx, US_SERIES, "United States")}
-      {_basis_tile(ctx, BASIS_SERIES, "EU minus US", signed=True)}
+      {_basis_tile(ctx, BASIS_SERIES, "EU minus US", signed=True, retired=retired)}
     </div>
-    <p class="section__dek">{_month_average(ctx, BASIS_SERIES, entry.effective_from)} Each
+    <p class="section__dek">{month if retired is not None else _month_average(
+        ctx, BASIS_SERIES, entry.effective_from)} Each
     CME contract covers a month of rent (730 GPU-hours), so the month is the unit a
     hedger's basis is measured in.</p>
   </section>

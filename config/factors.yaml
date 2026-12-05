@@ -1,7 +1,7 @@
 # EU-CRI methodology parameters. Every number that affects a published print lives here.
 # Changing anything in this file (or sovereign.yaml, index.py, normalise.py, weights.py)
 # requires a methodology_version bump + CHANGELOG entry - enforced by CI (see GOVERNANCE.md).
-methodology_version: "0.11.1"      # effective 2026-10-11 (notice 2026-N9). See
+methodology_version: "0.12.0"      # effective 2026-12-09 (notice 2026-N10). See
                                     # config/methodology/succession.yaml for every version
                                     # and the date it takes effect.
 
@@ -138,6 +138,12 @@ aggregation:
                              # A gap stays a gap - no fallback waterfall, no fabrication.
   min_offers: 5              # and at least this many surviving offers
   smoothing_days: 7          # headline companion series: 7-day mean (>=4 non-null required)
+  tie_tolerance: 1.0e-9      # v0.12.0: cumulative weight within this relative distance of
+                             # half the total counts as reaching it, so an exact 50% tie goes
+                             # to the lower price as the estimator states. In floating point
+                             # the tie is exact only to the last bit; on 16 headline prints
+                             # from 12 Sep to 28 Nov 2026 the sum fell one ulp short and the
+                             # upper price printed. 0 (absent) under every earlier version.
 
 weights:
   capacity_cap: 64           # daily capacity term = min(observed qualifying GPUs, cap)
@@ -270,10 +276,38 @@ unplaced:
   GLOBAL: [civo, together]
 
 # value = lead - reference, USD per GPU-hour, published only on a day both legs publish.
+# v0.12.0 (notice 2026-N10): EU-CRI-H100-BASIS-US is retired. Up to 4 December 2026 it
+# printed $0.00 on 35 of its 43 prints: RunPod, Lambda and DigitalOcean charge one price in every region and sit
+# at the median of both legs, so the spread measured how far the two panels overlap, not
+# what the region costs. Its prints stay in the record under the versions that computed
+# them.
 basis_series:
-  EU-CRI-H100-BASIS-US: {lead: EU-CRI-H100, reference: EU-CRI-H100-US}
   # v0.11.0 (notice 2026-N8): on-demand minus spot in each region, the price of not being
   # interrupted. A gap on any day either leg gaps.
   EU-CRI-H100-SPOTSPREAD: {lead: EU-CRI-H100, reference: EU-CRI-H100-SPOT}
   EU-CRI-H100-SPOTSPREAD-US: {lead: EU-CRI-H100-US, reference: EU-CRI-H100-SPOT-US}
   EU-CRI-H100-SPOTSPREAD-GLOBAL: {lead: EU-CRI-H100-GLOBAL, reference: EU-CRI-H100-SPOT-GLOBAL}
+
+# ---------------------------------------------------------------------------------------
+# v0.12.0 (notice 2026-N10): EU-CRI-H100-PI, a price index over the headline's sellers.
+#
+# The headline is a level: a lower weighted median over seven or eight sellers, so on
+# every print it equals one seller's posted price and it moves when a seller enters or
+# leaves the panel. From 22 September to 4 December 2026, 41 of 62 day-to-day steps were
+# zero and most steps above 2% were RunPod or vast.ai entering or leaving. This series
+# measures price change only: each seller's prices against its own prices on the last
+# print it was part of, product by product (one product per GPU count), in the currency
+# it quotes, as an equal-weight geometric mean over sellers. The rules are in
+# src/tci/chain.py and METHODOLOGY.md.
+chain:
+  series: EU-CRI-H100-PI
+  base_date: "2026-09-22"    # the first session of the current panel (v0.5.0)
+  base_value: 100.0
+  # vast.ai's price is a marketplace book, a different machine on almost every session:
+  # from 22 September to 4 December 2026 it had 0 to 3 admitted EU H100 machines a session
+  # (none on 38 of 63) and never more than one of them listed on the session before. It
+  # stays in the headline and out of this series. Named, not drawn from the segment:
+  # RunPod is in the marketplace segment and sells one fixed price.
+  exclude_offer_books: [vast.ai]
+  max_reference_age_days: 30 # a seller absent longer re-enters with no relative
+  min_matched: 5             # sellers with a relative; fewer and the session is a gap

@@ -49,11 +49,27 @@ def trim_clamp(values: Sequence[float], k: int) -> tuple[list[float], float, flo
     return [min(max(v, lo), hi) for v in values], lo, hi
 
 
-def weighted_median(pairs: Sequence[tuple[float, float]]) -> float:
+def weighted_median(
+    pairs: Sequence[tuple[float, float]], tie_tolerance: float = 0.0
+) -> float:
     """Lower weighted median of (price, weight) pairs.
 
     Sort by price ascending; return the first price at which cumulative weight reaches 50%
     of total weight. Callers guarantee a deterministic secondary order.
+
+    `tie_tolerance` (v0.12.0+, relative) is how close to half the cumulative weight must
+    come to count as reaching it. Every weight is built from small integers, so on most
+    days the sellers below the middle hold exactly half the weight and the stated rule
+    gives the lower of two prices. In floating point "exactly half" is only exact to the
+    last bit, and when the cumulative sum lands one ulp short the upper price prints:
+    CHANGELOG 0.11.1 found three headline prints ($3.49, $3.64 and $3.99 on 12 September,
+    28 September and 10 October 2026, against $3.25, $3.56 and $3.93 under the stated
+    rule), and to 4 December the record holds 16 such headline prints, the last five on
+    24 to 28 November ($4.41 against $4.39), and 19 in the neocloud series. v0.12.0 sets a
+    tolerance of 1e-9: over the 153 stored books that cleared the gate up to 4 December
+    2026, 102 cumulative sums sat within 1e-12 of half and the nearest one that was not a
+    tie was 0.95% away, so the tolerance decides only ties. It is 0 under every earlier
+    version, and with 0 the comparison is the one those prints were computed with.
     """
     if not pairs:
         raise ValueError("empty observation list")
@@ -69,10 +85,13 @@ def weighted_median(pairs: Sequence[tuple[float, float]]) -> float:
         total += w
     if total <= 0:
         raise ValueError("non-positive total weight")
+    half = 0.5 * total
+    if tie_tolerance:
+        half -= half * tie_tolerance
     cumulative = 0.0
     for price, weight in ordered:
         cumulative += weight
-        if cumulative >= 0.5 * total:
+        if cumulative >= half:
             return price
     return ordered[-1][0]  # floating-point safety net
 
@@ -220,11 +239,13 @@ def compute_print(
     # --- trim, then weighted median over offers ---------------------------------------
     k = factors.aggregation.trim_for(len(offer_pairs))
     clamped, lo, hi = trim_clamp([p for p, _, _ in offer_pairs], k)
+    tol = factors.aggregation.tie_tolerance
     value_usd = weighted_median(
         sorted(
             ((c, w) for c, (_, w, _) in zip(clamped, offer_pairs, strict=True)),
             key=lambda t: t[0],
-        )
+        ),
+        tol,
     )
     value_eur = round(value_usd / fx[0], 6) if fx else None
 
@@ -237,7 +258,7 @@ def compute_print(
         # audit shows the price the provider ACTUALLY quoted, never the clamped value —
         # the clamp is recorded as a reason instead, so the trim is visible not silent
         rep = (
-            weighted_median([(offer_pairs[i][0], offer_pairs[i][1]) for i in idx])
+            weighted_median([(offer_pairs[i][0], offer_pairs[i][1]) for i in idx], tol)
             if idx
             else min(o.price_usd for o in offers)
         )

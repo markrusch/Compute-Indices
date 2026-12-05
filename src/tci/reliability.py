@@ -40,6 +40,11 @@ GAP_REASONS = {
     "reference_gap": "the reference leg did not print",
     "lead_gap": "the lead leg did not print",
     "not_recorded": "no print was recorded: the run's output never reached the record",
+    # v0.12.0, the price index (tci.chain) and the guard around every derived series.
+    "insufficient_matches": "too few sellers matched against their own earlier prices",
+    "level_stale": "the last printed level is older than the price index can chain across",
+    "headline_gap": "the headline it is computed from did not print",
+    "computation_failed": "the series could not be computed; the failure is in the run log",
 }
 
 # A session with no row at all. Not a flag the calculation writes: the calculation never

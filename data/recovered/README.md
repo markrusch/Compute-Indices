@@ -90,3 +90,10 @@ python -m tci.run record extract --db eucri.db --base base.db --out recovered.js
 
 The rows come out identical; the header differs only in the note and in the commit of
 the code that wrote it.
+
+**Decide before 9 December 2026.** From that date the price index EU-CRI-H100-PI (v0.12.0)
+prints, and its first print chains from a replay of every stored headline session before
+it. A headline print added afterwards for any earlier date, this one included, changes
+that replay, and every stored price index print would stop reproducing. Restoring this
+session after 9 December therefore needs a methodology version that sets a new base for
+the price index.

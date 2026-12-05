@@ -18,7 +18,14 @@ code; it never writes to data/eucri.db.
 
 The retired series EU-CRI-H100-CLOUD (last computed under 0.2.0-dev, retired in v0.3.0)
 is reported as RETIRED rather than MATCH: the code that computed it no longer exists, and
-claiming to reproduce it would be a claim nobody checked.
+claiming to reproduce it would be a claim nobody checked. EU-CRI-H100-BASIS-US, retired in
+v0.12.0, is not in that list: the versions that computed it are still in the succession
+and its prints still recompute, so they are checked like any other.
+
+The price index (v0.12.0) is checked on every audit column it stores: each seller's
+native price, currency, reference date and price, relative and products, as well as the
+level. Its prints chain from the record, so a recomputation that differs on one day
+differs on every later one, which is the point.
 """
 
 from __future__ import annotations
@@ -71,6 +78,23 @@ def _num(x: float | None) -> str | None:
     return None if x is None else format(float(x), ".6f")
 
 
+# Migration 0014's columns, filled only for the price index (v0.12.0).
+CHAIN_COLUMNS = ("currency", "price_native", "ref_date", "ref_price_native", "relative",
+                 "products")
+_CHAIN_NUMBERS = frozenset({"price_native", "ref_price_native", "relative"})
+
+
+def _chain_audit(c: sqlite3.Row | dict) -> dict[str, Any]:
+    """The price index's audit columns, for a row that has them; nothing otherwise.
+
+    Every other row stores NULL there (or predates the columns), and leaving the keys out
+    for those rows is what keeps every digest published before 0.12.0 unchanged.
+    """
+    if "products" not in c.keys() or c["products"] is None:
+        return {}
+    return {k: _num(c[k]) if k in _CHAIN_NUMBERS else c[k] for k in CHAIN_COLUMNS}
+
+
 def canonical_print(head: sqlite3.Row | dict, constituents: list) -> dict[str, Any]:
     """The published content of one print, in a form that hashes the same everywhere.
 
@@ -88,6 +112,7 @@ def canonical_print(head: sqlite3.Row | dict, constituents: list) -> dict[str, A
                 "included": bool(c["included"]),
                 "exclusion_reason": c["exclusion_reason"],
                 "flags": c["flags"] or "",
+                **_chain_audit(c),
             }
             for c in constituents
         ),
@@ -140,9 +165,18 @@ def print_digest(conn: sqlite3.Connection, date: str, series: str) -> tuple[dict
 # ------------------------------------------------------------------ observations -> prints
 
 def _memory_copy(conn: sqlite3.Connection) -> sqlite3.Connection:
+    """An in-memory copy at the current schema.
+
+    Migrated, because the recomputation stores what the current code stores: the price
+    index writes columns that migration 0014 adds, and the committed database is only
+    migrated by the next daily run. The copy is thrown away; the file is never touched.
+    """
+    from tci import db
+
     mem = sqlite3.connect(":memory:")
     conn.backup(mem)
     mem.row_factory = sqlite3.Row
+    db.migrate(mem)
     return mem
 
 
@@ -185,22 +219,30 @@ def reproduce_prints(
     series: str | None = None,
 ) -> Report:
     """Recompute every stored print in [start, end] and compare with what was stored."""
-    from tci.commands import compute_all_series  # local: commands imports outputs lazily
+    from tci.commands import compute_all_series, price_index_entry, price_index_replay
 
     conn.row_factory = sqlite3.Row
     report = Report()
     mem = _memory_copy(conn)
+    # The replayed sessions before the price index's effective date are the same for
+    # every print after it, so they are replayed once here rather than once per print.
+    entry = price_index_entry()
+    dates = print_dates(conn, start, end)
+    seed = None
+    if entry is not None and dates and dates[-1] >= entry.effective_from:
+        seed = price_index_replay(conn, entry.effective_from)[1]
     previous_level = logging.getLogger("tci").level
     logging.getLogger("tci").setLevel(logging.WARNING)
     try:
-        for date in print_dates(conn, start, end):
+        for date in dates:
             stored_series = [
                 r[0] for r in conn.execute(
                     "SELECT DISTINCT series FROM daily_index WHERE date = ?", (date,)
                 )
             ]
             before = {s: print_digest(conn, date, s) for s in stored_series}
-            compute_all_series(mem, date, correction=True, fx_override=_recorded_fx(conn, date))
+            compute_all_series(mem, date, correction=True, fx_override=_recorded_fx(conn, date),
+                               chain_seed=seed)
             for s in sorted(stored_series):
                 if series and s != series:
                     continue
@@ -233,12 +275,9 @@ def reproduce_prints(
 
 def _recorded_fx(conn: sqlite3.Connection, date: str) -> tuple[float, str] | None:
     """The FX the day's prints were published with (an input recorded on each print)."""
-    row = conn.execute(
-        "SELECT fx_rate, fx_date FROM daily_index WHERE date = ? AND fx_rate IS NOT NULL"
-        " ORDER BY revision DESC LIMIT 1",
-        (date,),
-    ).fetchone()
-    return (row["fx_rate"], row["fx_date"]) if row else None
+    from tci.series_read import recorded_fx
+
+    return recorded_fx(conn, date)
 
 
 def _float(x: str | None) -> float | None:
