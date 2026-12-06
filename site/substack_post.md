@@ -1,8 +1,8 @@
-# EU-CRI weekly — 2026-12-05
+# EU-CRI weekly — 2026-12-06
 
 **EU-CRI-H100: $4.39 / GPU-hour** (€4.06 at ECB 1.0801 on 2026-12-04)
 
-Week-over-week: -0.5% · Month-over-month: +10.0% · Constituents: 8 (2 executable-quote)
+Week-over-week: +0.0% · Month-over-month: +10.0% · Constituents: 8 (2 executable-quote)
 
 7-day mean: $4.40
 
@@ -14,7 +14,7 @@ Dispersion: cheapest constituent $2.04, dearest $5.56 — a 2.7x spread for the 
 |---|---|---|---|
 | seeweb | list | $2.04 | 10 |
 | scaleway | list | $3.42 | 10 |
-| vast.ai | executable | $3.87 | 20 |
+| vast.ai | executable | $3.94 | 20 |
 | runpod | executable | $4.39 | 20 |
 | digitalocean | list | $4.41 | 10 |
 | nebius | list | $4.50 | 10 |

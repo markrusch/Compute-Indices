@@ -873,7 +873,7 @@
    "tenor_months": 1
   }
  ],
- "date": "2026-12-05",
+ "date": "2026-12-06",
  "excluded": [],
  "note": "Published commitment discounts. A ratio is committed / same-day on-demand price for one seller's same product, region and currency. `schedule` restates each seller's rate card as one median ratio per variant and tenor. A `cells` entry pools sellers and is shown only with at least 3 sellers. A research table, not an index series.",
  "pairs": [
@@ -902,6 +902,34 @@
    "provider": "azure",
    "ratio": 0.3711,
    "region": "francecentral",
+   "source": "azure_retail",
+   "tenor_months": 36
+  },
+  {
+   "committed": 3.1213,
+   "country": "DE",
+   "currency": "USD",
+   "gpu_model": "A100_PCIE",
+   "gpus": 1,
+   "on_demand": 4.775,
+   "product": "Standard_NC24ads_A100_v4",
+   "provider": "azure",
+   "ratio": 0.6537,
+   "region": "germanywestcentral",
+   "source": "azure_retail",
+   "tenor_months": 12
+  },
+  {
+   "committed": 1.772,
+   "country": "DE",
+   "currency": "USD",
+   "gpu_model": "A100_PCIE",
+   "gpus": 1,
+   "on_demand": 4.775,
+   "product": "Standard_NC24ads_A100_v4",
+   "provider": "azure",
+   "ratio": 0.3711,
+   "region": "germanywestcentral",
    "source": "azure_retail",
    "tenor_months": 36
   },
@@ -1103,6 +1131,34 @@
   },
   {
    "committed": 3.1213,
+   "country": "DE",
+   "currency": "USD",
+   "gpu_model": "A100_PCIE",
+   "gpus": 2,
+   "on_demand": 4.775,
+   "product": "Standard_NC48ads_A100_v4",
+   "provider": "azure",
+   "ratio": 0.6537,
+   "region": "germanywestcentral",
+   "source": "azure_retail",
+   "tenor_months": 12
+  },
+  {
+   "committed": 1.772,
+   "country": "DE",
+   "currency": "USD",
+   "gpu_model": "A100_PCIE",
+   "gpus": 2,
+   "on_demand": 4.775,
+   "product": "Standard_NC48ads_A100_v4",
+   "provider": "azure",
+   "ratio": 0.3711,
+   "region": "germanywestcentral",
+   "source": "azure_retail",
+   "tenor_months": 36
+  },
+  {
+   "committed": 3.1213,
    "country": "IT",
    "currency": "USD",
    "gpu_model": "A100_PCIE",
@@ -1294,6 +1350,34 @@
    "provider": "azure",
    "ratio": 0.3711,
    "region": "francecentral",
+   "source": "azure_retail",
+   "tenor_months": 36
+  },
+  {
+   "committed": 3.1213,
+   "country": "DE",
+   "currency": "USD",
+   "gpu_model": "A100_PCIE",
+   "gpus": 4,
+   "on_demand": 4.775,
+   "product": "Standard_NC96ads_A100_v4",
+   "provider": "azure",
+   "ratio": 0.6537,
+   "region": "germanywestcentral",
+   "source": "azure_retail",
+   "tenor_months": 12
+  },
+  {
+   "committed": 1.772,
+   "country": "DE",
+   "currency": "USD",
+   "gpu_model": "A100_PCIE",
+   "gpus": 4,
+   "on_demand": 4.775,
+   "product": "Standard_NC96ads_A100_v4",
+   "provider": "azure",
+   "ratio": 0.3711,
+   "region": "germanywestcentral",
    "source": "azure_retail",
    "tenor_months": 36
   },
@@ -1914,6 +1998,34 @@
    "tenor_months": 36
   },
   {
+   "committed": 6.8055,
+   "country": "DE",
+   "currency": "USD",
+   "gpu_model": "H100_PCIE",
+   "gpus": 1,
+   "on_demand": 9.074,
+   "product": "Standard_NC40ads_H100_v5",
+   "provider": "azure",
+   "ratio": 0.75,
+   "region": "germanywestcentral",
+   "source": "azure_retail",
+   "tenor_months": 12
+  },
+  {
+   "committed": 4.9907,
+   "country": "DE",
+   "currency": "USD",
+   "gpu_model": "H100_PCIE",
+   "gpus": 1,
+   "on_demand": 9.074,
+   "product": "Standard_NC40ads_H100_v5",
+   "provider": "azure",
+   "ratio": 0.55,
+   "region": "germanywestcentral",
+   "source": "azure_retail",
+   "tenor_months": 36
+  },
+  {
    "committed": 6.282,
    "country": "IE",
    "currency": "USD",
@@ -2022,6 +2134,34 @@
    "provider": "azure",
    "ratio": 0.55,
    "region": "westeurope",
+   "source": "azure_retail",
+   "tenor_months": 36
+  },
+  {
+   "committed": 6.8055,
+   "country": "DE",
+   "currency": "USD",
+   "gpu_model": "H100_PCIE",
+   "gpus": 2,
+   "on_demand": 9.074,
+   "product": "Standard_NC80adis_H100_v5",
+   "provider": "azure",
+   "ratio": 0.75,
+   "region": "germanywestcentral",
+   "source": "azure_retail",
+   "tenor_months": 12
+  },
+  {
+   "committed": 4.9907,
+   "country": "DE",
+   "currency": "USD",
+   "gpu_model": "H100_PCIE",
+   "gpus": 2,
+   "on_demand": 9.074,
+   "product": "Standard_NC80adis_H100_v5",
+   "provider": "azure",
+   "ratio": 0.55,
+   "region": "germanywestcentral",
    "source": "azure_retail",
    "tenor_months": 36
   },
@@ -2624,6 +2764,34 @@
    "provider": "azure",
    "ratio": 0.4979,
    "region": "francecentral",
+   "source": "azure_retail",
+   "tenor_months": 36
+  },
+  {
+   "committed": 7.5597,
+   "country": "DE",
+   "currency": "USD",
+   "gpu_model": "H200_SXM",
+   "gpus": 8,
+   "on_demand": 13.78,
+   "product": "Standard_ND96isr_H200_v5",
+   "provider": "azure",
+   "ratio": 0.5486,
+   "region": "germanywestcentral",
+   "source": "azure_retail",
+   "tenor_months": 12
+  },
+  {
+   "committed": 6.8611,
+   "country": "DE",
+   "currency": "USD",
+   "gpu_model": "H200_SXM",
+   "gpus": 8,
+   "on_demand": 13.78,
+   "product": "Standard_ND96isr_H200_v5",
+   "provider": "azure",
+   "ratio": 0.4979,
+   "region": "germanywestcentral",
    "source": "azure_retail",
    "tenor_months": 36
   },
@@ -4462,12 +4630,12 @@
    "tenor_months": 6
   },
   {
-   "committed": 2.5196,
+   "committed": 2.5323,
    "country": null,
    "currency": "USD",
    "gpu_model": "A100_SXM",
    "gpus": null,
-   "on_demand": 2.571,
+   "on_demand": 2.584,
    "product": "self-service GPU instances",
    "provider": "verda",
    "ratio": 0.98,
@@ -4476,12 +4644,12 @@
    "tenor_months": 1
   },
   {
-   "committed": 2.4939,
+   "committed": 2.5065,
    "country": null,
    "currency": "USD",
    "gpu_model": "A100_SXM",
    "gpus": null,
-   "on_demand": 2.571,
+   "on_demand": 2.584,
    "product": "self-service GPU instances",
    "provider": "verda",
    "ratio": 0.97,
@@ -4490,12 +4658,12 @@
    "tenor_months": 3
   },
   {
-   "committed": 2.4682,
+   "committed": 2.4806,
    "country": null,
    "currency": "USD",
    "gpu_model": "A100_SXM",
    "gpus": null,
-   "on_demand": 2.571,
+   "on_demand": 2.584,
    "product": "self-service GPU instances",
    "provider": "verda",
    "ratio": 0.96,
@@ -4504,12 +4672,12 @@
    "tenor_months": 6
   },
   {
-   "committed": 2.3653,
+   "committed": 2.3773,
    "country": null,
    "currency": "USD",
    "gpu_model": "A100_SXM",
    "gpus": null,
-   "on_demand": 2.571,
+   "on_demand": 2.584,
    "product": "self-service GPU instances",
    "provider": "verda",
    "ratio": 0.92,
@@ -4518,12 +4686,12 @@
    "tenor_months": 12
   },
   {
-   "committed": 1.9283,
+   "committed": 1.938,
    "country": null,
    "currency": "USD",
    "gpu_model": "A100_SXM",
    "gpus": null,
-   "on_demand": 2.571,
+   "on_demand": 2.584,
    "product": "self-service GPU instances",
    "provider": "verda",
    "ratio": 0.75,
@@ -4532,12 +4700,12 @@
    "tenor_months": 24
   },
   {
-   "committed": 1.7322,
+   "committed": 1.715,
    "country": null,
    "currency": "USD",
    "gpu_model": "A100_SXM_40GB",
    "gpus": null,
-   "on_demand": 1.7675,
+   "on_demand": 1.75,
    "product": "self-service GPU instances",
    "provider": "verda",
    "ratio": 0.98,
@@ -4546,12 +4714,12 @@
    "tenor_months": 1
   },
   {
-   "committed": 1.7145,
+   "committed": 1.6975,
    "country": null,
    "currency": "USD",
    "gpu_model": "A100_SXM_40GB",
    "gpus": null,
-   "on_demand": 1.7675,
+   "on_demand": 1.75,
    "product": "self-service GPU instances",
    "provider": "verda",
    "ratio": 0.97,
@@ -4560,12 +4728,12 @@
    "tenor_months": 3
   },
   {
-   "committed": 1.6968,
+   "committed": 1.68,
    "country": null,
    "currency": "USD",
    "gpu_model": "A100_SXM_40GB",
    "gpus": null,
-   "on_demand": 1.7675,
+   "on_demand": 1.75,
    "product": "self-service GPU instances",
    "provider": "verda",
    "ratio": 0.96,
@@ -4574,12 +4742,12 @@
    "tenor_months": 6
   },
   {
-   "committed": 1.6261,
+   "committed": 1.61,
    "country": null,
    "currency": "USD",
    "gpu_model": "A100_SXM_40GB",
    "gpus": null,
-   "on_demand": 1.7675,
+   "on_demand": 1.75,
    "product": "self-service GPU instances",
    "provider": "verda",
    "ratio": 0.92,
@@ -4588,12 +4756,12 @@
    "tenor_months": 12
   },
   {
-   "committed": 1.3256,
+   "committed": 1.3125,
    "country": null,
    "currency": "USD",
    "gpu_model": "A100_SXM_40GB",
    "gpus": null,
-   "on_demand": 1.7675,
+   "on_demand": 1.75,
    "product": "self-service GPU instances",
    "provider": "verda",
    "ratio": 0.75,
@@ -4602,12 +4770,12 @@
    "tenor_months": 24
   },
   {
-   "committed": 10.1822,
+   "committed": 10.2312,
    "country": null,
    "currency": "USD",
    "gpu_model": "B200_SXM",
    "gpus": null,
-   "on_demand": 10.39,
+   "on_demand": 10.44,
    "product": "self-service GPU instances",
    "provider": "verda",
    "ratio": 0.98,
@@ -4616,12 +4784,12 @@
    "tenor_months": 1
   },
   {
-   "committed": 10.0783,
+   "committed": 10.1268,
    "country": null,
    "currency": "USD",
    "gpu_model": "B200_SXM",
    "gpus": null,
-   "on_demand": 10.39,
+   "on_demand": 10.44,
    "product": "self-service GPU instances",
    "provider": "verda",
    "ratio": 0.97,
@@ -4630,12 +4798,12 @@
    "tenor_months": 3
   },
   {
-   "committed": 9.9744,
+   "committed": 10.0224,
    "country": null,
    "currency": "USD",
    "gpu_model": "B200_SXM",
    "gpus": null,
-   "on_demand": 10.39,
+   "on_demand": 10.44,
    "product": "self-service GPU instances",
    "provider": "verda",
    "ratio": 0.96,
@@ -4644,12 +4812,12 @@
    "tenor_months": 6
   },
   {
-   "committed": 9.5588,
+   "committed": 9.6048,
    "country": null,
    "currency": "USD",
    "gpu_model": "B200_SXM",
    "gpus": null,
-   "on_demand": 10.39,
+   "on_demand": 10.44,
    "product": "self-service GPU instances",
    "provider": "verda",
    "ratio": 0.92,
@@ -4658,12 +4826,12 @@
    "tenor_months": 12
   },
   {
-   "committed": 7.7925,
+   "committed": 7.83,
    "country": null,
    "currency": "USD",
    "gpu_model": "B200_SXM",
    "gpus": null,
-   "on_demand": 10.39,
+   "on_demand": 10.44,
    "product": "self-service GPU instances",
    "provider": "verda",
    "ratio": 0.75,
@@ -4672,12 +4840,12 @@
    "tenor_months": 24
   },
   {
-   "committed": 13.2986,
+   "committed": 13.4358,
    "country": null,
    "currency": "USD",
    "gpu_model": "B300_SXM",
    "gpus": null,
-   "on_demand": 13.57,
+   "on_demand": 13.71,
    "product": "self-service GPU instances",
    "provider": "verda",
    "ratio": 0.98,
@@ -4686,12 +4854,12 @@
    "tenor_months": 1
   },
   {
-   "committed": 13.1629,
+   "committed": 13.2987,
    "country": null,
    "currency": "USD",
    "gpu_model": "B300_SXM",
    "gpus": null,
-   "on_demand": 13.57,
+   "on_demand": 13.71,
    "product": "self-service GPU instances",
    "provider": "verda",
    "ratio": 0.97,
@@ -4700,12 +4868,12 @@
    "tenor_months": 3
   },
   {
-   "committed": 13.0272,
+   "committed": 13.1616,
    "country": null,
    "currency": "USD",
    "gpu_model": "B300_SXM",
    "gpus": null,
-   "on_demand": 13.57,
+   "on_demand": 13.71,
    "product": "self-service GPU instances",
    "provider": "verda",
    "ratio": 0.96,
@@ -4714,12 +4882,12 @@
    "tenor_months": 6
   },
   {
-   "committed": 12.4844,
+   "committed": 12.6132,
    "country": null,
    "currency": "USD",
    "gpu_model": "B300_SXM",
    "gpus": null,
-   "on_demand": 13.57,
+   "on_demand": 13.71,
    "product": "self-service GPU instances",
    "provider": "verda",
    "ratio": 0.92,
@@ -4728,12 +4896,12 @@
    "tenor_months": 12
   },
   {
-   "committed": 10.1775,
+   "committed": 10.2825,
    "country": null,
    "currency": "USD",
    "gpu_model": "B300_SXM",
    "gpus": null,
-   "on_demand": 13.57,
+   "on_demand": 13.71,
    "product": "self-service GPU instances",
    "provider": "verda",
    "ratio": 0.75,
@@ -4812,12 +4980,12 @@
    "tenor_months": 24
   },
   {
-   "committed": 7.1834,
+   "committed": 7.2544,
    "country": null,
    "currency": "USD",
    "gpu_model": "H200_SXM",
    "gpus": null,
-   "on_demand": 7.33,
+   "on_demand": 7.4025,
    "product": "self-service GPU instances",
    "provider": "verda",
    "ratio": 0.98,
@@ -4826,12 +4994,12 @@
    "tenor_months": 1
   },
   {
-   "committed": 7.1101,
+   "committed": 7.1804,
    "country": null,
    "currency": "USD",
    "gpu_model": "H200_SXM",
    "gpus": null,
-   "on_demand": 7.33,
+   "on_demand": 7.4025,
    "product": "self-service GPU instances",
    "provider": "verda",
    "ratio": 0.97,
@@ -4840,12 +5008,12 @@
    "tenor_months": 3
   },
   {
-   "committed": 7.0368,
+   "committed": 7.1064,
    "country": null,
    "currency": "USD",
    "gpu_model": "H200_SXM",
    "gpus": null,
-   "on_demand": 7.33,
+   "on_demand": 7.4025,
    "product": "self-service GPU instances",
    "provider": "verda",
    "ratio": 0.96,
@@ -4854,12 +5022,12 @@
    "tenor_months": 6
   },
   {
-   "committed": 6.7436,
+   "committed": 6.8103,
    "country": null,
    "currency": "USD",
    "gpu_model": "H200_SXM",
    "gpus": null,
-   "on_demand": 7.33,
+   "on_demand": 7.4025,
    "product": "self-service GPU instances",
    "provider": "verda",
    "ratio": 0.92,
@@ -4868,12 +5036,12 @@
    "tenor_months": 12
   },
   {
-   "committed": 5.4975,
+   "committed": 5.5519,
    "country": null,
    "currency": "USD",
    "gpu_model": "H200_SXM",
    "gpus": null,
-   "on_demand": 7.33,
+   "on_demand": 7.4025,
    "product": "self-service GPU instances",
    "provider": "verda",
    "ratio": 0.75,
@@ -4892,7 +5060,7 @@
     "3": 0.03,
     "6": 0.04
    },
-   "last_verified": "2026-12-05",
+   "last_verified": "2026-12-06",
    "provider": "verda",
    "segment": "neocloud",
    "url": "https://verda.com/pricing"
@@ -4904,7 +5072,7 @@
    "max_ratio": 0.6537,
    "median_ratio": 0.6537,
    "min_ratio": 0.6536,
-   "n_configs": 21,
+   "n_configs": 24,
    "provider": "azure",
    "segment": "hyperscaler",
    "tenor_months": 12
@@ -4914,7 +5082,7 @@
    "max_ratio": 0.3711,
    "median_ratio": 0.3711,
    "min_ratio": 0.3711,
-   "n_configs": 21,
+   "n_configs": 24,
    "provider": "azure",
    "segment": "hyperscaler",
    "tenor_months": 36
@@ -4944,7 +5112,7 @@
    "max_ratio": 0.75,
    "median_ratio": 0.75,
    "min_ratio": 0.75,
-   "n_configs": 8,
+   "n_configs": 10,
    "provider": "azure",
    "segment": "hyperscaler",
    "tenor_months": 12
@@ -4954,7 +5122,7 @@
    "max_ratio": 0.55,
    "median_ratio": 0.55,
    "min_ratio": 0.55,
-   "n_configs": 8,
+   "n_configs": 10,
    "provider": "azure",
    "segment": "hyperscaler",
    "tenor_months": 36
@@ -4994,7 +5162,7 @@
    "max_ratio": 0.5486,
    "median_ratio": 0.5486,
    "min_ratio": 0.5486,
-   "n_configs": 7,
+   "n_configs": 8,
    "provider": "azure",
    "segment": "hyperscaler",
    "tenor_months": 12
@@ -5004,7 +5172,7 @@
    "max_ratio": 0.4979,
    "median_ratio": 0.4979,
    "min_ratio": 0.4979,
-   "n_configs": 7,
+   "n_configs": 8,
    "provider": "azure",
    "segment": "hyperscaler",
    "tenor_months": 36
