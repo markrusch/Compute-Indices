@@ -1,51 +1,9 @@
 {
- "generated_utc": "2026-12-07T06:23:09Z",
+ "generated_utc": "2026-12-07T07:13:57Z",
  "latest": {
-  "at_utc": "2026-12-07T06:23:02Z",
+  "at_utc": "2026-12-07T07:13:48Z",
   "constituents": {
    "EU-CRI-H100": [
-    {
-     "price_usd": 4.41,
-     "provider": "digitalocean",
-     "weight_pct": 12.5
-    },
-    {
-     "price_usd": 4.59,
-     "provider": "lambdalabs",
-     "weight_pct": 12.5
-    },
-    {
-     "price_usd": 4.5,
-     "provider": "nebius",
-     "weight_pct": 12.5
-    },
-    {
-     "price_usd": 4.39,
-     "provider": "runpod",
-     "weight_pct": 25.0
-    },
-    {
-     "price_usd": 3.419975,
-     "provider": "scaleway",
-     "weight_pct": 12.5
-    },
-    {
-     "price_usd": 2.041389,
-     "provider": "seeweb",
-     "weight_pct": 12.5
-    },
-    {
-     "price_usd": 5.5625,
-     "provider": "verda",
-     "weight_pct": 12.5
-    }
-   ],
-   "EU-CRI-H100-GLOBAL": [
-    {
-     "price_usd": 2.99,
-     "provider": "civo",
-     "weight_pct": 10.0
-    },
     {
      "price_usd": 4.41,
      "provider": "digitalocean",
@@ -77,14 +35,66 @@
      "weight_pct": 10.0
     },
     {
+     "price_usd": 4.201022,
+     "provider": "vast.ai",
+     "weight_pct": 20.0
+    },
+    {
      "price_usd": 5.5625,
      "provider": "verda",
      "weight_pct": 10.0
+    }
+   ],
+   "EU-CRI-H100-GLOBAL": [
+    {
+     "price_usd": 2.99,
+     "provider": "civo",
+     "weight_pct": 8.333333
+    },
+    {
+     "price_usd": 4.41,
+     "provider": "digitalocean",
+     "weight_pct": 8.333333
+    },
+    {
+     "price_usd": 4.59,
+     "provider": "lambdalabs",
+     "weight_pct": 8.333333
+    },
+    {
+     "price_usd": 4.5,
+     "provider": "nebius",
+     "weight_pct": 8.333333
+    },
+    {
+     "price_usd": 4.39,
+     "provider": "runpod",
+     "weight_pct": 16.666667
+    },
+    {
+     "price_usd": 3.419975,
+     "provider": "scaleway",
+     "weight_pct": 8.333333
+    },
+    {
+     "price_usd": 2.041389,
+     "provider": "seeweb",
+     "weight_pct": 8.333333
+    },
+    {
+     "price_usd": 4.201022,
+     "provider": "vast.ai",
+     "weight_pct": 16.666667
+    },
+    {
+     "price_usd": 5.5625,
+     "provider": "verda",
+     "weight_pct": 8.333333
     },
     {
      "price_usd": 1.99,
      "provider": "voltagepark",
-     "weight_pct": 10.0
+     "weight_pct": 8.333333
     }
    ],
    "EU-CRI-H100-NC": [
@@ -176,19 +186,19 @@
   },
   "origin": "intraday",
   "source_age_minutes": {
-   "azure_retail": 1151,
-   "civo": 71,
-   "digitalocean": 71,
+   "azure_retail": 1202,
+   "civo": 122,
+   "digitalocean": 122,
    "gpuhunt": 0,
-   "lambda_pricing": 71,
-   "latitude": 71,
-   "ovh": 71,
+   "lambda_pricing": 122,
+   "latitude": 122,
+   "ovh": 121,
    "runpod": 0,
-   "scaleway": 71,
-   "seeweb": 71,
+   "scaleway": 122,
+   "seeweb": 122,
    "static_yaml": 0,
    "vast_ai": 0,
-   "voltagepark": 71
+   "voltagepark": 122
   },
   "sources_missing": [
    "coreweave",
@@ -217,15 +227,15 @@
    },
    "EU-CRI-H100": {
     "flags": "",
-    "n_sources": 7,
-    "value_eur": 4.082955,
-    "value_usd": 4.41
+    "n_sources": 8,
+    "value_eur": 4.064438,
+    "value_usd": 4.39
    },
    "EU-CRI-H100-GLOBAL": {
     "flags": "",
-    "n_sources": 9,
-    "value_eur": 4.064438,
-    "value_usd": 4.39
+    "n_sources": 10,
+    "value_eur": 3.889475,
+    "value_usd": 4.201022
    },
    "EU-CRI-H100-HS": {
     "flags": "insufficient_sources",
@@ -235,7 +245,7 @@
    },
    "EU-CRI-H100-MKT": {
     "flags": "insufficient_sources",
-    "n_sources": 1,
+    "n_sources": 2,
     "value_eur": null,
     "value_usd": null
    },
@@ -1803,7 +1813,7 @@
   },
   "coreweave": {
    "consecutive_failures": 3,
-   "last_error": "RuntimeError: coreweave: section heading '<h2 data-heading-class=\"\" class=\"heading-32-20\">On-demand GPU instances</h2>' appears 0x (need exactly 1) -- page reshaped; refusing to guess section bounds (the CPU tables below reuse the same row markup, and a JSON-LD block can repeat the heading text as data, not markup)",
+   "last_error": "RuntimeError: coreweave: section heading '<h2 data-heading-class=\"\" class=\"heading-32-20\">On-demand GPU instances</h2>' appears 0x (need exactly 1) -- page reshaped; refusing to guess section bounds (the CPU tables below reuse the same row markup, and a JSON-LD block can repeat the heading text as d",
    "last_ok_utc": null
   },
   "crusoe": {
@@ -1819,7 +1829,7 @@
   "gpuhunt": {
    "consecutive_failures": 0,
    "last_error": null,
-   "last_ok_utc": "2026-12-07T06:22:55Z"
+   "last_ok_utc": "2026-12-07T07:13:42Z"
   },
   "hyperstack": {
    "consecutive_failures": 5,
@@ -1844,7 +1854,7 @@
   "runpod": {
    "consecutive_failures": 0,
    "last_error": null,
-   "last_ok_utc": "2026-12-07T06:22:55Z"
+   "last_ok_utc": "2026-12-07T07:13:41Z"
   },
   "scaleway": {
    "consecutive_failures": 0,
@@ -1859,7 +1869,7 @@
   "static_yaml": {
    "consecutive_failures": 0,
    "last_error": null,
-   "last_ok_utc": "2026-12-07T06:22:54Z"
+   "last_ok_utc": "2026-12-07T07:13:40Z"
   },
   "together": {
    "consecutive_failures": 3,
@@ -1869,7 +1879,7 @@
   "vast_ai": {
    "consecutive_failures": 0,
    "last_error": null,
-   "last_ok_utc": "2026-12-07T06:23:02Z"
+   "last_ok_utc": "2026-12-07T07:13:48Z"
   },
   "voltagepark": {
    "consecutive_failures": 0,
