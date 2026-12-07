@@ -1,8 +1,8 @@
-# EU-CRI weekly — 2026-12-06
+# EU-CRI weekly — 2026-12-07
 
-**EU-CRI-H100: $4.39 / GPU-hour** (€4.06 at ECB 1.0801 on 2026-12-04)
+**EU-CRI-H100: $4.41 / GPU-hour** (€4.08 at ECB 1.0801 on 2026-12-04)
 
-Week-over-week: +0.0% · Month-over-month: +10.0% · Constituents: 8 (2 executable-quote)
+Week-over-week: +0.0% · Month-over-month: +10.5% · Constituents: 7 (1 executable-quote)
 
 7-day mean: $4.40
 
@@ -12,14 +12,13 @@ Dispersion: cheapest constituent $2.04, dearest $5.56 — a 2.7x spread for the 
 
 | provider | tier | $/GPU-hr | weight |
 |---|---|---|---|
-| seeweb | list | $2.04 | 10 |
-| scaleway | list | $3.42 | 10 |
-| vast.ai | executable | $3.94 | 20 |
-| runpod | executable | $4.39 | 20 |
-| digitalocean | list | $4.41 | 10 |
-| nebius | list | $4.50 | 10 |
-| lambdalabs | list | $4.59 | 10 |
-| verda | list | $5.56 | 10 |
+| seeweb | list | $2.04 | 12 |
+| scaleway | list | $3.42 | 12 |
+| runpod | executable | $4.39 | 25 |
+| digitalocean | list | $4.41 | 12 |
+| nebius | list | $4.50 | 12 |
+| lambdalabs | list | $4.59 | 12 |
+| verda | list | $5.56 | 12 |
 | aws |  | $0.00 | 0 | *(excluded: out_of_population)*
 | azure |  | $0.00 | 0 | *(excluded: out_of_population)*
 | gcp |  | $0.00 | 0 | *(excluded: out_of_population)*
