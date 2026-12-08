@@ -1,7 +1,7 @@
 {
- "generated_utc": "2026-12-08T16:11:00Z",
+ "generated_utc": "2026-12-08T17:09:04Z",
  "latest": {
-  "at_utc": "2026-12-08T16:10:53Z",
+  "at_utc": "2026-12-08T17:08:57Z",
   "constituents": {
    "EU-CRI-H100": [
     {
@@ -176,19 +176,19 @@
   },
   "origin": "intraday",
   "source_age_minutes": {
-   "azure_retail": 297,
-   "civo": 297,
-   "digitalocean": 297,
+   "azure_retail": 355,
+   "civo": 0,
+   "digitalocean": 0,
    "gpuhunt": 0,
-   "lambda_pricing": 297,
-   "latitude": 297,
-   "ovh": 297,
+   "lambda_pricing": 0,
+   "latitude": 355,
+   "ovh": 0,
    "runpod": 0,
-   "scaleway": 299,
-   "seeweb": 297,
+   "scaleway": 0,
+   "seeweb": 0,
    "static_yaml": 0,
    "vast_ai": 0,
-   "voltagepark": 297
+   "voltagepark": 0
   },
   "sources_missing": [
    "coreweave",
@@ -1799,7 +1799,7 @@
   "civo": {
    "consecutive_failures": 0,
    "last_error": null,
-   "last_ok_utc": "2026-12-08T11:13:27Z"
+   "last_ok_utc": "2026-12-08T17:08:53Z"
   },
   "coreweave": {
    "consecutive_failures": 3,
@@ -1814,12 +1814,12 @@
   "digitalocean": {
    "consecutive_failures": 0,
    "last_error": null,
-   "last_ok_utc": "2026-12-08T11:13:28Z"
+   "last_ok_utc": "2026-12-08T17:08:52Z"
   },
   "gpuhunt": {
    "consecutive_failures": 0,
    "last_error": null,
-   "last_ok_utc": "2026-12-08T16:10:48Z"
+   "last_ok_utc": "2026-12-08T17:08:51Z"
   },
   "hyperstack": {
    "consecutive_failures": 5,
@@ -1829,37 +1829,37 @@
   "lambda_pricing": {
    "consecutive_failures": 0,
    "last_error": null,
-   "last_ok_utc": "2026-12-08T11:13:29Z"
+   "last_ok_utc": "2026-12-08T17:08:52Z"
   },
   "latitude": {
-   "consecutive_failures": 0,
-   "last_error": null,
+   "consecutive_failures": 1,
+   "last_error": "RuntimeError: latitude: no bare-metal plan blobs found in flight data -- page shape changed",
    "last_ok_utc": "2026-12-08T11:13:28Z"
   },
   "ovh": {
    "consecutive_failures": 0,
    "last_error": null,
-   "last_ok_utc": "2026-12-08T11:13:25Z"
+   "last_ok_utc": "2026-12-08T17:08:56Z"
   },
   "runpod": {
    "consecutive_failures": 0,
    "last_error": null,
-   "last_ok_utc": "2026-12-08T16:10:47Z"
+   "last_ok_utc": "2026-12-08T17:08:51Z"
   },
   "scaleway": {
    "consecutive_failures": 0,
    "last_error": null,
-   "last_ok_utc": "2026-12-08T11:11:51Z"
+   "last_ok_utc": "2026-12-08T17:08:52Z"
   },
   "seeweb": {
    "consecutive_failures": 0,
    "last_error": null,
-   "last_ok_utc": "2026-12-08T11:13:16Z"
+   "last_ok_utc": "2026-12-08T17:08:51Z"
   },
   "static_yaml": {
    "consecutive_failures": 0,
    "last_error": null,
-   "last_ok_utc": "2026-12-08T16:10:46Z"
+   "last_ok_utc": "2026-12-08T17:08:50Z"
   },
   "together": {
    "consecutive_failures": 3,
@@ -1869,12 +1869,12 @@
   "vast_ai": {
    "consecutive_failures": 0,
    "last_error": null,
-   "last_ok_utc": "2026-12-08T16:10:53Z"
+   "last_ok_utc": "2026-12-08T17:08:57Z"
   },
   "voltagepark": {
    "consecutive_failures": 0,
    "last_error": null,
-   "last_ok_utc": "2026-12-08T11:13:28Z"
+   "last_ok_utc": "2026-12-08T17:08:52Z"
   }
  },
  "store_problems": {}
