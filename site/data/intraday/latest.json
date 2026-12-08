@@ -1,7 +1,7 @@
 {
- "generated_utc": "2026-12-08T11:09:27Z",
+ "generated_utc": "2026-12-08T12:14:25Z",
  "latest": {
-  "at_utc": "2026-12-08T10:10:12Z",
+  "at_utc": "2026-12-08T12:14:18Z",
   "constituents": {
    "EU-CRI-H100": [
     {
@@ -25,12 +25,12 @@
      "weight_pct": 25.0
     },
     {
-     "price_usd": 3.419975,
+     "price_usd": 3.440239,
      "provider": "scaleway",
      "weight_pct": 12.5
     },
     {
-     "price_usd": 2.041389,
+     "price_usd": 2.053485,
      "provider": "seeweb",
      "weight_pct": 12.5
     },
@@ -67,12 +67,12 @@
      "weight_pct": 20.0
     },
     {
-     "price_usd": 3.419975,
+     "price_usd": 3.440239,
      "provider": "scaleway",
      "weight_pct": 10.0
     },
     {
-     "price_usd": 2.041389,
+     "price_usd": 2.053485,
      "provider": "seeweb",
      "weight_pct": 10.0
     },
@@ -104,12 +104,12 @@
      "weight_pct": 16.666667
     },
     {
-     "price_usd": 3.419975,
+     "price_usd": 3.440239,
      "provider": "scaleway",
      "weight_pct": 16.666667
     },
     {
-     "price_usd": 2.041389,
+     "price_usd": 2.053485,
      "provider": "seeweb",
      "weight_pct": 16.666667
     },
@@ -176,19 +176,19 @@
   },
   "origin": "intraday",
   "source_age_minutes": {
-   "azure_retail": 1372,
-   "civo": 300,
-   "digitalocean": 300,
+   "azure_retail": 61,
+   "civo": 60,
+   "digitalocean": 60,
    "gpuhunt": 0,
-   "lambda_pricing": 300,
-   "latitude": 300,
-   "ovh": 300,
+   "lambda_pricing": 60,
+   "latitude": 60,
+   "ovh": 60,
    "runpod": 0,
-   "scaleway": 300,
-   "seeweb": 300,
+   "scaleway": 62,
+   "seeweb": 61,
    "static_yaml": 0,
    "vast_ai": 0,
-   "voltagepark": 300
+   "voltagepark": 60
   },
   "sources_missing": [
    "coreweave",
@@ -218,13 +218,13 @@
    "EU-CRI-H100": {
     "flags": "",
     "n_sources": 7,
-    "value_eur": 4.082955,
+    "value_eur": 4.058905,
     "value_usd": 4.41
    },
    "EU-CRI-H100-GLOBAL": {
     "flags": "",
     "n_sources": 9,
-    "value_eur": 4.064438,
+    "value_eur": 4.040497,
     "value_usd": 4.39
    },
    "EU-CRI-H100-HS": {
@@ -242,7 +242,7 @@
    "EU-CRI-H100-NC": {
     "flags": "no_executable_input",
     "n_sources": 6,
-    "value_eur": 4.082955,
+    "value_eur": 4.058905,
     "value_usd": 4.41
    },
    "EU-CRI-H100-PCIE": {
@@ -254,13 +254,13 @@
    "EU-CRI-H100-SPOT": {
     "flags": "no_executable_input",
     "n_sources": 5,
-    "value_eur": 2.601611,
+    "value_eur": 2.586286,
     "value_usd": 2.81
    },
    "EU-CRI-H100-SPOT-GLOBAL": {
     "flags": "no_executable_input",
     "n_sources": 5,
-    "value_eur": 2.601611,
+    "value_eur": 2.586286,
     "value_usd": 2.81
    },
    "EU-CRI-H100-SPOT-US": {
@@ -615,7 +615,7 @@
   "EU-CRI-H100": [
    {
     "date": "2026-12-08",
-    "fixing_usd": null,
+    "fixing_usd": 4.41,
     "n_points": 3,
     "reason": null,
     "value_usd": 4.403333
@@ -722,7 +722,7 @@
   "EU-CRI-H100-GLOBAL": [
    {
     "date": "2026-12-08",
-    "fixing_usd": null,
+    "fixing_usd": 4.39,
     "n_points": 3,
     "reason": null,
     "value_usd": 4.238119
@@ -1043,7 +1043,7 @@
   "EU-CRI-H100-NC": [
    {
     "date": "2026-12-08",
-    "fixing_usd": null,
+    "fixing_usd": 4.41,
     "n_points": 3,
     "reason": null,
     "value_usd": 4.41
@@ -1257,7 +1257,7 @@
   "EU-CRI-H100-SPOT": [
    {
     "date": "2026-12-08",
-    "fixing_usd": null,
+    "fixing_usd": 2.81,
     "n_points": 3,
     "reason": null,
     "value_usd": 2.81
@@ -1364,7 +1364,7 @@
   "EU-CRI-H100-SPOT-GLOBAL": [
    {
     "date": "2026-12-08",
-    "fixing_usd": null,
+    "fixing_usd": 2.81,
     "n_points": 3,
     "reason": null,
     "value_usd": 2.81
@@ -1792,14 +1792,14 @@
  },
  "sources": {
   "azure_retail": {
-   "consecutive_failures": 1,
-   "last_error": "timed out after 300s",
-   "last_ok_utc": "2026-12-07T11:17:50Z"
+   "consecutive_failures": 0,
+   "last_error": null,
+   "last_ok_utc": "2026-12-08T11:13:13Z"
   },
   "civo": {
    "consecutive_failures": 0,
    "last_error": null,
-   "last_ok_utc": "2026-12-08T05:09:47Z"
+   "last_ok_utc": "2026-12-08T11:13:27Z"
   },
   "coreweave": {
    "consecutive_failures": 3,
@@ -1814,12 +1814,12 @@
   "digitalocean": {
    "consecutive_failures": 0,
    "last_error": null,
-   "last_ok_utc": "2026-12-08T05:09:46Z"
+   "last_ok_utc": "2026-12-08T11:13:28Z"
   },
   "gpuhunt": {
    "consecutive_failures": 0,
    "last_error": null,
-   "last_ok_utc": "2026-12-08T10:10:06Z"
+   "last_ok_utc": "2026-12-08T12:14:12Z"
   },
   "hyperstack": {
    "consecutive_failures": 5,
@@ -1829,37 +1829,37 @@
   "lambda_pricing": {
    "consecutive_failures": 0,
    "last_error": null,
-   "last_ok_utc": "2026-12-08T05:09:47Z"
+   "last_ok_utc": "2026-12-08T11:13:29Z"
   },
   "latitude": {
    "consecutive_failures": 0,
    "last_error": null,
-   "last_ok_utc": "2026-12-08T05:09:46Z"
+   "last_ok_utc": "2026-12-08T11:13:28Z"
   },
   "ovh": {
    "consecutive_failures": 0,
    "last_error": null,
-   "last_ok_utc": "2026-12-08T05:09:50Z"
+   "last_ok_utc": "2026-12-08T11:13:25Z"
   },
   "runpod": {
    "consecutive_failures": 0,
    "last_error": null,
-   "last_ok_utc": "2026-12-08T10:10:05Z"
+   "last_ok_utc": "2026-12-08T12:14:11Z"
   },
   "scaleway": {
    "consecutive_failures": 0,
    "last_error": null,
-   "last_ok_utc": "2026-12-08T05:09:45Z"
+   "last_ok_utc": "2026-12-08T11:11:51Z"
   },
   "seeweb": {
    "consecutive_failures": 0,
    "last_error": null,
-   "last_ok_utc": "2026-12-08T05:09:45Z"
+   "last_ok_utc": "2026-12-08T11:13:16Z"
   },
   "static_yaml": {
    "consecutive_failures": 0,
    "last_error": null,
-   "last_ok_utc": "2026-12-08T10:10:04Z"
+   "last_ok_utc": "2026-12-08T12:14:10Z"
   },
   "together": {
    "consecutive_failures": 3,
@@ -1869,12 +1869,12 @@
   "vast_ai": {
    "consecutive_failures": 0,
    "last_error": null,
-   "last_ok_utc": "2026-12-08T10:10:12Z"
+   "last_ok_utc": "2026-12-08T12:14:18Z"
   },
   "voltagepark": {
    "consecutive_failures": 0,
    "last_error": null,
-   "last_ok_utc": "2026-12-08T05:09:46Z"
+   "last_ok_utc": "2026-12-08T11:13:28Z"
   }
  },
  "store_problems": {}
