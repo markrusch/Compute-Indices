@@ -1,7 +1,7 @@
 {
- "generated_utc": "2026-12-11T20:11:16Z",
+ "generated_utc": "2026-12-11T21:10:29Z",
  "latest": {
-  "at_utc": "2026-12-11T20:11:08Z",
+  "at_utc": "2026-12-11T21:10:21Z",
   "constituents": {
    "EU-CRI-H100": [
     {
@@ -35,7 +35,7 @@
      "weight_pct": 10.0
     },
     {
-     "price_usd": 3.401111,
+     "price_usd": 3.603778,
      "provider": "vast.ai",
      "weight_pct": 20.0
     },
@@ -82,7 +82,7 @@
      "weight_pct": 8.333333
     },
     {
-     "price_usd": 3.401111,
+     "price_usd": 3.603778,
      "provider": "vast.ai",
      "weight_pct": 16.666667
     },
@@ -132,17 +132,17 @@
   },
   "origin": "intraday",
   "source_age_minutes": {
-   "civo": 61,
-   "digitalocean": 61,
+   "civo": 120,
+   "digitalocean": 120,
    "gpuhunt": 0,
-   "lambda_pricing": 61,
-   "ovh": 61,
+   "lambda_pricing": 120,
+   "ovh": 120,
    "runpod": 0,
-   "scaleway": 61,
-   "seeweb": 61,
+   "scaleway": 120,
+   "seeweb": 120,
    "static_yaml": 0,
    "vast_ai": 0,
-   "voltagepark": 61
+   "voltagepark": 120
   },
   "sources_missing": [
    "azure_retail",
@@ -180,8 +180,8 @@
    "EU-CRI-H100-GLOBAL": {
     "flags": "",
     "n_sources": 10,
-    "value_eur": 3.3099,
-    "value_usd": 3.596206
+    "value_eur": 3.316869,
+    "value_usd": 3.603778
    },
    "EU-CRI-H100-HS": {
     "flags": "insufficient_sources",
@@ -203,7 +203,7 @@
    },
    "EU-CRI-H100-PCIE": {
     "flags": "insufficient_sources",
-    "n_sources": 3,
+    "n_sources": 2,
     "value_eur": null,
     "value_usd": null
    },
@@ -1758,12 +1758,12 @@
    "last_ok_utc": "2026-12-11T19:09:49Z"
   },
   "coreweave": {
-   "consecutive_failures": 2,
+   "consecutive_failures": 3,
    "last_error": "RuntimeError: coreweave: section heading '<h2 data-heading-class=\"\" class=\"heading-32-20\">On-demand GPU instances</h2>' appears 0x (need exactly 1) -- page reshaped; refusing to guess section bounds (the CPU tables below reuse the same row markup, and a JSON-LD block can repeat the heading text as d",
    "last_ok_utc": null
   },
   "crusoe": {
-   "consecutive_failures": 2,
+   "consecutive_failures": 3,
    "last_error": "RuntimeError: crusoe: identity pin '<div class=\"pricing-heading is-d\">GPU model</div><div class=' found 0x page-wide (need exactly 1) -- page restructured or a lookalike section appeared; refusing to extract",
    "last_ok_utc": null
   },
@@ -1775,7 +1775,7 @@
   "gpuhunt": {
    "consecutive_failures": 0,
    "last_error": null,
-   "last_ok_utc": "2026-12-11T20:11:00Z"
+   "last_ok_utc": "2026-12-11T21:10:12Z"
   },
   "hyperstack": {
    "consecutive_failures": 5,
@@ -1800,7 +1800,7 @@
   "runpod": {
    "consecutive_failures": 0,
    "last_error": null,
-   "last_ok_utc": "2026-12-11T20:10:59Z"
+   "last_ok_utc": "2026-12-11T21:10:12Z"
   },
   "scaleway": {
    "consecutive_failures": 0,
@@ -1815,7 +1815,7 @@
   "static_yaml": {
    "consecutive_failures": 0,
    "last_error": null,
-   "last_ok_utc": "2026-12-11T20:10:58Z"
+   "last_ok_utc": "2026-12-11T21:10:11Z"
   },
   "together": {
    "consecutive_failures": 3,
@@ -1825,7 +1825,7 @@
   "vast_ai": {
    "consecutive_failures": 0,
    "last_error": null,
-   "last_ok_utc": "2026-12-11T20:11:08Z"
+   "last_ok_utc": "2026-12-11T21:10:21Z"
   },
   "voltagepark": {
    "consecutive_failures": 0,
