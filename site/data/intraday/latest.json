@@ -1,7 +1,7 @@
 {
- "generated_utc": "2026-12-11T13:11:30Z",
+ "generated_utc": "2026-12-11T14:12:17Z",
  "latest": {
-  "at_utc": "2026-12-11T13:11:24Z",
+  "at_utc": "2026-12-11T14:12:10Z",
   "constituents": {
    "EU-CRI-H100": [
     {
@@ -35,7 +35,7 @@
      "weight_pct": 10.0
     },
     {
-     "price_usd": 3.932556,
+     "price_usd": 4.402444,
      "provider": "vast.ai",
      "weight_pct": 20.0
     },
@@ -82,7 +82,7 @@
      "weight_pct": 8.333333
     },
     {
-     "price_usd": 3.932556,
+     "price_usd": 4.402444,
      "provider": "vast.ai",
      "weight_pct": 16.666667
     },
@@ -132,18 +132,18 @@
   },
   "origin": "intraday",
   "source_age_minutes": {
-   "civo": 0,
-   "digitalocean": 0,
+   "civo": 60,
+   "digitalocean": 60,
    "gpuhunt": 0,
-   "lambda_pricing": 0,
-   "latitude": 715,
-   "ovh": 0,
+   "lambda_pricing": 60,
+   "latitude": 776,
+   "ovh": 60,
    "runpod": 0,
-   "scaleway": 0,
-   "seeweb": 0,
+   "scaleway": 60,
+   "seeweb": 60,
    "static_yaml": 0,
    "vast_ai": 0,
-   "voltagepark": 0
+   "voltagepark": 60
   },
   "sources_missing": [
    "azure_retail",
@@ -174,14 +174,14 @@
    "EU-CRI-H100": {
     "flags": "",
     "n_sources": 8,
-    "value_eur": 4.040497,
-    "value_usd": 4.39
+    "value_eur": 4.051951,
+    "value_usd": 4.402444
    },
    "EU-CRI-H100-GLOBAL": {
     "flags": "",
     "n_sources": 10,
-    "value_eur": 3.62121,
-    "value_usd": 3.934444
+    "value_eur": 4.040497,
+    "value_usd": 4.39
    },
    "EU-CRI-H100-HS": {
     "flags": "insufficient_sources",
@@ -1775,7 +1775,7 @@
   "gpuhunt": {
    "consecutive_failures": 0,
    "last_error": null,
-   "last_ok_utc": "2026-12-11T13:11:16Z"
+   "last_ok_utc": "2026-12-11T14:12:03Z"
   },
   "hyperstack": {
    "consecutive_failures": 5,
@@ -1800,7 +1800,7 @@
   "runpod": {
    "consecutive_failures": 0,
    "last_error": null,
-   "last_ok_utc": "2026-12-11T13:11:15Z"
+   "last_ok_utc": "2026-12-11T14:12:03Z"
   },
   "scaleway": {
    "consecutive_failures": 0,
@@ -1815,17 +1815,17 @@
   "static_yaml": {
    "consecutive_failures": 0,
    "last_error": null,
-   "last_ok_utc": "2026-12-11T13:11:14Z"
+   "last_ok_utc": "2026-12-11T14:12:02Z"
   },
   "together": {
-   "consecutive_failures": 4,
+   "consecutive_failures": 3,
    "last_error": "RuntimeError: together: no HGX H100 on-demand price in the table",
    "last_ok_utc": null
   },
   "vast_ai": {
    "consecutive_failures": 0,
    "last_error": null,
-   "last_ok_utc": "2026-12-11T13:11:23Z"
+   "last_ok_utc": "2026-12-11T14:12:10Z"
   },
   "voltagepark": {
    "consecutive_failures": 0,
