@@ -1,7 +1,7 @@
 {
- "generated_utc": "2026-12-12T00:27:46Z",
+ "generated_utc": "2026-12-12T01:15:31Z",
  "latest": {
-  "at_utc": "2026-12-12T00:27:39Z",
+  "at_utc": "2026-12-12T01:15:24Z",
   "constituents": {
    "EU-CRI-H100": [
     {
@@ -35,7 +35,7 @@
      "weight_pct": 10.0
     },
     {
-     "price_usd": 3.203778,
+     "price_usd": 3.803689,
      "provider": "vast.ai",
      "weight_pct": 20.0
     },
@@ -82,7 +82,7 @@
      "weight_pct": 8.333333
     },
     {
-     "price_usd": 3.203778,
+     "price_usd": 3.803689,
      "provider": "vast.ai",
      "weight_pct": 16.666667
     },
@@ -132,17 +132,17 @@
   },
   "origin": "intraday",
   "source_age_minutes": {
-   "civo": 317,
-   "digitalocean": 317,
+   "civo": 0,
+   "digitalocean": 0,
    "gpuhunt": 0,
-   "lambda_pricing": 317,
-   "ovh": 317,
+   "lambda_pricing": 0,
+   "ovh": 0,
    "runpod": 0,
-   "scaleway": 317,
-   "seeweb": 317,
+   "scaleway": 0,
+   "seeweb": 0,
    "static_yaml": 0,
    "vast_ai": 0,
-   "voltagepark": 317
+   "voltagepark": 0
   },
   "sources_missing": [
    "azure_retail",
@@ -180,8 +180,8 @@
    "EU-CRI-H100-GLOBAL": {
     "flags": "",
     "n_sources": 10,
-    "value_eur": 3.3099,
-    "value_usd": 3.596206
+    "value_eur": 3.500864,
+    "value_usd": 3.803689
    },
    "EU-CRI-H100-HS": {
     "flags": "insufficient_sources",
@@ -1755,7 +1755,7 @@
   "civo": {
    "consecutive_failures": 0,
    "last_error": null,
-   "last_ok_utc": "2026-12-11T19:09:49Z"
+   "last_ok_utc": "2026-12-12T01:15:17Z"
   },
   "coreweave": {
    "consecutive_failures": 3,
@@ -1770,12 +1770,12 @@
   "digitalocean": {
    "consecutive_failures": 0,
    "last_error": null,
-   "last_ok_utc": "2026-12-11T19:09:48Z"
+   "last_ok_utc": "2026-12-12T01:15:17Z"
   },
   "gpuhunt": {
    "consecutive_failures": 0,
    "last_error": null,
-   "last_ok_utc": "2026-12-12T00:27:30Z"
+   "last_ok_utc": "2026-12-12T01:15:16Z"
   },
   "hyperstack": {
    "consecutive_failures": 5,
@@ -1785,37 +1785,37 @@
   "lambda_pricing": {
    "consecutive_failures": 0,
    "last_error": null,
-   "last_ok_utc": "2026-12-11T19:09:48Z"
+   "last_ok_utc": "2026-12-12T01:15:17Z"
   },
   "latitude": {
-   "consecutive_failures": 2,
+   "consecutive_failures": 3,
    "last_error": "RuntimeError: latitude: no bare-metal plan blobs found in flight data -- page shape changed",
    "last_ok_utc": "2026-12-11T01:15:58Z"
   },
   "ovh": {
    "consecutive_failures": 0,
    "last_error": null,
-   "last_ok_utc": "2026-12-11T19:09:54Z"
+   "last_ok_utc": "2026-12-12T01:15:21Z"
   },
   "runpod": {
    "consecutive_failures": 0,
    "last_error": null,
-   "last_ok_utc": "2026-12-12T00:27:29Z"
+   "last_ok_utc": "2026-12-12T01:15:15Z"
   },
   "scaleway": {
    "consecutive_failures": 0,
    "last_error": null,
-   "last_ok_utc": "2026-12-11T19:09:47Z"
+   "last_ok_utc": "2026-12-12T01:15:16Z"
   },
   "seeweb": {
    "consecutive_failures": 0,
    "last_error": null,
-   "last_ok_utc": "2026-12-11T19:09:46Z"
+   "last_ok_utc": "2026-12-12T01:15:16Z"
   },
   "static_yaml": {
    "consecutive_failures": 0,
    "last_error": null,
-   "last_ok_utc": "2026-12-12T00:27:28Z"
+   "last_ok_utc": "2026-12-12T01:15:14Z"
   },
   "together": {
    "consecutive_failures": 3,
@@ -1825,12 +1825,12 @@
   "vast_ai": {
    "consecutive_failures": 0,
    "last_error": null,
-   "last_ok_utc": "2026-12-12T00:27:39Z"
+   "last_ok_utc": "2026-12-12T01:15:24Z"
   },
   "voltagepark": {
    "consecutive_failures": 0,
    "last_error": null,
-   "last_ok_utc": "2026-12-11T19:09:48Z"
+   "last_ok_utc": "2026-12-12T01:15:17Z"
   }
  },
  "store_problems": {}
