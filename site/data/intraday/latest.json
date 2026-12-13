@@ -1,7 +1,7 @@
 {
- "generated_utc": "2026-12-13T15:10:17Z",
+ "generated_utc": "2026-12-13T16:11:11Z",
  "latest": {
-  "at_utc": "2026-12-13T15:10:10Z",
+  "at_utc": "2026-12-13T16:11:02Z",
   "constituents": {
    "EU-CRI-H100": [
     {
@@ -35,7 +35,7 @@
      "weight_pct": 10.0
     },
     {
-     "price_usd": 3.535222,
+     "price_usd": 3.870356,
      "provider": "vast.ai",
      "weight_pct": 20.0
     },
@@ -82,7 +82,7 @@
      "weight_pct": 8.333333
     },
     {
-     "price_usd": 3.535222,
+     "price_usd": 3.870356,
      "provider": "vast.ai",
      "weight_pct": 16.666667
     },
@@ -132,17 +132,17 @@
   },
   "origin": "intraday",
   "source_age_minutes": {
-   "civo": 120,
-   "digitalocean": 120,
+   "civo": 181,
+   "digitalocean": 181,
    "gpuhunt": 0,
-   "lambda_pricing": 120,
-   "ovh": 120,
+   "lambda_pricing": 181,
+   "ovh": 181,
    "runpod": 0,
-   "scaleway": 120,
-   "seeweb": 120,
+   "scaleway": 181,
+   "seeweb": 181,
    "static_yaml": 0,
    "vast_ai": 0,
-   "voltagepark": 120
+   "voltagepark": 181
   },
   "sources_missing": [
    "azure_retail",
@@ -155,7 +155,7 @@
   "values": {
    "EU-CRI-A100": {
     "flags": "insufficient_sources",
-    "n_sources": 4,
+    "n_sources": 3,
     "value_eur": null,
     "value_usd": null
    },
@@ -180,8 +180,8 @@
    "EU-CRI-H100-GLOBAL": {
     "flags": "",
     "n_sources": 10,
-    "value_eur": 3.439505,
-    "value_usd": 3.737022
+    "value_eur": 3.562223,
+    "value_usd": 3.870356
    },
    "EU-CRI-H100-HS": {
     "flags": "insufficient_sources",
@@ -1775,7 +1775,7 @@
   "gpuhunt": {
    "consecutive_failures": 0,
    "last_error": null,
-   "last_ok_utc": "2026-12-13T15:10:01Z"
+   "last_ok_utc": "2026-12-13T16:10:54Z"
   },
   "hyperstack": {
    "consecutive_failures": 5,
@@ -1800,7 +1800,7 @@
   "runpod": {
    "consecutive_failures": 0,
    "last_error": null,
-   "last_ok_utc": "2026-12-13T15:10:00Z"
+   "last_ok_utc": "2026-12-13T16:10:53Z"
   },
   "scaleway": {
    "consecutive_failures": 0,
@@ -1815,7 +1815,7 @@
   "static_yaml": {
    "consecutive_failures": 0,
    "last_error": null,
-   "last_ok_utc": "2026-12-13T15:09:59Z"
+   "last_ok_utc": "2026-12-13T16:10:52Z"
   },
   "together": {
    "consecutive_failures": 3,
@@ -1825,7 +1825,7 @@
   "vast_ai": {
    "consecutive_failures": 0,
    "last_error": null,
-   "last_ok_utc": "2026-12-13T15:10:10Z"
+   "last_ok_utc": "2026-12-13T16:11:02Z"
   },
   "voltagepark": {
    "consecutive_failures": 0,
