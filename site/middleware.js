@@ -41,6 +41,21 @@ export const config = {
 // hash and unique-visitor sketch keys had no expiry and accumulated forever.
 const RETENTION_SECONDS = 60 * 60 * 24 * 396;
 
+// The path becomes a field name in the per-day hash, so until 14 December 2026 every
+// distinct URL anyone requested -- /wp-login.php, /.env, a 10 KB string of junk -- added a
+// field that stayed for 13 months. A script walking random URLs could grow the Upstash
+// database without limit, and the top-paths table on /api/stats filled with scanner
+// probes. Only the shapes this site actually publishes ("/", "/x.html",
+// "/research/x.html") keep their own name now; everything else is counted, but under one
+// field. A crafted path can still match the shape, but it can no longer be long, and the
+// free tier's monthly command quota runs out long before the field count matters.
+const PAGE_PATH = /^\/(?:research\/)?[a-z0-9][a-z0-9-]{0,80}\.html$/;
+
+function pageName(pathname) {
+  if (pathname === "/") return "/index.html";
+  return PAGE_PATH.test(pathname) ? pathname : "(other)";
+}
+
 async function dailyVisitorHash(day, request) {
   const ip =
     request.headers.get("x-real-ip") ||
@@ -59,9 +74,12 @@ async function logHit(request) {
   const base = process.env.UPSTASH_REDIS_REST_URL;
   const token = process.env.UPSTASH_REDIS_REST_TOKEN;
   if (!base || !token) return;
+  // A page view is a GET. HEAD from link checkers and POSTs from form-spam bots are not
+  // visits, and each would otherwise cost six Upstash commands.
+  if (request.method !== "GET") return;
 
   const url = new URL(request.url);
-  const path = url.pathname === "/" ? "/index.html" : url.pathname;
+  const path = pageName(url.pathname);
   const day = new Date().toISOString().slice(0, 10);
   const visitor = await dailyVisitorHash(day, request);
   const country = request.headers.get("x-vercel-ip-country") || "XX";
