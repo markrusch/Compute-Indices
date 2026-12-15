@@ -31,6 +31,7 @@ from __future__ import annotations
 import logging
 import sqlite3
 from dataclasses import dataclass
+from pathlib import Path
 
 from tci import config
 
@@ -136,6 +137,12 @@ def _prints_under(
     is patched for the duration of this call and restored after — the alternative is a
     version argument threaded through the calculation path, which would be a change to
     hash-locked code for the benefit of an analysis that is not in it.
+
+    The patch forces the version a caller asks for by date (or the head). A caller that
+    names a parameter directory gets that directory: the price index (v0.12.0) replays
+    every session before the one measured under the version live on it, and with every
+    load forced to one version it found the series defined from the first version on and
+    replayed nothing.
     """
     from tci import commands
     from tci.reproduce import _memory_copy, _recorded_fx
@@ -145,12 +152,27 @@ def _prints_under(
     level = logging.getLogger("tci").level
     logging.getLogger("tci").setLevel(logging.WARNING)
     try:
-        config.load_factors = lambda *a, **k: real_factors(
-            config_dir=entry.params_dir
-        )
-        config.load_sovereign = lambda *a, **k: real_sovereign(
-            config_dir=entry.params_dir
-        )
+        def forced_factors(
+            config_dir: Path | None = None, *, for_date: str | None = None
+        ) -> config.Factors:
+            return real_factors(config_dir=config_dir or entry.params_dir)
+
+        def forced_sovereign(
+            config_dir: Path | None = None, *, for_date: str | None = None
+        ) -> frozenset[str]:
+            return real_sovereign(config_dir=config_dir or entry.params_dir)
+
+        config.load_factors = forced_factors
+        config.load_sovereign = forced_sovereign
+        # Only rows this recomputation writes. The copy also holds the date's stored
+        # prints, and a series the version no longer computes would otherwise report its
+        # stored print as this version's: EU-CRI-H100-BASIS-US, retired in 0.12.0, came
+        # out as "0.0 -> 0.0" for 0.11.1 against 0.12.0 instead of "not computed".
+        stored = {
+            r["series"]: r["rev"] for r in mem.execute(
+                "SELECT series, MAX(revision) rev FROM daily_index WHERE date = ?"
+                " GROUP BY series", (date,))
+        }
         commands.compute_all_series(
             mem, date, correction=True, fx_override=_recorded_fx(conn, date)
         )
@@ -160,7 +182,7 @@ def _prints_under(
             " ON d.series = m.series AND d.revision = m.rev WHERE d.date = ?",
             (date, date),
         ).fetchall()
-        return {r["series"]: r for r in rows}
+        return {r["series"]: r for r in rows if r["revision"] > stored.get(r["series"], 0)}
     finally:
         config.load_factors = real_factors
         config.load_sovereign = real_sovereign

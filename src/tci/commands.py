@@ -20,7 +20,7 @@ from datetime import date as date_type
 from pathlib import Path
 from typing import Any
 
-from tci import config, db, intake, series_read, weights
+from tci import chain, config, db, intake, series_read, weights
 from tci.basis import compute_basis
 from tci.collectors import base
 from tci.collectors.azure_retail import AzureRetailCollector
@@ -33,7 +33,7 @@ from tci.collectors.seeweb import SeewebCollector
 from tci.collectors.together import TogetherCollector
 from tci.collectors.vast_ai import VastAiCollector
 from tci.collectors.vast_reserved import VastReservedCollector
-from tci.index import compute_print
+from tci.index import compute_print, provider_offers
 from tci.models import Constituent, IndexPrint
 from tci.normalise import NormalisedObs, normalise_observations, unadmitted_providers
 
@@ -257,6 +257,19 @@ def _store_print(
 ) -> int:
     revision = _next_revision(conn, print_.date, print_.series)
     all_flags = ",".join(x for x in (print_.flags, flags) if x)
+    base_cols = (
+        "date, series, revision, provider, source, tier, price_usd, weight, included,"
+        " exclusion_reason, flags"
+    )
+    # Only a price index print names the columns migration 0014 added. Every other
+    # series is stored exactly as before, so no existing series can be lost to a database
+    # that has not been migrated yet; the price index's own store is guarded in
+    # compute_all_series.
+    chain_audit = any(c.chain_audit for c in print_.constituents)
+    cols = base_cols + (
+        ", currency, price_native, ref_date, ref_price_native, relative, products"
+        if chain_audit else ""
+    )
     with conn:
         conn.execute(
             "INSERT INTO daily_index (date, series, revision, value_usd, value_eur,"
@@ -268,18 +281,18 @@ def _store_print(
                 all_flags, version, db.utc_now_iso(), run_id,
             ),
         )
-        conn.executemany(
-            "INSERT INTO constituents (date, series, revision, provider, source, tier,"
-            " price_usd, weight, included, exclusion_reason, flags)"
-            " VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
-            [
-                (
-                    print_.date, print_.series, revision, c.provider, c.source, c.tier,
-                    c.price_usd, c.weight, int(c.included), c.exclusion_reason, c.flags,
-                )
-                for c in print_.constituents
-            ],
-        )
+        rows = []
+        for c in print_.constituents:
+            row: tuple[Any, ...] = (
+                print_.date, print_.series, revision, c.provider, c.source, c.tier,
+                c.price_usd, c.weight, int(c.included), c.exclusion_reason, c.flags,
+            )
+            if chain_audit:
+                row += (c.currency, c.price_native, c.ref_date, c.ref_price_native,
+                        c.relative, c.products)
+            rows.append(row)
+        marks = ", ".join("?" for _ in range(cols.count(",") + 1))
+        conn.executemany(f"INSERT INTO constituents ({cols}) VALUES ({marks})", rows)
     return revision
 
 
@@ -492,6 +505,151 @@ def _compute_composite(
     )
 
 
+def price_index_entry() -> config.SuccessionEntry | None:
+    """The first methodology version whose parameters define the price index.
+
+    Its effective date is where the stored record of the series begins; every session from
+    the base date up to it is replayed. Its chain parameters are the ones the replay uses,
+    whatever the version computing today's print, so the seed of the first official print
+    never moves once that version is frozen.
+    """
+    for entry in config.load_succession():
+        if config.load_factors(config_dir=entry.params_dir).chain is not None:
+            return entry
+    return None
+
+
+def _headline_session(
+    conn: sqlite3.Connection, day: str
+) -> tuple[list[NormalisedObs], frozenset[str], IndexPrint, tuple[float, str] | None,
+           config.Factors]:
+    """The headline's admitted subset and print for a stored session, recomputed from its
+    observations under the version live on that day and the FX its prints recorded.
+
+    The version is resolved through the succession and loaded by directory rather than
+    with `for_date`, so `version_effect`, which forces one version for the date it
+    measures, still replays every earlier session under the version that was live on it.
+    """
+    entry = config.version_for(day)
+    f = config.load_factors(config_dir=entry.params_dir)
+    sovereign = config.load_sovereign(config_dir=entry.params_dir)
+    fx = series_read.recorded_fx(conn, day)
+    normalised = normalise_observations(
+        _observations_for_date(conn, day), f, fx_eur_usd=fx[0] if fx else None
+    )
+    _, population, predicate = _series_definitions(sovereign, f.headline_class, f)[HEADLINE]
+    subset = [o for o in normalised if predicate(o)]
+    headline = compute_print(day, HEADLINE, subset, f, fx, population=population)
+    return subset, population, headline, fx, f
+
+
+def price_index_replay(
+    conn: sqlite3.Connection, until: str
+) -> tuple[list[IndexPrint], chain.ChainState]:
+    """The price index replayed over every stored session from its base date to before
+    `until`: the indicative values, and the state the next session chains from.
+
+    Each session is normalised under the version live on it and chained under the chain
+    parameters of the version that introduced the series (notice 2026-N10). Nothing here
+    is stored. The replay is how the first official print is seeded, the same precedent
+    as the intraday page's indicative values for a series not yet in effect.
+    """
+    entry = price_index_entry()
+    if entry is None:
+        return [], chain.ChainState()
+    head = config.load_factors(config_dir=entry.params_dir)
+    assert head.chain is not None
+    cfg = head.chain
+    dates = [
+        r[0] for r in conn.execute(
+            "SELECT DISTINCT date FROM daily_index WHERE series = ? AND date >= ?"
+            " AND date < ? ORDER BY date",
+            (HEADLINE, cfg.base_date, until),
+        )
+    ]
+    sessions = []
+    for day in dates:
+        subset, population, headline, fx, f = _headline_session(conn, day)
+        kept, _ = provider_offers(subset, f, day, population)
+        sessions.append(chain.Session(
+            day, tuple(chain.seller_quotes(kept)), headline.value_usd is not None, fx
+        ))
+    return chain.replay(sessions, cfg, head.jump_flag_pct)
+
+
+def _stored_chain_print(conn: sqlite3.Connection, head: sqlite3.Row) -> IndexPrint:
+    rows = series_read.constituents_for(conn, head["series"], head["date"])
+    return IndexPrint(
+        date=head["date"], series=head["series"], value_usd=head["value_usd"],
+        value_eur=head["value_eur"], fx_rate=head["fx_rate"], fx_date=head["fx_date"],
+        n_sources=head["n_sources"], n_executable=head["n_executable"],
+        flags=head["flags"] or "",
+        constituents=tuple(
+            Constituent(
+                provider=r["provider"], source=r["source"], tier=r["tier"],
+                price_usd=r["price_usd"], weight=r["weight"], included=bool(r["included"]),
+                exclusion_reason=r["exclusion_reason"], flags=r["flags"] or "",
+                currency=r["currency"], price_native=r["price_native"],
+                ref_date=r["ref_date"], ref_price_native=r["ref_price_native"],
+                relative=r["relative"], products=r["products"],
+            )
+            for r in rows
+        ),
+    )
+
+
+def price_index_state(
+    conn: sqlite3.Connection, utc_date: str, seed: chain.ChainState | None = None
+) -> chain.ChainState:
+    """What the price index chains from on `utc_date`.
+
+    The replayed sessions before the series' effective date, then every stored print from
+    that date up to the day before, at its head revision: the level is the last one the
+    record printed and each reference is the price the record shows, so a correction to
+    an earlier print is what later prints chain from. `seed` is the replayed state at the
+    effective date, passed by `reproduce`, which would otherwise replay the same sessions
+    once per print.
+    """
+    entry = price_index_entry()
+    if entry is None:
+        return chain.ChainState()
+    start = entry.effective_from
+    head = config.load_factors(config_dir=entry.params_dir)
+    assert head.chain is not None
+    if seed is None or utc_date < start:
+        _, seed = price_index_replay(conn, min(utc_date, start))
+    state = seed
+    for row in series_read.head_prints(conn, head.chain.series, since=start, before=utc_date):
+        state = chain.advance(state, _stored_chain_print(conn, row))
+    return state
+
+
+def _compute_price_index(
+    conn: sqlite3.Connection,
+    utc_date: str,
+    factors: config.Factors,
+    subset: Sequence[NormalisedObs],
+    population: frozenset[str],
+    headline: IndexPrint,
+    fx: tuple[float, str] | None,
+    seed: chain.ChainState | None,
+) -> IndexPrint:
+    """EU-CRI-H100-PI on one session: exactly the sellers the headline admits, chained.
+
+    `subset` and `population` are the headline's own, as compute_all_series passed them to
+    compute_print a moment earlier, and provider_offers is the function compute_print
+    applies to them, so the population is the headline's by construction rather than by
+    a second copy of its rules.
+    """
+    assert factors.chain is not None
+    kept, _ = provider_offers(subset, factors, utc_date, population)
+    return chain.compute_link(
+        utc_date, chain.seller_quotes(kept), price_index_state(conn, utc_date, seed),
+        factors.chain, factors.jump_flag_pct, fx,
+        headline_printed=headline.value_usd is not None,
+    )
+
+
 _NO_OVERRIDE = object()
 
 
@@ -500,12 +658,15 @@ def compute_all_series(
     utc_date: str,
     correction: bool = False,
     fx_override: object = _NO_OVERRIDE,
+    chain_seed: chain.ChainState | None = None,
 ) -> None:
     """Compute and store every series for one date (new revisions, never edits).
 
     `fx_override` is for `reproduce` only: the FX a print actually used is an input
     recorded with the print, and a recomputation must convert at that rate, not at
     whatever rate the fx table offers today (see tci.collectors.fx.rate_for).
+
+    `chain_seed` is for `reproduce` only as well: see price_index_state.
     """
     # The version live on the print date, not the head of the succession: an announced
     # version sits in the repository before its effective date and must not touch a
@@ -546,8 +707,10 @@ def compute_all_series(
     )
 
     computed: dict[str, IndexPrint] = {}
+    subsets: dict[str, tuple[list[NormalisedObs], frozenset[str]]] = {}
     for series, (cls, population, predicate) in definitions.items():
         subset: list[NormalisedObs] = [o for o in normalised if predicate(o)]
+        subsets[series] = (subset, population)
         result = compute_print(
             utc_date, series, subset, factors, fx,
             population=population,
@@ -589,6 +752,27 @@ def compute_all_series(
             result = _failed_print(utc_date, series, fx)
         computed[series] = result
         _store_print(conn, result, version, run_id, series_extra)
+
+    # v0.12.0: the price index, guarded like the regional series and for the same reason.
+    # Its store is inside the guard too: it is the only print that writes migration 0014's
+    # columns, and a database without them must cost this series alone.
+    if factors.chain is not None:
+        pi = factors.chain.series
+        try:
+            result = _compute_price_index(
+                conn, utc_date, factors, *subsets[HEADLINE], computed[HEADLINE], fx,
+                chain_seed,
+            )
+            _store_print(conn, result, version, run_id, series_extra)
+        except Exception:  # noqa: BLE001
+            log.exception("%s %s could not be computed; stored as a gap", utc_date, pi)
+            result = _failed_print(utc_date, pi, fx)
+            _store_print(conn, result, version, run_id, series_extra)
+        computed[pi] = result
+        log.info(
+            "%s %s: %s (matched=%d%s)", utc_date, pi, result.value_usd, result.n_sources,
+            f", flags={result.flags}" if result.flags else "",
+        )
 
     if rw is not None:
         composite = _compute_composite(conn, utc_date, factors, rw)
@@ -845,6 +1029,21 @@ def cmd_backfill(args: argparse.Namespace) -> int:
     end = datetime.strptime(args.date_to, "%Y-%m-%d")
     if end < start:
         raise SystemExit("--to before --from")
+    # The price index chains each print from the stored print before it. A new revision of
+    # one session in the middle of its history would leave every later stored print
+    # chained from a state that no longer exists, so none of them would reproduce (found in
+    # review on 5 December 2026). A backfill that touches it must run to its last print.
+    entry = price_index_entry()
+    if entry is not None:
+        cfg = config.load_factors(config_dir=entry.params_dir).chain
+        last = (series_read.latest_print(conn, cfg.series) if cfg is not None else None)
+        if (last is not None and args.date_to >= entry.effective_from
+                and args.date_to < last["date"]):
+            raise SystemExit(
+                f"{cfg.series if cfg else 'the price index'} has stored prints to "
+                f"{last['date']}; a backfill that recomputes any of its sessions must run "
+                f"--to {last['date']} or later, or the later prints will not reproduce"
+            )
     day = start
     while day <= end:
         utc_date = day.strftime("%Y-%m-%d")

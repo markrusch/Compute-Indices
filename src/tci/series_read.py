@@ -191,6 +191,31 @@ def value_on_or_before(conn: sqlite3.Connection, series: str, date: str) -> floa
     return row["value_usd"] if row else None
 
 
+def head_prints(
+    conn: sqlite3.Connection, series: str, *, since: str, before: str
+) -> list[sqlite3.Row]:
+    """Every head-revision row of `series` dated in [since, before), oldest first, gaps
+    included: the stored record a chained series reads its own history from."""
+    return conn.execute(
+        "SELECT d.* FROM daily_index d" + _JOIN_HEADS
+        + " WHERE d.series = ? AND d.date >= ? AND d.date < ? ORDER BY d.date",
+        (series, series, since, before),
+    ).fetchall()
+
+
+def recorded_fx(conn: sqlite3.Connection, date: str) -> tuple[float, str] | None:
+    """The FX the day's prints were published with (an input recorded on each print).
+
+    A recomputation converts at this rate, never at whatever the fx table offers today.
+    """
+    row = conn.execute(
+        "SELECT fx_rate, fx_date FROM daily_index WHERE date = ? AND fx_rate IS NOT NULL"
+        " ORDER BY revision DESC LIMIT 1",
+        (date,),
+    ).fetchone()
+    return (row["fx_rate"], row["fx_date"]) if row else None
+
+
 def head_revision(conn: sqlite3.Connection, series: str, date: str) -> int | None:
     """The revision number of the published print for (date, series)."""
     row = conn.execute(

@@ -130,12 +130,14 @@ artifact whenever its commit does not land. Never add a table to the record that
 something already committed elsewhere.
 
 **The database is append-only.** Triggers block UPDATE and DELETE on `observations`,
-`daily_index` and `weight_sets`. A correction is a new revision. Every read must take
+`daily_index`, `weight_sets` and, from migration 0014, `constituents` (the price index
+chains from its stored rows). A correction is a new revision. Every read must take
 `MAX(revision)` per `(date, series)` or it will republish a value that was withdrawn.
 
 **The methodology is hash-locked and versioned by date.** The lock covers the head
 parameters (`config/factors.yaml`, `config/sovereign.yaml`), `config/methodology/succession.yaml`,
-and `src/tci/index.py`, `src/tci/normalise.py`, `src/tci/weights.py`, plus one hash per frozen
+and `src/tci/index.py`, `src/tci/normalise.py`, `src/tci/weights.py`, `src/tci/chain.py` (from
+v0.12.0, the price index), plus one hash per frozen
 version under `config/methodology/<version>/`. A print is computed under the version live on
 its date, so **always pass `for_date` to `config.load_factors` in anything that computes a
 print**; the head can be an announced version that is not yet in effect. A new version: freeze

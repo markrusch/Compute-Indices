@@ -100,6 +100,10 @@ class Aggregation:
     min_providers: int
     min_offers: int
     smoothing_days: int
+    # v0.12.0: relative tolerance within which cumulative weight counts as reaching half
+    # the total in the weighted median. 0 under every earlier version, which is the
+    # comparison every print before 0.12.0 was computed with (see index.weighted_median).
+    tie_tolerance: float = 0.0
 
     def trim_for(self, n: int) -> int:
         """k for a panel of n observations — the last rule whose min_n is satisfied.
@@ -174,6 +178,25 @@ class BasisSeries:
 
 
 @dataclass(frozen=True)
+class ChainIndex:
+    """v0.12.0: a matched-seller chained price index over the headline's sellers.
+
+    Every field is a published parameter, so it lives in factors.yaml and is hash-locked;
+    the calculation is tci.chain.
+    """
+
+    series: str
+    base_date: str
+    base_value: float
+    # Providers whose representative price is a different machine each day (a marketplace
+    # book), so a day-to-day relative is a comparison of two products. Named one by one:
+    # RunPod is in the marketplace segment and sells a fixed-price product.
+    exclude_offer_books: frozenset[str]
+    max_reference_age_days: int
+    min_matched: int
+
+
+@dataclass(frozen=True)
 class Factors:
     methodology_version: str
     reference_unit: ReferenceUnit
@@ -201,6 +224,8 @@ class Factors:
     # v0.10.0: block -> providers whose rows with no country count in that block. Empty
     # before it, so every earlier version prices exactly as it did.
     unplaced: dict[str, frozenset[str]] = field(default_factory=dict)
+    # v0.12.0: the price index. None before it, so no earlier version computes one.
+    chain: ChainIndex | None = None
 
     def unplaced_in(self, block: str) -> frozenset[str]:
         """Providers whose rows with no country count in `block` (v0.10.0+: GLOBAL only)."""
@@ -403,6 +428,7 @@ def load_factors(config_dir: Path | None = None, *, for_date: str | None = None)
             min_providers=int(raw["aggregation"]["min_providers"]),
             min_offers=int(raw["aggregation"]["min_offers"]),
             smoothing_days=int(raw["aggregation"]["smoothing_days"]),
+            tie_tolerance=float(raw["aggregation"].get("tie_tolerance", 0.0)),
         ),
         continuity=Continuity(
             publish_chained=bool(raw["continuity"]["publish_chained"]),
@@ -441,6 +467,20 @@ def load_factors(config_dir: Path | None = None, *, for_date: str | None = None)
             block: frozenset(str(p) for p in providers)
             for block, providers in (raw.get("unplaced") or {}).items()
         },
+        chain=_parse_chain(raw.get("chain")),
+    )
+
+
+def _parse_chain(raw: dict[str, Any] | None) -> ChainIndex | None:
+    if raw is None:
+        return None
+    return ChainIndex(
+        series=str(raw["series"]),
+        base_date=str(raw["base_date"]),
+        base_value=float(raw["base_value"]),
+        exclude_offer_books=frozenset(str(p) for p in raw["exclude_offer_books"]),
+        max_reference_age_days=int(raw["max_reference_age_days"]),
+        min_matched=int(raw["min_matched"]),
     )
 
 

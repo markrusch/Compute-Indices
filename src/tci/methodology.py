@@ -3,8 +3,8 @@
 """METHODOLOGY.md + METHODOLOGY.lock generation.
 
 The lock records a sha256 over every file that can change a published print
-(factors.yaml, sovereign.yaml, index.py, normalise.py, weights.py) together with
-the methodology version. The generator refuses to record a changed hash under an
+(factors.yaml, sovereign.yaml, succession.yaml, index.py, normalise.py, weights.py,
+basis.py and, from v0.12.0, chain.py) together with the methodology version. The generator refuses to record a changed hash under an
 unchanged version — unless the version carries a '-dev' suffix (pre-launch).
 CI and pytest verify that the lock matches the working tree, so a methodology
 change without a deliberate, versioned regeneration fails the build.
@@ -18,7 +18,7 @@ from pathlib import Path
 import yaml
 
 from tci import DISCLAIMER
-from tci.config import CONFIG_DIR, load_factors, load_sovereign
+from tci.config import CONFIG_DIR, Factors, load_factors, load_sovereign
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
 LOCK_PATH = REPO_ROOT / "METHODOLOGY.lock"
@@ -32,6 +32,9 @@ HASHED_FILES = (
     "src/tci/normalise.py",
     "src/tci/weights.py",
     "src/tci/basis.py",
+    # v0.12.0: the price index's calculation. Before it existed the path was absent, which
+    # compute_hash records as such, so adding it changes the hash only with this version.
+    "src/tci/chain.py",
 )
 
 # The files that make up one version's parameter set. The head version's live at
@@ -135,6 +138,78 @@ def update_lock(repo_root: Path | None = None) -> dict:
         encoding="utf-8",
     )
     return lock
+
+
+BASIS_US = "EU-CRI-H100-BASIS-US"
+
+
+def _sci(x: float) -> str:
+    """1e-09 as 1e-9."""
+    mantissa, _, exponent = f"{x:.0e}".partition("e")
+    return f"{mantissa}e{int(exponent)}"
+
+
+def _chain_section(f: Factors) -> tuple[str, str]:
+    """§3.3 and the series-table row for the price index; empty before v0.12.0."""
+    c = f.chain
+    if c is None:
+        return "", ""
+    books = ", ".join(sorted(c.exclude_offer_books)) or "none"
+    row = (
+        f"\n| `{c.series}` | price index over the headline's sellers, matched by product,"
+        f" base {c.base_value:g} on {c.base_date} (§3.3); a level, not a $/hr price |"
+    )
+    section = f"""
+### 3.3 {c.series}: the price index
+
+The headline is a level. On most sessions it equals one seller's posted price, and it
+moves when a seller enters or leaves the panel as well as when a price changes.
+`{c.series}` measures price change only, as a chain of each seller's prices against its
+own earlier prices. Base {c.base_value:g} on {c.base_date}, the first session of the
+current panel.
+
+1. **Sellers**: exactly those the headline admits on the session (its unit definition,
+   panel, population, staleness, block and tiers), except offer books named in the
+   parameters ({books}): a marketplace whose price is a different machine on almost every
+   session has no price to compare with its own.
+2. **Products**: one per GPU count a seller lists. Several qualifying offers of the same
+   size price it at their lower median. Prices are in the currency the seller quotes, so
+   a seller quoting in EUR is compared in EUR and the index does not move with EUR/USD.
+3. **Reference**: a seller's products on the most recent earlier session on which the
+   index printed and the seller was a constituent. A product new since then has no
+   relative, so a new node size at a new price moves nothing. A seller with no such
+   session in the last {c.max_reference_age_days} days enters without a relative.
+4. **Seller relative**: the geometric mean of its matched products' price relatives. A
+   seller that quotes one price for every size it lists, on both sessions, is compared on
+   that price when no size matches: its node size records stock, not a product.
+5. **Link**: the equal-weight geometric mean of the matched sellers' relatives. Level =
+   previous printed level × link, to six decimals, computed in decimal arithmetic at 34
+   significant digits so that it is the same on every platform. Fewer than
+   {c.min_matched} matched sellers is a gap (`insufficient_matches`), and so is a day the
+   headline gaps (`headline_gap`). A gap stays a gap: the next print chains from the last
+   printed level, and each matched seller's reference already spans the gap. On a session
+   that gaps for too few matches, a seller that had no usable reference takes that
+   session as its reference; it carried no relative, so nothing is counted twice, and a
+   panel that turns over can print again the next day.
+6. Seller relatives beyond ±{f.jump_flag_pct:g}% are flagged `jump` and not excluded.
+
+Each seller is compared with its own last price across an absence, so a fall taken while
+it was out of the panel is counted when it returns, as a rise would be. That is what keeps
+this chain clear of the ratchet described in §3.1, for absences up to
+{c.max_reference_age_days} days; a change over a longer absence is not measured. For a
+fixed set of sellers a chained geometric mean equals the direct comparison, so a price
+that rises and falls back leaves the level where it was.
+
+If the index does not print for more than {c.max_reference_age_days} days, it gaps as
+`level_stale` until a methodology version sets a new base: resuming would carry a level
+across a stretch in which no change could be measured.
+
+The sessions from the base date to the effective date of the version that introduced the
+series are replayed from stored observations, each normalised under the version live on
+it. Those values are indicative, are not stored as prints, and are published labelled as
+such; the first print chains from the last of them.
+"""
+    return section, row
 
 
 def render_methodology(config_dir: Path | None = None) -> str:
@@ -241,7 +316,7 @@ is a constituent change under GOVERNANCE.md §1.
         " day either leg gaps |"
         for name, bs in f.basis_series.items()
     )
-    if f.basis_series:
+    if BASIS_US in f.basis_series:
         basis_section = """
 ### 4.1 The US reference block and the EU-US basis
 
@@ -261,6 +336,21 @@ on a day RunPod reports stock of that GPU type in a US datacentre.
 """
     else:
         basis_section = ""
+    retired_basis = (
+        f"\n`{BASIS_US}` was **retired in v0.12.0** and is not computed. Up to 4 December"
+        " 2026 it printed\n$0.00 on 35 of its 43 prints: RunPod, Lambda and DigitalOcean"
+        " charge one price in every\nregion and sat at the median of both legs, so the"
+        " spread measured how far the two panels\noverlapped rather than what the region"
+        " costs. Its prints remain in the record under the\nversions that computed them.\n"
+        if "EU-CRI-H100-US" in f.regional_series and BASIS_US not in f.basis_series else ""
+    )
+    tie_rule = (
+        f" Cumulative weight within a relative {_sci(f.aggregation.tie_tolerance)} of 50%"
+        "\n   counts as reaching it, so an exact tie goes to the lower price; floating-point"
+        "\n   addition alone would decide such a tie by its last bit."
+        if f.aggregation.tie_tolerance else ""
+    )
+    chain_section, chain_row = _chain_section(f)
     succession_rows = "\n".join(
         f"| {e['version']} | {e['effective_from']} | {e['notice'] or '—'} |"
         for e in succession_record(REPO_ROOT)
@@ -348,7 +438,7 @@ Per UTC day and series. **The unit of aggregation is the offer, not the provider
    percentile winsorising is inert at this panel size — at n=6 both p5/p95 and p10/p90
    resolve to (min, max) and clamp nothing.
 7. **Weighted median over offers**: sort by price ascending; the value is the first price
-   at which cumulative weight reaches 50%. A median over ~6 providers has a delta of 1.0
+   at which cumulative weight reaches 50%.{tie_rule} A median over ~6 providers has a delta of 1.0
    to one constituent and 0.0 to every other; a median over many capacity-weighted offers
    is locally smooth and always lands on a price someone actually quoted.
 8. **Publish gate**: fewer than {f.aggregation.min_providers} qualifying providers or
@@ -391,7 +481,7 @@ never jumps the published level:
   composite gaps (`no_linkable_series`).
 - As the observed market migrates across hardware generations (H100 → B200), the basket
   follows mechanically — no methodology change required.
-
+{chain_section}
 ## 4. Series
 
 | Series | Constituents |
@@ -404,9 +494,9 @@ never jumps the published level:
 | `EU-CRI-H100-HS` | hyperscaler catalog segment only |
 | `EU-CRI-H100-PCIE` | H100 PCIe, priced as its own class (no assumed SXM factor) |
 | class series (`EU-CRI-A100`, `EU-CRI-H200`, `EU-CRI-B300`, …) | one per observed class in §1; published once ≥{f.aggregation.min_providers} providers exist (gapped, with audit trail, before that) |
-| `EU-CRI-COMPUTE` | chain-linked composite of class series (§3.2); a level, not a $/hr price |{regional_rows}
+| `EU-CRI-COMPUTE` | chain-linked composite of class series (§3.2); a level, not a $/hr price |{chain_row}{regional_rows}
 
-{basis_section}
+{basis_section}{retired_basis}
 `EU-CRI-H100-CLOUD` was **retired in v0.3.0** and is not published. Its historical
 values remain in `index_history.csv` under the methodology version that produced them.
 
