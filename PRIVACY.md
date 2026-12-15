@@ -30,6 +30,9 @@ via **Resend** (Resend, Inc., a US email-delivery service), straight to the
 administrator's inbox as an email — your address is set as the reply-to. It is not
 written to any database this site controls; once it's an email, it lives in that inbox
 under the administrator's ordinary mail retention, same as any other message received.
+The address you give may also receive one automatic confirmation, in fixed text that
+repeats nothing you typed. Confirmations are limited site-wide to one a minute and ten a
+day, so the form cannot be used to send mail to someone over and over.
 *Basis:* legitimate interest in being reachable and in answering what's sent
 (GDPR Art. 6(1)(f)).
 

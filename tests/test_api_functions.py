@@ -3,7 +3,8 @@
 Each handler is loaded under Node with `fetch` replaced by a recorder, so the tests see
 exactly which outbound calls a request would cause, and nothing leaves the machine. The
 cases are the abuse paths found in the audit of 10 October 2026: an anonymous refresh that
-could choose when the fixing's prices were read, and a contact form with no budget.
+could choose when the fixing's prices were read, and a contact form with no budget. Plus
+one found on 14 December: a burst inside that budget still sent a confirmation per post.
 
 Skipped where Node is not installed. GitHub's ubuntu-24.04 image ships it.
 """
@@ -21,8 +22,10 @@ API = Path(__file__).resolve().parents[1] / "site" / "api"
 NODE = shutil.which("node")
 pytestmark = pytest.mark.skipif(NODE is None, reason="node not installed")
 
-# Runs one request through a handler. `now` pins Date; `upstash` is the INCR results the
-# fake Upstash returns ([hour, day]) or null for "not configured".
+# Runs one request through a handler. `now` pins Date; `upstash` is what the fake Upstash
+# returns, or null for "not configured": [hour, day] are the form budget's INCR results,
+# and the optional [2] (false: a confirmation went out in the last minute) and [3] (the
+# day's confirmation count) answer the confirmation's own budget.
 HARNESS = r"""
 const [handlerPath, reqJson, envJson, now, upstashJson] = process.argv.slice(1);
 const calls = [];
@@ -36,6 +39,14 @@ const upstash = JSON.parse(upstashJson);
 global.fetch = async (url, init) => {
   calls.push({ url: String(url), method: (init && init.method) || "GET" });
   if (String(url).includes("upstash")) {
+    const cmds = JSON.parse(init.body);
+    if (cmds[0][0] === "SET") {
+      return { ok: true, json: async () => [{ result: upstash[2] === false ? null : "OK" }] };
+    }
+    if (String(cmds[0][1]).includes(":acks:")) {
+      const n = upstash[3] === undefined ? 1 : upstash[3];
+      return { ok: true, json: async () => [{ result: n }, { result: 1 }] };
+    }
     return { ok: true, json: async () => [
       { result: upstash[0] }, { result: 1 }, { result: upstash[1] }, { result: 1 }] };
   }
@@ -149,6 +160,27 @@ def test_contact_still_works_without_the_counter() -> None:
     env = {k: v for k, v in CONTACT_ENV.items() if not k.startswith("UPSTASH")}
     out = _contact(FORM, upstash=None, env=env)
     assert out["headers"]["Location"] == "/contact.html#sent"
+
+
+def test_contact_sends_no_confirmation_it_cannot_count() -> None:
+    # The owner's copy goes; the confirmation fails closed, or the form is an open relay.
+    env = {k: v for k, v in CONTACT_ENV.items() if not k.startswith("UPSTASH")}
+    out = _contact(FORM, upstash=None, env=env)
+    assert _resend_sends(out) == 1
+
+
+def test_contact_confirms_at_most_once_a_minute() -> None:
+    # 23 November 2026: five posts in three seconds, all inside the hourly budget, sent the
+    # same stranger five confirmations. The rest of a burst now gets the owner's copy only.
+    out = _contact(FORM, upstash=[5, 5, False])
+    assert out["headers"]["Location"] == "/contact.html#sent"
+    assert _resend_sends(out) == 1
+
+
+def test_contact_confirms_at_most_ten_a_day() -> None:
+    out = _contact(FORM, upstash=[1, 11, True, 11])
+    assert out["headers"]["Location"] == "/contact.html#sent"
+    assert _resend_sends(out) == 1
 
 
 def test_contact_refuses_oversized_or_malformed_fields() -> None:

@@ -57,6 +57,18 @@
 
 const MAX_PER_HOUR = 10;
 const MAX_PER_DAY = 40;
+
+// THE BUDGET ABOVE DOES NOT STOP A BURST. On 23 November 2026 one sender posted five times
+// in three seconds past the honeypot, and each post sent the confirmation below to the
+// address it had typed: five unasked-for emails to one stranger from this domain. Five
+// posts fit inside MAX_PER_HOUR, so the budget would have let every one through. The
+// confirmation therefore has a budget of its own, site-wide like the one above and for
+// the same privacy reason: at most one per ACK_GAP_SECONDS, and MAX_ACKS_PER_DAY a day.
+// Unlike the form budget it fails closed. When the count cannot be taken no confirmation
+// goes out, because an uncounted confirmation is the relay the count exists to close; a
+// real correspondent loses nothing, since the page has already told them it arrived.
+const ACK_GAP_SECONDS = 60;
+const MAX_ACKS_PER_DAY = 10;
 const MAX_NAME = 200;
 const MAX_EMAIL = 254; // RFC 5321 path limit
 const MAX_MESSAGE = 10000;
@@ -85,6 +97,30 @@ async function overBudget() {
     const hour = Number(out && out[0] && out[0].result);
     const day = Number(out && out[2] && out[2].result);
     return hour > MAX_PER_HOUR || day > MAX_PER_DAY;
+  } catch (err) {
+    return false;
+  }
+}
+
+// True when a confirmation may go out now, and takes that slot. Fails closed.
+async function takeAckSlot() {
+  const base = process.env.UPSTASH_REDIS_REST_URL;
+  const token = process.env.UPSTASH_REDIS_REST_TOKEN;
+  if (!base || !token) return false;
+  const dayKey = `tci:contact:acks:${new Date().toISOString().slice(0, 10)}`;
+  try {
+    const { upstashPipeline } = await import("./_upstash.mjs");
+    // The gap first: a burst then takes one slot of the day, not one per post.
+    const gap = await upstashPipeline(base, token, [
+      ["SET", "tci:contact:ack-gap", "1", "NX", "EX", ACK_GAP_SECONDS],
+    ]);
+    if (!gap || !gap[0] || gap[0].result !== "OK") return false;
+    const out = await upstashPipeline(base, token, [
+      ["INCR", dayKey],
+      ["EXPIRE", dayKey, 172800],
+    ]);
+    const sentToday = Number(out && out[0] && out[0].result);
+    return Number.isFinite(sentToday) && sentToday <= MAX_ACKS_PER_DAY;
   } catch (err) {
     return false;
   }
@@ -191,6 +227,8 @@ module.exports = async (req, res) => {
     return;
   }
 
-  await sendAck(apiKey, process.env.CONTACT_ACK_FROM, email);
+  if (process.env.CONTACT_ACK_FROM && (await takeAckSlot())) {
+    await sendAck(apiKey, process.env.CONTACT_ACK_FROM, email);
+  }
   redirect(res, "/contact.html#sent");
 };
