@@ -1,12 +1,12 @@
 {
- "as_of": "2026-12-08",
+ "as_of": "2026-12-15",
  "calibration": [
   {
    "backfilled": false,
    "bias": null,
    "coverage": null,
    "horizon_days": 30,
-   "n_closed": 40,
+   "n_closed": 47,
    "n_nonoverlapping": 2,
    "required": 20,
    "rmse": null
@@ -86,94 +86,94 @@
   {
    "backfilled": false,
    "component": "L",
-   "date": "2026-12-08",
+   "date": "2026-12-15",
    "detail": {
-    "commit_days": 91,
-    "covers_days": 91,
-    "kind": "rate_card",
-    "price_usd": 1.9557,
-    "seller": "seeweb"
+    "commit_days": 30,
+    "covers_days": 30,
+    "kind": "reserved",
+    "price_usd": 4.430288,
+    "seller": "vast.ai:214845"
    },
    "horizon_days": 30,
    "method_version": "1.0.0+4b8640d50d57",
-   "n_inputs": 36,
+   "n_inputs": 24,
    "p10": null,
    "p50": null,
    "p90": null,
    "revision": 1,
-   "value_usd": 5.93229
+   "value_usd": 4.430288
   },
   {
    "backfilled": false,
    "component": "L",
-   "date": "2026-12-08",
+   "date": "2026-12-15",
    "detail": {
     "commit_days": 91,
     "covers_days": 91,
     "kind": "rate_card",
-    "price_usd": 1.9557,
+    "price_usd": 1.93572,
     "seller": "seeweb"
    },
    "horizon_days": 91,
    "method_version": "1.0.0+4b8640d50d57",
-   "n_inputs": 36,
+   "n_inputs": 22,
    "p10": null,
    "p50": null,
    "p90": null,
    "revision": 1,
-   "value_usd": 1.9557
+   "value_usd": 1.93572
   },
   {
    "backfilled": false,
    "component": "L",
-   "date": "2026-12-08",
+   "date": "2026-12-15",
    "detail": {
     "commit_days": 182,
     "covers_days": 182,
     "kind": "rate_card",
-    "price_usd": 1.84705,
+    "price_usd": 1.82818,
     "seller": "seeweb"
    },
    "horizon_days": 182,
    "method_version": "1.0.0+4b8640d50d57",
-   "n_inputs": 35,
+   "n_inputs": 20,
    "p10": null,
    "p50": null,
    "p90": null,
    "revision": 1,
-   "value_usd": 1.84705
+   "value_usd": 1.82818
   },
   {
    "backfilled": false,
    "component": "L",
-   "date": "2026-12-08",
+   "date": "2026-12-15",
    "detail": {
     "commit_days": 365,
     "covers_days": 365,
     "kind": "rate_card",
-    "price_usd": 1.749265,
+    "price_usd": 1.731394,
     "seller": "seeweb"
    },
    "horizon_days": 365,
    "method_version": "1.0.0+4b8640d50d57",
-   "n_inputs": 34,
+   "n_inputs": 19,
    "p10": null,
    "p50": null,
    "p90": null,
    "revision": 1,
-   "value_usd": 1.749265
+   "value_usd": 1.731394
   },
   {
    "backfilled": false,
    "component": "M",
-   "date": "2026-12-08",
+   "date": "2026-12-15",
    "detail": {
     "q_r_units": "variance per day x 1e6, log price",
     "versions": {
      "0.11.1": {
       "days": 30,
-      "level_usd": 4.4039,
-      "prints": 76,
+      "level_usd": 4.408323,
+      "prints": 77,
       "q": 177.827941,
       "r": 562.341325
      }
@@ -181,24 +181,24 @@
    },
    "horizon_days": 30,
    "method_version": "1.0.0+4b8640d50d57",
-   "n_inputs": 76,
-   "p10": 4.147257,
-   "p50": 4.399747,
-   "p90": 4.667609,
+   "n_inputs": 77,
+   "p10": 4.141921,
+   "p50": 4.404166,
+   "p90": 4.683015,
    "revision": 1,
-   "value_usd": 4.404428
+   "value_usd": 4.409222
   },
   {
    "backfilled": false,
    "component": "M",
-   "date": "2026-12-08",
+   "date": "2026-12-15",
    "detail": {
     "q_r_units": "variance per day x 1e6, log price",
     "versions": {
      "0.11.1": {
       "days": 91,
-      "level_usd": 4.4039,
-      "prints": 76,
+      "level_usd": 4.408323,
+      "prints": 77,
       "q": 177.827941,
       "r": 562.341325
      }
@@ -206,24 +206,24 @@
    },
    "horizon_days": 91,
    "method_version": "1.0.0+4b8640d50d57",
-   "n_inputs": 76,
-   "p10": 3.985818,
-   "p50": 4.391829,
-   "p90": 4.839198,
+   "n_inputs": 77,
+   "p10": 3.984188,
+   "p50": 4.39624,
+   "p90": 4.850907,
    "revision": 1,
-   "value_usd": 4.404428
+   "value_usd": 4.409222
   },
   {
    "backfilled": false,
    "component": "M",
-   "date": "2026-12-08",
+   "date": "2026-12-15",
    "detail": {
     "q_r_units": "variance per day x 1e6, log price",
     "versions": {
      "0.11.1": {
       "days": 182,
-      "level_usd": 4.4039,
-      "prints": 76,
+      "level_usd": 4.408323,
+      "prints": 77,
       "q": 177.827941,
       "r": 562.341325
      }
@@ -231,24 +231,24 @@
    },
    "horizon_days": 182,
    "method_version": "1.0.0+4b8640d50d57",
-   "n_inputs": 76,
-   "p10": 3.826337,
-   "p50": 4.380007,
-   "p90": 5.013793,
+   "n_inputs": 77,
+   "p10": 3.826285,
+   "p50": 4.384406,
+   "p90": 5.023938,
    "revision": 1,
-   "value_usd": 4.404428
+   "value_usd": 4.409222
   },
   {
    "backfilled": false,
    "component": "M",
-   "date": "2026-12-08",
+   "date": "2026-12-15",
    "detail": {
     "q_r_units": "variance per day x 1e6, log price",
     "versions": {
      "0.11.1": {
       "days": 365,
-      "level_usd": 4.4039,
-      "prints": 76,
+      "level_usd": 4.408323,
+      "prints": 77,
       "q": 177.827941,
       "r": 562.341325
      }
@@ -256,25 +256,30 @@
    },
    "horizon_days": 365,
    "method_version": "1.0.0+4b8640d50d57",
-   "n_inputs": 76,
-   "p10": 3.602721,
-   "p50": 4.356319,
-   "p90": 5.26755,
+   "n_inputs": 77,
+   "p10": 3.603725,
+   "p50": 4.360694,
+   "p90": 5.276667,
    "revision": 1,
-   "value_usd": 4.404428
+   "value_usd": 4.409222
   },
   {
    "backfilled": false,
    "component": "T",
-   "date": "2026-12-08",
+   "date": "2026-12-15",
    "detail": {
-    "gap": "0 of 3 eligible sellers at 1 month",
-    "sellers": [],
+    "gap": "1 of 3 eligible sellers at 1 month",
+    "sellers": [
+     [
+      "vast.ai:214845",
+      "market_quoted"
+     ]
+    ],
     "tenor_months": 1
    },
    "horizon_days": 30,
    "method_version": "1.0.0+4b8640d50d57",
-   "n_inputs": 0,
+   "n_inputs": 1,
    "p10": null,
    "p50": null,
    "p90": null,
@@ -284,20 +289,24 @@
   {
    "backfilled": false,
    "component": "T",
-   "date": "2026-12-08",
+   "date": "2026-12-15",
    "detail": {
-    "gap": "1 of 3 eligible sellers at 3 months",
+    "gap": "2 of 3 eligible sellers at 3 months",
     "sellers": [
      [
       "seeweb",
       "administered_untested"
+     ],
+     [
+      "vast.ai:214845",
+      "market_quoted"
      ]
     ],
     "tenor_months": 3
    },
    "horizon_days": 91,
    "method_version": "1.0.0+4b8640d50d57",
-   "n_inputs": 1,
+   "n_inputs": 2,
    "p10": null,
    "p50": null,
    "p90": null,
@@ -307,20 +316,24 @@
   {
    "backfilled": false,
    "component": "T",
-   "date": "2026-12-08",
+   "date": "2026-12-15",
    "detail": {
-    "gap": "1 of 3 eligible sellers at 6 months",
+    "gap": "2 of 3 eligible sellers at 6 months",
     "sellers": [
      [
       "seeweb",
       "administered_untested"
+     ],
+     [
+      "vast.ai:214845",
+      "market_quoted"
      ]
     ],
     "tenor_months": 6
    },
    "horizon_days": 182,
    "method_version": "1.0.0+4b8640d50d57",
-   "n_inputs": 1,
+   "n_inputs": 2,
    "p10": null,
    "p50": null,
    "p90": null,
@@ -330,7 +343,7 @@
   {
    "backfilled": false,
    "component": "T",
-   "date": "2026-12-08",
+   "date": "2026-12-15",
    "detail": {
     "gap": "1 of 3 eligible sellers at 12 months",
     "sellers": [
