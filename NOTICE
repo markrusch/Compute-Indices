@@ -90,8 +90,19 @@ the Computable GPU Index, Apache License 2.0:
 
 Vendored from commit 698f2e0 (2026-09-08). Modifications: import paths rewritten to the
 vendored package, the SKU catalogue path pointed at the bundled copy, and lambda.py
-renamed lambda_.py. The recipes send TCI's own User-Agent, never Computable's. The CGI
-name is a trademark of Computable and is not used here.
+renamed lambda_.py. One recipe was also changed by TCI: on 2026-09-12 the two section
+anchors in sources/coreweave.py were changed to match the h2 heading tag rather than
+bare text, after CoreWeave added a schema.org block repeating that text. The recipes
+send TCI's own User-Agent, never Computable's. The CGI name is a trademark of Computable
+and is not used here.
+
+Upstream was checked again on 2026-12-04 at its newest commit, 528b639 (2026-09-24): no
+recipe had changed since the vendored commit. CoreWeave, Hyperstack and Crusoe had by
+then reshaped their pricing pages, so from 2026-12-04 those three pages are read by
+TCI's own parsers (src/tci/collectors/coreweave_pricing.py, hyperstack_pricing.py,
+crusoe_pricing.py), which follow the vendored recipes' contract and reuse their
+transport, observation helpers and Hyperstack's stock-feed parser. The vendored files
+for those three are kept as they were.
 
 -------------------------------------------------------------------------------
 UPSTREAM DATA SOURCES

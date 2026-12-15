@@ -96,10 +96,21 @@ sources:
     access_basis: "Public GraphQL endpoint; secure cloud only."
     discovered: 2026-07-18
     discovered_via: initial-build
-    last_reviewed: 2026-07-18
+    last_reviewed: 2026-12-04
     notes: >-
       Secure pricing is region-flat and deliverable from EU-RO/EU-SE/EU-NL; recorded
-      against EU-RO by convention. Retired without workaround if auth appears.
+      against EU-RO by convention. Retired without workaround if auth appears. RunPod's
+      GraphQL page says "The GraphQL API is deprecated and will be retired in early 2027"
+      (docs.runpod.io/sdks/graphql/configurations, page dated 19 August 2026, read
+      2026-12-04); no day is given. On 2026-12-04 the endpoint still answered without a
+      key. Its replacement, GET https://api.runpod.io/v2/catalog/gpus
+      (?include=AVAILABILITY&product=POD&cloud=SECURE&count=N), carries the same fields
+      (price.secure per GPU-hour, availability HIGH/MEDIUM/LOW/NONE at a GPU count,
+      dataCenters[].availability) but answers 401 "missing bearer token" without an API
+      key of scope catalog:read. No replacement collector exists.
+    recheck: >-
+      The retirement date on RunPod's GraphQL page, monthly until it is set; whether the
+      v2 catalog opens to unauthenticated reads.
 
   - id: gpuhunt
     name: gpuhunt (dstack catalogs)
@@ -128,7 +139,7 @@ sources:
   - id: static_yaml
     name: Manually verified pricing pages
     kind: neocloud
-    status: live
+    status: retired
     tier: list
     collector: static_yaml
     homepage: https://github.com/markrusch/Compute-Indices/tree/main/config/providers
@@ -146,14 +157,16 @@ sources:
       live collector, and datacrunch and nebius had left the panel under v0.5.0. hetzner,
       genesis_cloud and leaseweb never had a price. From v0.7.0 (2026-10-02, notice
       2026-N4) no panel entry reads this source, the collector stops on that date, and
-      the directory can be deleted.
+      the directory can be deleted. Registered retired on 2026-12-05: it had stayed `live`,
+      so `canary` counted its by-design empty run as a broken source on every pull request
+      that touched a collector.
 
   # ---- shadow: an automated collector exists, but no print reads its rows -----------
 
   - id: seeweb_pricing_page
     name: Seeweb GPU pricing page (on-demand + committed rates)
     kind: neocloud
-    status: shadow
+    status: live
     tier: list
     collector: seeweb
     homepage: https://www.seeweb.it/en/products/cloud-server-gpu
@@ -396,7 +409,7 @@ sources:
   - id: ovh_public_cloud
     name: OVHcloud Public Cloud order catalogue
     kind: neocloud
-    status: shadow
+    status: live
     tier: list
     collector: ovh
     homepage: https://www.ovhcloud.com/en/public-cloud/prices/
@@ -417,7 +430,7 @@ sources:
   - id: civo
     name: Civo
     kind: neocloud
-    status: shadow
+    status: live
     tier: list
     collector: civo
     homepage: https://www.civo.com/pricing
@@ -440,29 +453,38 @@ sources:
   - id: coreweave
     name: CoreWeave
     kind: neocloud
-    status: shadow
+    status: live
     tier: list
     collector: coreweave
     homepage: https://www.coreweave.com/pricing
     endpoint: "GET https://www.coreweave.com/pricing"
     auth: none
-    blocks: [US]
+    blocks: [US, CA, EU_EEA]
     gpu_classes: [H100, H200, B200, B300]
     access_basis: "Public pricing page."
     discovered: 2026-09-11
     discovered_via: "Computable GPU Index recipe (vendored)"
-    last_reviewed: 2026-09-27
+    last_reviewed: 2026-12-04
     notes: >-
-      Separate North America and Europe tables. Since 12 September the collector places
-      North America rows in US and Europe rows in NO, a stand-in: "Europe" includes the UK
-      and the page names no site. From v0.10.0 (2026-10-05, notice 2026-N7) the H100 row
-      ($6.16/GPU-hr) is priced in the US and Global series only; the panel entry's
-      `blocks` keeps the NO row out of every EU/EEA series. Becomes `live` on that date.
+      In the panel from v0.10.0 (2026-10-05, notice 2026-N7): H100 in the US and Global
+      series only. Until 30 November the page had separate North America and Europe
+      tables, stored as US and NO (a stand-in; "Europe" included the UK). The page
+      redesigned that evening has one table and names no region, prices up roughly 30%
+      (HGX H100 $64.56 per 8-GPU instance, $8.07/GPU-hr, against $6.155). The vendored
+      recipe cannot read it and upstream has not changed, so TCI's own parser
+      (collectors/coreweave_pricing.py) reads it from 2026-12-04. Rows are placed per
+      CoreWeave's instance availability matrix and zone list (docs.coreweave.com, read
+      2026-12-04): H100 only in the US (ten general-access zones, none in Europe); H200,
+      B200 and the high-memory RTX PRO 6000 also in Spain (EU-SOUTH-03B/04A); GB200 also
+      in Canada. Sessions 1 to 4 December stored no CoreWeave rows.
+    recheck: >-
+      The availability matrix and zone list on docs.coreweave.com, at every review: a zone
+      added or withdrawn changes where the price is deliverable.
 
   - id: voltagepark
     name: Voltage Park
     kind: neocloud
-    status: shadow
+    status: live
     tier: list
     collector: voltagepark
     homepage: https://www.voltagepark.com/
@@ -481,7 +503,7 @@ sources:
   - id: digitalocean
     name: DigitalOcean GPU Droplets
     kind: neocloud
-    status: shadow
+    status: live
     tier: list
     collector: digitalocean
     homepage: https://docs.digitalocean.com/products/droplets/details/pricing/
@@ -523,7 +545,7 @@ sources:
   - id: hyperstack
     name: Hyperstack
     kind: neocloud
-    status: shadow
+    status: live
     tier: list
     collector: hyperstack
     homepage: https://www.hyperstack.cloud/gpu-pricing
@@ -534,8 +556,14 @@ sources:
     access_basis: "Public pricing page and stock feed."
     discovered: 2026-09-11
     discovered_via: "Computable GPU Index recipe (vendored)"
-    last_reviewed: 2026-09-24
+    last_reviewed: 2026-12-04
     notes: >-
+      In the panel from v0.8.0 (2026-10-03, notice 2026-N5). On 2 December the page was
+      restyled (subtitles under each heading, the on-demand table rendered twice, the spot
+      columns renamed) with no price changed; the vendored recipe cannot read it and
+      upstream has not changed, so TCI's own parser (collectors/hyperstack_pricing.py)
+      reads it from 2026-12-04, checking the two renders against each other. Sessions 2
+      to 4 December stored no Hyperstack rows.
       Reservation prices are published as "starting from" floors with no tenor, stored as
       reserved_unspecified and never used where a tenor is needed. From 2026-09-24 the
       flat on-demand price is also recorded in NORWAY-1 (NO), CANADA-1 (CA) and US-1 (US)
@@ -558,10 +586,15 @@ sources:
     access_basis: "Public pricing page."
     discovered: 2026-09-11
     discovered_via: "Computable GPU Index recipe (vendored)"
-    last_reviewed: 2026-09-27
+    last_reviewed: 2026-12-04
     notes: >-
-      Per-GPU rates (HGX H100 $3.90/GPU-hr on 27 September), region not stated on the
-      page. Not admitted to Global in v0.10.0: the page states no node size, and the
+      Per-GPU rates (HGX H100 $3.90/GPU-hr on 27 September, $4.50 on 4 December), region
+      not stated on the page. On 22 October the GPU table was rebuilt as two side-by-side
+      lists (headings, prices) paired only by position, and the "Current spot" column
+      was dropped; TCI's own parser (collectors/crusoe_pricing.py) reads it from
+      2026-12-04 and accepts the pairing only where the price cells' own CMS item ids
+      agree with the headings beside them. Sessions 23 October to 4 December stored no
+      Crusoe rows. Not admitted to Global in v0.10.0: the page states no node size, and the
       collector records the per-GPU rate at one GPU, below the floor. Emailed
       support@crusoecloud.com 2026-09-27 asking whether $3.90/GPU-hr (NVIDIA H100 80GB
       HGX) holds at 8-GPU instance size, which country/data centre it's deliverable from,
@@ -1042,7 +1075,7 @@ sources:
   - id: together_ai
     name: Together AI (GPU Clusters)
     kind: neocloud
-    status: shadow
+    status: live
     tier: list
     collector: together
     homepage: https://www.together.ai/pricing
@@ -1056,10 +1089,14 @@ sources:
       access.
     discovered: 2026-09-12
     discovered_via: "computeindex.io coverage list"
-    last_reviewed: 2026-09-27
+    last_reviewed: 2026-12-04
     notes: >-
       On-demand per-GPU-hour prices in the visible GPU Clusters table (HGX H100 $3.99, H200
-      $5.99, B200 $8.19, B300 $9.99 on 27 September). A hidden duplicate table is ignored.
+      $5.99, B200 $8.19, B300 $9.99 on 27 September; $3.99, $5.99, $9.29, $11.49 on 4
+      December). On 10 November each price cell gained a live capacity badge and the
+      collector failed every session from 11 November to 4 December; it now reads the
+      cell's price paragraph and refuses a cell holding a second figure. The hidden
+      duplicate table is gone.
       No region is named anywhere, which failed gate 3 for every regional block and still
       does. From v0.10.0 (2026-10-05, notice 2026-N7) the H100 row counts in the Global
       series through factors.yaml `unplaced`; becomes `live` on that date. Node size 8,

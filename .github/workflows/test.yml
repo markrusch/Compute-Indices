@@ -18,6 +18,11 @@ jobs:
           python-version: "3.11"
       - name: Install
         run: pip install -e .[dev]
+      # The tests and the reproduce step read data/eucri.db, which is built from
+      # data/record/. Before the cutover this exports the tracked database instead, which
+      # rehearses the cutover on every push.
+      - name: Build the database from the record
+        run: python -m tci.run record sync
       - name: Lint
         run: ruff check src tests
       - name: Types
@@ -31,15 +36,20 @@ jobs:
       # print recomputes from stored observations, and every published digest matches.
       - name: Reproduce the published record
         run: python -m tci.run reproduce --published
-      - name: Database size check
+      # Every batch must still rebuild the database, and a rebuild must equal the one the
+      # tests ran against.
+      - name: Verify the record
+        run: python -m tci.run record verify
+      # GitHub refuses a file at 100 MB; the database reached 97.9 MB before it stopped
+      # being committed. A batch is a session's rows, a few hundred kilobytes.
+      - name: Batch size check
         run: |
-          if [ -f data/eucri.db ]; then
-            size=$(stat -c%s data/eucri.db)
-            echo "data/eucri.db: ${size} bytes"
-            if [ "$size" -gt 52428800 ]; then
-              echo "::warning::eucri.db exceeds 50 MB — revisit storage strategy (plan §10)"
-            fi
+          BIG=$(find data/record -name '*.jsonl.gz' -size +52428800c 2>/dev/null)
+          if [ -n "$BIG" ]; then
+            echo "::error::batch file over 50 MB: ${BIG}"
+            exit 1
           fi
+          du -sh data/record 2>/dev/null || true
 
   # The daily job is unattended shell that holds the only copy of a day's collection
   # until it commits. Both of this repo's data-loss incidents were in that YAML, not in

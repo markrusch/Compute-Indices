@@ -3,8 +3,11 @@
 """Adapters from Computable's vendored collector recipes to TCI observations.
 
 The recipes (tci/vendor/computable/sources/) fetch and parse a provider's public price
-surface and return Computable's observation dicts. This module turns each dict into a
-TCI Observation, and it is where every judgement TCI makes about those rows lives:
+surface and return Computable's observation dicts. Where a provider reshaped its page and
+upstream has not followed, TCI reads the page with its own recipe of the same contract
+(`recipe_module`; CoreWeave, Hyperstack and Crusoe since December 2026), and the rows
+come through here unchanged in shape. This module turns each dict into a TCI
+Observation, and it is where every judgement TCI makes about those rows lives:
 
 - VARIANT. Computable's catalog names a chip family ("H100") and splits out the PCIe and
   NVL form factors. TCI's reference variants need the form factor, so a generic "H100"
@@ -13,11 +16,11 @@ TCI Observation, and it is where every judgement TCI makes about those rows live
   unit would be a different product under the headline's name.
 - COUNTRY. Most of these surfaces publish one price for every region. A country is
   assigned only where the surface itself names one (Latitude's location groups, OVH's
-  subsidiary catalogue) or, for CoreWeave specifically, a continent label mapped to one
-  representative country on Mark's explicit instruction (2026-09-12) -- see
-  `_coreweave_country` for what that approximation does and does not claim. Everything
-  else is stored with country=None, which keeps it out of every regional series until a
-  methodology version says where it is deliverable.
+  subsidiary catalogue), or where the seller's own documentation or stock feed says
+  where a region-flat price can be bought (DigitalOcean's and CoreWeave's availability
+  pages, Hyperstack's stock feed). Everything else is stored with country=None, which
+  keeps it out of every regional series until a methodology version says where it is
+  deliverable.
 - TIER AND TERM. On-demand rows are list prices (tier 'list', term 'on_demand'); spot rows
   are tier 'spot'; committed rows carry their tenor in `term`. A committed price whose
   tenor is a range or a floor ("2 weeks – 1 year", "starting from") is stored as
@@ -127,12 +130,17 @@ class ComputableSource:
     name: str
     module_name: str
     provider: str
+    # A TCI-side recipe with the vendored contract (SOURCE_ID, URL, fetch, collect), used
+    # in place of `tci.vendor.computable.sources.<module_name>` when upstream's recipe no
+    # longer reads the provider's page. Rows from it say `tci/...` in raw_json.recipe.
+    recipe_module: str | None = None
     country_of: Callable[[dict[str, Any]], str | None] = lambda obs: None
     variant_override: Callable[[dict[str, Any], str | None], str | None] | None = None
     gpu_count_of: Callable[[dict[str, Any]], int | None] | None = None
     # For a region-flat price sold in several named regions: one row per region, each
-    # with its country. Returns [(region, country)]; None keeps the single row.
-    regions_of: Callable[[str], list[tuple[str, str]] | None] | None = None
+    # with its country. Takes (variant, the provider's label), returns [(region,
+    # country)]; None keeps the single row.
+    regions_of: Callable[[str, str], list[tuple[str, str]] | None] | None = None
     currencies: tuple[str, ...] = ("USD", "EUR")
     # Bypasses `self.module.collect()` for a source whose recipe deliberately covers
     # less of the page than TCI wants, and TCI's own reading needs the raw body the
@@ -153,9 +161,13 @@ class ComputableSource:
     def module(self) -> ModuleType:
         if self._module is None:
             self._module = importlib.import_module(
-                f"tci.vendor.computable.sources.{self.module_name}"
+                self.recipe_module or f"tci.vendor.computable.sources.{self.module_name}"
             )
         return self._module
+
+    @property
+    def recipe(self) -> str:
+        return f"tci/{self.module_name}" if self.recipe_module else f"computable/{self.module_name}"
 
     def collect(self, session: requests.Session) -> list[Observation]:
         # session unused: the recipe fetches through its own hardened transport. TCI's
@@ -206,9 +218,9 @@ class ComputableSource:
                 "extra": obs.get("extra"),
                 "currency": currency,
                 "price_native_per_gpu_hr": native,
-                "recipe": f"computable/{self.module_name}",
+                "recipe": self.recipe,
             }
-            regional = self.regions_of(variant) if self.regions_of else None
+            regional = self.regions_of(variant, label) if self.regions_of else None
             placements: list[tuple[str | None, str | None]] = (
                 [(r, c) for r, c in regional]
                 if regional
@@ -373,39 +385,72 @@ DIGITALOCEAN_REGIONS: dict[str, list[tuple[str, str]]] = {
 }
 
 
-def _digitalocean_regions(variant: str) -> list[tuple[str, str]] | None:
+def _digitalocean_regions(variant: str, label: str) -> list[tuple[str, str]] | None:
     return DIGITALOCEAN_REGIONS.get(variant)
 
 
-# CoreWeave's pricing page states only two labels, "NORTH AMERICA" and "EUROPE" -- a
-# continent, not a country, on either side. Mapped to a single representative country per
-# side ONLY because Mark, who sets this project's population definitions, decided the
-# approximation is acceptable for TCI's EU-vs-US framing and asked for it directly
-# (2026-09-12): "EU is Europe, so that is safe" for the Europe side, with an explicit
-# instruction to record that the US is not technically North America.
+# Where CoreWeave's one price list can be bought, per page label: {country: zones}.
 #
-# What "EUROPE" actually covers, checked live 2026-09-12 (CoreWeave's own announcements):
-# UK (London, two sites, CoreWeave's EU HQ), Sweden (Stockholm, with Conapto), Norway
-# (Kristiansand), and Spain (announced). The UK is NOT in `eu_eea_countries` -- it left
-# the EU and was never EEA -- so "EUROPE" is not a synonym for "EU/EEA" here: an unknown
-# share of the rows this label covers may be UK capacity that the methodology's EU/EEA
-# population is defined to exclude. Norway is used as the representative code because it
-# is a confirmed CoreWeave location and genuinely is EEA (v0.4.0), not because any given
-# priced row is known to sit there -- it is a block marker, not a location claim, exactly
-# like OVH's subsidiary-catalogue convention below.
+# Until 30 November 2026 the pricing page carried two tables, "REGION: NORTH AMERICA" and
+# "REGION: EUROPE", and on Mark's explicit instruction (2026-09-12) the first was stored
+# as US and the second as NO: a block marker for the EEA side, never a claim that any
+# priced row sat in Norway, and with the caveat that "EUROPE" also covered the UK. Every
+# CoreWeave row stored up to 30 November carries that convention.
 #
-# What "NORTH AMERICA" actually covers: CoreWeave does not state US vs Canada, and "US" is
-# used as the representative code (Mark's instruction) though the label also covers any
-# Canadian capacity CoreWeave has, which this cannot distinguish from US capacity.
+# The redesigned page names no region at all, so there is no label left to map. The
+# placement now comes from CoreWeave's own documentation, the rule DigitalOcean's rows
+# already follow: docs.coreweave.com/platform/instances/availability-matrix ("Last
+# modified on May 1, 2026") lists which instance types each general-access zone offers,
+# and docs.coreweave.com/platform/regions/all-availability-zones ("April 17, 2026") gives
+# each zone's location. Both read 4 December 2026. A label gets one row per country with
+# at least one zone offering it; the zones are named in the region. A label missing
+# here is stored once, unplaced, until someone reads where it is sold.
 #
-# CoreWeave is not on the panel (SOURCES.md: shadow). This mapping lets its rows carry a
-# population-eligible country while they accumulate history; it moves no print, since
-# admission to a class still requires a governed methodology version.
-_COREWEAVE_COUNTRY = {"EUROPE": "NO", "NORTH AMERICA": "US"}
+# What that changes. HGX H100 is offered in ten zones, all in the United States, and in
+# no general-access European zone, so its rows are US only; the old NO row has no
+# counterpart. H200, B200 and the high-memory RTX PRO 6000 are also offered in
+# EU-SOUTH-03B (Barcelona) or EU-SOUTH-04A (Alava), so those rows place in Spain, and
+# GB200 in Ontario. CoreWeave's panel entry is H100 in US and GLOBAL only, so the Spanish
+# rows reach no print. CoreWeave's zones in Sweden, Norway, Denmark and the UK are
+# dedicated-access, and the matrix covers general-access zones only.
+#
+# Re-check at each source review, as for DigitalOcean: a zone added or withdrawn changes
+# where the price is deliverable.
+COREWEAVE_PLACEMENT: dict[str, dict[str, tuple[str, ...]]] = {
+    "NVIDIA HGX H100": {"US": ("RNO2A", "US-CENTRAL-06A", "US-EAST-01A", "US-EAST-02A",
+                               "US-EAST-04A", "US-EAST-06A", "US-WEST-01A", "US-WEST-02B",
+                               "US-WEST-04A", "US-WEST-09B")},
+    "NVIDIA HGX H200": {"ES": ("EU-SOUTH-03B",),
+                        "US": ("US-EAST-01A", "US-EAST-02A", "US-EAST-04A", "US-EAST-08A",
+                               "US-WEST-04A")},
+    "NVIDIA HGX B200": {"ES": ("EU-SOUTH-03B", "EU-SOUTH-04A"),
+                        "US": ("US-CENTRAL-07A", "US-EAST-13A", "US-EAST-15A",
+                               "US-WEST-09B")},
+    "NVIDIA HGX B300": {"US": ("US-CENTRAL-06A", "US-EAST-13A", "US-EAST-18A",
+                               "US-WEST-10A")},
+    "NVIDIA GB200 NVL72": {"CA": ("CA-EAST-01A",),
+                           "US": ("US-EAST-01A", "US-EAST-02A", "US-EAST-08A",
+                                  "US-EAST-13A")},
+    "NVIDIA GB300 NVL72": {"CA": ("CA-EAST-01A",), "US": ("US-CENTRAL-07A", "US-CENTRAL-09A")},
+    "NVIDIA RTX PRO 6000 Blackwell Server Edition (High Memory)": {
+        "ES": ("EU-SOUTH-04A",),
+        "US": ("US-EAST-01A", "US-EAST-04A", "US-EAST-06A", "US-EAST-13A", "US-EAST-14A",
+               "US-WEST-01A", "US-WEST-04A", "US-WEST-09B", "US-WEST-10A")},
+    "NVIDIA RTX PRO 6000 Blackwell Server Edition (Standard Memory)": {
+        "US": ("US-EAST-15A", "US-EAST-18A")},
+    "NVIDIA GH200": {"US": ("RNO2A", "US-EAST-04A")},
+    "NVIDIA L40": {"US": ("RNO2A", "US-EAST-02A", "US-EAST-04A")},
+    "NVIDIA L40S": {"US": ("US-EAST-04A",)},
+    "NVIDIA A100": {"US": ("RNO2A", "US-EAST-04A")},
+}
 
 
-def _coreweave_country(obs: dict[str, Any]) -> str | None:
-    return _COREWEAVE_COUNTRY.get(str(obs.get("region") or ""))
+def _coreweave_regions(variant: str, label: str) -> list[tuple[str, str]] | None:
+    placed = COREWEAVE_PLACEMENT.get(label)
+    if not placed:
+        return None
+    return [(f"{country} ({', '.join(zones)})", country)
+            for country, zones in sorted(placed.items())]
 
 
 # Hyperstack publishes one price list for every region and, separately, a public stock
@@ -513,7 +558,8 @@ def computable_collectors() -> list[ComputableSource]:
                          variant_override=_ovh_variant),
         ComputableSource("civo", "civo", "civo"),
         ComputableSource("coreweave", "coreweave", "coreweave",
-                         country_of=_coreweave_country),
+                         recipe_module="tci.collectors.coreweave_pricing",
+                         regions_of=_coreweave_regions),
         ComputableSource("voltagepark", "voltagepark", "voltagepark",
                          country_of=_voltagepark_country, gpu_count_of=_voltagepark_count),
         ComputableSource("digitalocean", "digitalocean", "digitalocean",
@@ -522,8 +568,10 @@ def computable_collectors() -> list[ComputableSource]:
         ComputableSource("latitude", "latitude", "latitude", country_of=_latitude_country,
                          fetch_override=_fetch_latitude),
         ComputableSource("hyperstack", "hyperstack", "hyperstack",
+                         recipe_module="tci.collectors.hyperstack_pricing",
                          variant_override=_hyperstack_variant,
                          stock_placements=_hyperstack_placements),
-        ComputableSource("crusoe", "crusoe", "crusoe"),
+        ComputableSource("crusoe", "crusoe", "crusoe",
+                         recipe_module="tci.collectors.crusoe_pricing"),
         ComputableSource("lambda_pricing", "lambda_", "lambdalabs"),
     ]

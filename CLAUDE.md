@@ -20,6 +20,10 @@ Windows uses `.venv/Scripts/python.exe`; on Linux and in CI it is plain `python`
 ```bash
 pip install -e .[dev]
 
+python -m tci.run record sync                  # build data/eucri.db from data/record/ first
+python -m tci.run record commit --label L      # the database's new rows as a verified batch
+python -m tci.run record verify                # check the chain, rebuild, compare
+python -m tci.run record build --db PATH       # a fresh database from the record
 python -m tci.run migrate                      # create/upgrade data/eucri.db
 python -m tci.run daily [--date YYYY-MM-DD]    # collect + compute + regenerate site, CSV, charts
 python -m tci.run backfill --from D --to D     # recompute prints from STORED observations only
@@ -36,8 +40,9 @@ python -m tci.run intraday sweep [--force] [--source S]   # read the sources tha
 python -m tci.run intraday path|settle [--date D] [--series S]   # replayed index, window mean
 python -m tci.run intraday build|verify|status # page + data; check the store; source health
 python -m tci.run intraday ingest              # build data/intraday.db from the log (not committed)
+python -m tci.run health [--date D]            # what is wrong in the record today (exit 3 if anything)
 
-pytest                                         # 289 tests
+pytest                                         # about 900 tests
 pytest tests/test_site.py::test_pages_are_self_contained -q    # a single test
 pytest -k "gap or revision" -q
 ruff check src tests
@@ -48,8 +53,8 @@ mypy src/tci                                   # strict only on tci.index and tc
 past date cannot be honestly re-collected.
 
 CI runs ruff, then mypy, then pytest. The daily GitHub Action runs at 11:00 UTC and commits
-`data/eucri.db` and `site/` back to `main`, so **pull before you push** — a force-push here
-destroys real published pricing history.
+a new batch under `data/record/` and `site/` back to `main`, so **pull before you push**, then
+`record sync` — a force-push here destroys real published pricing history.
 
 ## Architecture
 
@@ -112,11 +117,17 @@ words. Never interpolate across a missing print, never carry a value forward, an
 a live surface show an older print as current — that distinction is why `current_print()`
 exists alongside `latest_print()`. This is the one failure mode the project cannot afford.
 
-**`data/eucri.db` must stay under 100 MB.** GitHub refuses a larger file, and a day
-whose push is refused is lost: a collector reports today's price, so the session cannot
-be collected again. The daily job warns at 85 MiB, fails at the limit, and uploads the
-database as a run artifact whenever its commit does not land. Never add a table to the
-record that copies something already committed elsewhere.
+**The record is `data/record/`; `data/eucri.db` is built from it.** GitHub refuses a file
+at 100 MB, and a day whose push is refused is lost: a collector reports today's price, so
+the session cannot be collected again. The database reached 97.9 MB on 4 December 2026,
+so it stopped being committed. Each commit adds one gzip'd JSON-lines batch
+(`data/record/<YYYY>/<seq>-<stamp>.jsonl.gz`, chained by sha256, never rewritten), and
+`record sync`, which every workflow runs first, builds the gitignored database from them
+(`tci/record.py`). `record commit` refuses a deleted row or a changed row in an append-only
+table, and keeps a batch only after a replay of it reproduces the database's digests. The
+daily job fails a batch over 50 MB and uploads the database and the batches as a run
+artifact whenever its commit does not land. Never add a table to the record that copies
+something already committed elsewhere.
 
 **The database is append-only.** Triggers block UPDATE and DELETE on `observations`,
 `daily_index` and `weight_sets`. A correction is a new revision. Every read must take

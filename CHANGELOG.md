@@ -3,6 +3,141 @@
 All methodology-affecting changes require an entry here **before** the lock regenerates
 (see GOVERNANCE.md §1). Format: version, date, what changed, why.
 
+## The record becomes a log — 2026-12-05 — no methodology change
+
+`data/eucri.db` was 97,914,880 bytes on 4 December 2026, against the 104,857,600 GitHub
+accepts for one file, and grew 1.2 to 1.5 MB a session; the pushes would have stopped
+within five sessions, as they did from 27 October, when ten sessions were lost. It is no
+longer committed. The record is `data/record/<YYYY>/<seq>-<stamp>.jsonl.gz`: one gzip'd
+JSON-lines file per commit, each carrying the sha256 of the one before, never rewritten.
+The whole database exports to a 6,156,534-byte bootstrap (195,763 rows), and a session
+adds about 90 KB (89,035 bytes for 2,368 rows in a rehearsal on 5 December). `record sync`
+builds the database in about 5 s, and every workflow runs it first. No stored value moves:
+a database rebuilt from the bootstrap has the same digest over every rowid, value and type
+in all 12 tables, and `reproduce --published` gives the same 1,787 MATCH, 14 RETIRED and
+3,623 of 3,623 digests, line for line.
+
+- **A batch is kept only if it reproduces the database.** `record commit` replays the
+  record, diffs the database against it by rowid, refuses a deleted row or a changed row
+  in a table whose triggers make it append-only, and keeps the new file only after
+  replaying it from disk matches every table's digest. 8.8 s on today's record.
+- **Values the code overwrites are no longer lost.** `fx`, `runs` and `overlay_power` are
+  updated in place; the database held only the last value, the record holds each one in
+  the batch that wrote it.
+- **2 December's push lost a ref-lock race and the loop did not retry it.** The hourly
+  job pushed in the same second, GitHub answered "cannot lock ref", and the loop knew only
+  "fetch first" and "non-fast-forward". Both ref-lock messages now count as races. A retry
+  keeps the session's batch and database across the reset and rebuilds only the published
+  files: rerunning the daily job, as the loop used to, stores a second revision of all 21
+  series (measured: 21 `daily_index`, 124 `constituents` and 119 `intake` rows).
+- The 85/100 MiB gate on the database becomes a 50 MB gate on each batch, and a commit
+  that does not land keeps the database and every batch as the run's artifact.
+- The cutover happens in the first daily run after the merge: it exports the tracked
+  database as the first batch and stops tracking the file. A checkout that pulls that
+  commit loses its local `data/eucri.db`; `python -m tci.run record sync` builds it again.
+
+**Found, not fixed: the 2 December session is recovered and not applied.** 2,631 rows
+from run 46868457537's artifact are in `data/recovered/`; the headline would have printed
+$4.41/GPU-hr from 7 providers. Applying them adds a print for a date the record has none
+for and moves the published 7-day values for 3 and 4 December by $0.0010 and $0.0014
+(4.403333 to 4.404286, 4.400000 to 4.401429; both $4.40/GPU-hr at two decimals). The
+artifact itself expires on 2 March 2027; the file here does not.
+
+## Four collectors read again, and the US series back above its gate — 2026-12-05 — no methodology change
+
+Four collectors had stopped storing rows and nothing said so: a failed collector is
+fail-soft by design, and `sources` reports silence only for sources registered `live`,
+which three of these were not. No stored print changes: 1,801 recompute (1,787 match, 14
+retired) and all 3,623 published digests match.
+
+- **Together AI, since 11 November.** On the evening of 10 November every price cell
+  gained a live capacity badge, so no cell read as a bare price. The collector reads the
+  cell's price paragraph and refuses a cell holding a second figure. HGX H100 is still
+  $3.99/GPU-hr; B200 is $9.29 (was $8.19), B300 $11.49 (was $9.99), preemptible H100
+  $2.00 (was $1.99). 23 sessions stored no Together rows.
+- **CoreWeave, since 1 December.** The page redesigned on 30 November has one table,
+  names no region, and charges more: HGX H100 $64.56 per 8-GPU instance, $8.07/GPU-hr,
+  against $6.155 (+31.1%); spot $2.78. Upstream's recipe (getcomputable/gpu-index at
+  528b639) cannot read it, so TCI parses it under the same source id and row shape
+  (`collectors/coreweave_pricing.py`). Rows are placed by CoreWeave's instance
+  availability documentation, as DigitalOcean's are: H100 is offered in ten US zones and
+  no general-access European one, so H100 rows are US only. Without CoreWeave the US
+  series sat at four providers against a gate of five and gapped on 1, 3 and 4 December.
+  Recomputed on the 4 December rows with today's prices, US H100 prints $4.41 from five
+  providers, CoreWeave flagged for its move; Global stays $4.20 on twelve providers.
+- **Hyperstack, since 2 December.** A restyle, no price change: all 30 page rows equal 1
+  December's. The new parser requires the page's two renders of the on-demand table to
+  agree row for row.
+- **Crusoe, since 23 October.** The GPU table is now two lists paired by position; the
+  parser accepts the pairing only where the price cells' own CMS ids agree with the
+  headings beside them. H100 is $4.50/GPU-hr (was $3.90). Not in the panel.
+- **Every panel source is registered `live`.** Together, CoreWeave, Hyperstack, OVHcloud,
+  DigitalOcean, Voltage Park, Seeweb and Civo had been in the panel since v0.5.0 to
+  v0.10.0 and stayed `shadow`, so the silence check never looked at them.
+- **The static YAML collector leaves the daily and hourly runs.** No panel entry has read
+  it since v0.7.0 (2 October); it ran every day, returned nothing by design, and `canary`
+  counted it as broken on every pull request that touched a collector. It is registered
+  `retired`. Its stored rows are unaffected.
+
+- **A daily health issue.** `tci.run health` lists, for the session, a source that had
+  been storing rows and stopped, a published series that had been printing and gapped, and
+  a missing session. The daily job keeps one GitHub issue titled "Pipeline health" open
+  while that list is not empty, edits it and comments only when the list changes, and
+  closes it when it clears. On 4 December it would have listed CoreWeave, Crusoe,
+  Hyperstack and Together and the US series' gap; on 12 November it would have listed
+  Together, the day after its parser broke and 22 sessions before it was looked at.
+
+**Found, not fixed: RunPod's GraphQL API is deprecated** and "will be retired in early
+2027" (docs.runpod.io, page dated 19 August 2026), no day given. RunPod set the EU
+headline on 36 of the 63 sessions to 4 December and is its only executable fixed-price
+input. The replacement, `GET https://api.runpod.io/v2/catalog/gpus`, carries the same
+fields (secure price, availability by node size, datacentres) but returns 401 without
+an API key scoped `catalog:read`.
+
+## Endpoints, provenance and the Sources panel — 2026-10-10 — no methodology change
+
+Nothing in `index.py`, `normalise.py` or `weights.py` was touched, and no stored print
+moves: all 863 prints still recompute to their published values on Python 3.11 and 3.13.
+
+- **`/api/refresh` let anyone choose when the fixing was read.** It took an anonymous GET
+  or POST and dispatched `daily.yml`. A collector with an `ok` run for the day is skipped
+  at 11:00 (`has_ok_run`), so a dispatch before 11:00 did not add to the fixing; it
+  replaced the fixing's observations with prices read whenever the caller asked. After
+  11:00 every call stored a new revision of all 21 series and committed the database
+  again. It now takes only a POST carrying `Authorization: Bearer <REFRESH_SECRET>`,
+  compared in constant time, refuses every request while that variable is unset, refuses
+  any request before 11:00 UTC, and no longer returns GitHub's error body to the caller.
+  Nothing on the site called it.
+- **`/api/contact` had no budget.** A script posting the three real fields passed the
+  honeypot, and each post cost two Resend sends, one of them to whatever address was
+  typed in. The form now stops sending after 10 messages in an hour or 40 in a day,
+  site-wide, counted in Upstash; it stores nothing about the sender to do so, and it
+  still sends when Upstash is unset or down. Names over 200 characters, messages over
+  10,000 and addresses that do not look like one are refused, and line breaks are taken
+  out of the name before it becomes a subject line.
+- **No run recorded the code that ran it.** `runs.git_sha` has existed since migration
+  0001 and all 791 runs in the record have it null. Collection and index runs now store
+  the commit, marked `-dirty` when `src/` or `config/` had uncommitted changes.
+- **The Sources panel described a source that had stopped and missed eight that had
+  not.** It said "every collector the index reads", listed the hand-kept rate cards as a
+  live source eight days after notice 2026-N4 retired them, and left out Scaleway,
+  Azure Retail, Seeweb, Together, CoreWeave, Civo, DigitalOcean and Voltage Park, all
+  feeding that day's prints. The list now has one entry per collector in the daily run,
+  in run order, and `test_sources_panel.py` fails when the two drift apart.
+- **The live chip read "8 of 5 providers".** The gate is a minimum, not a total: it now
+  reads "8 providers, 5 needed".
+
+**Found, not fixed: three fixings were read before 11:00.** On 16 August (09:04 UTC),
+12 September (08:32, a workflow dispatch) and 17 September (06:27) the day's first
+revision was computed from collector runs that started before 11:00, and the 11:00 job
+recomputed from those rows rather than reading the sources again. The prints are
+reproducible from what was stored, but they are not 11:00 observations.
+
+**Found, not fixed: one smoke test depends on the clock.**
+`test_intraday_builds_from_the_copy_without_touching_the_record` failed once and passed
+on the next two runs with no code change between them; the intraday page reads the
+committed log against the wall clock.
+
 ## 0.11.1 — announced 2026-10-10, effective 2026-10-11 (notice 2026-N9)
 
 No numeric effect. All 863 stored prints recompute to their published values on Python

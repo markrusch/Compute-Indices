@@ -82,8 +82,6 @@ sources:
   civo:           {every_hours: 6, max_age_hours: 13}
   crusoe:         {every_hours: 6, max_age_hours: 13}
   together:       {every_hours: 6, max_age_hours: 13}
-  # A local file: no request at all, so it rides every sweep.
-  static_yaml:    {every_hours: 1, max_age_hours: 3}
 
 # The series reconstructed at every sweep. Each is computed by the same code the daily
 # fixing uses (commands.print_definitions -> normalise -> index.compute_print), under the

@@ -9,9 +9,13 @@ and every one of this repo's data-loss incidents happened inside it:
 - `git pull --rebase` refuses to run with staged changes, so every computed print from
   2026-07-22 onward was silently discarded before it was ever committed;
 - the commit step was skipped whenever an earlier step failed, so four sessions of
-  collection were thrown away with the runner.
+  collection were thrown away with the runner;
+- from 27 October to 6 November 2026 data/eucri.db was over GitHub's 100 MB limit, every
+  push was refused, and the job stayed green;
+- on 2 December 2026 the push failed with "cannot lock ref" in a race with the hourly
+  job, and the retry loop did not recognise it as a race.
 
-Both were fixed in the YAML and neither fix had anything stopping it being undone. These
+Each was fixed in the YAML and no fix had anything stopping it being undone. These
 tests are that. They assert the properties whose absence caused the incidents, not the
 exact wording of the steps, so the file can be rewritten freely as long as it still keeps
 the data.
@@ -73,7 +77,7 @@ def test_the_daily_commit_step_runs_even_when_the_run_failed() -> None:
 
 
 def test_the_daily_run_never_force_pushes() -> None:
-    """`data/eucri.db` is the published record; a force-push here destroys real history."""
+    """`data/record/` is the published record; a force-push here destroys real history."""
     text = (WORKFLOWS / "daily.yml").read_text(encoding="utf-8")
     for bad in ("push --force", "push -f ", "--force-with-lease"):
         assert bad not in text, f"daily.yml force-pushes ({bad!r})"
@@ -208,6 +212,7 @@ def test_the_intraday_job_commits_its_reads_and_nothing_of_the_fixing() -> None:
     add_lines = [ln for ln in commit[0]["run"].splitlines() if "git add" in ln]
     for ln in add_lines:
         assert "eucri.db" not in ln and " site/ " not in f"{ln} ", ln
+        assert "data/record" not in ln, "the hourly job must never write the record"
         assert "data/intraday" in ln
     for bad in ("push --force", "push -f ", "--force-with-lease", "tci.run daily"):
         assert bad not in text, f"intraday.yml must not use {bad!r}"
@@ -272,18 +277,103 @@ def test_no_job_runs_on_a_moving_image() -> None:
 def test_a_daily_push_that_did_not_land_fails_the_job() -> None:
     """27 October to 6 November 2026: data/eucri.db was over GitHub's 100 MB limit, every
     push was refused, and the job was green for eleven days because the retry loop ended
-    on an echo. The step must exit non-zero unless the commit reached main."""
-    commit = next(s for s in _steps(_load("daily.yml"), "daily")
-                  if "git push" in str(s.get("run", "")))
-    run = commit["run"]
+    on an echo. The step must exit non-zero unless the commit reached main, and a batch
+    file too large for GitHub must stop the step before it pushes."""
+    run = _daily_commit()
     assert 'if [ "$PUSHED" != "1" ]; then exit 1; fi' in run
-    assert "LIMIT=104857600" in run, "no size guard before the push"
+    gate = run.index("-size +52428800c")
+    assert "find data/record" in run[:gate + 20], "no per-batch size guard"
+    assert gate < run.index("git push"), "the size guard must come before the push"
 
 
-def test_an_uncommitted_daily_database_is_kept() -> None:
-    """A past day cannot be collected again, so a database that did not reach main is
-    uploaded as the run's artifact instead of dying with the runner."""
+def test_an_uncommitted_daily_session_is_kept() -> None:
+    """A past day cannot be collected again, so a session that did not reach main is
+    uploaded as the run's artifact instead of dying with the runner: the database, and
+    the batch files, including the copies the push-race retry set aside. The 2 December
+    2026 session survives only because of this step."""
     steps = _steps(_load("daily.yml"), "daily")
     keep = [s for s in steps if "upload-artifact" in str(s.get("uses", ""))]
     assert keep and keep[0].get("if") == "failure()"
-    assert keep[0]["with"]["path"] == "data/eucri.db"
+    paths = str(keep[0]["with"]["path"]).split()
+    assert "data/eucri.db" in paths
+    assert "data/record/" in paths
+    assert any("daily-save" in p for p in paths)
+
+
+def _daily_commit() -> str:
+    return str(next(s for s in _steps(_load("daily.yml"), "daily")
+                    if "git push" in str(s.get("run", "")))["run"])
+
+
+@pytest.mark.parametrize("name,job", [("daily.yml", "daily"), ("intraday.yml", "sweep"),
+                                      ("test.yml", "test")])
+def test_every_job_that_reads_the_database_builds_it_first(name: str, job: str) -> None:
+    """data/eucri.db is not in the checkout any more: it is built from data/record/. A job
+    that ran a tci command before `record sync` would run it against an empty database,
+    and the daily job would publish a site computed from nothing."""
+    steps = _steps(_load(name), job)
+    sync = next((i for i, s in enumerate(steps)
+                 if "tci.run record sync" in str(s.get("run", ""))), None)
+    assert sync is not None, f"{name} never builds the database from the record"
+    first = next(i for i, s in enumerate(steps)
+                 if ("tci.run" in str(s.get("run", "")) or "pytest" in str(s.get("run", "")))
+                 and "tci.run record sync" not in str(s.get("run", "")))
+    assert sync < first, f"{name} runs {steps[first].get('name')!r} before the record sync"
+
+
+def test_the_daily_job_commits_the_record_and_never_the_database() -> None:
+    """The database reached 97.9 MB on 4 December 2026, four sessions from GitHub's file
+    limit. It is a cache now: the session goes into data/record/ as a verified batch, the
+    first run stops tracking the database (the cutover), and nothing adds it back."""
+    run = _daily_commit()
+    assert run.index("tci.run record commit") < run.index("git add")
+    assert "git rm --cached --quiet --ignore-unmatch data/eucri.db" in run
+    for path in _all_workflows():
+        for label, script in _run_blocks(path):
+            for line in script.splitlines():
+                if "git add" in line:
+                    assert "eucri.db" not in line, f"{label} commits the database: {line}"
+    add = [ln for ln in run.splitlines() if "git add" in ln]
+    assert add and all("data/record" in ln for ln in add)
+    ignored = (WORKFLOWS.parents[1] / ".gitignore").read_text(encoding="utf-8").splitlines()
+    assert "data/eucri.db" in ignored and "data/.record-cache.json" in ignored
+
+
+def test_a_lost_ref_lock_is_retried_as_a_race() -> None:
+    """2 December 2026: the hourly job pushed in the same second and the daily push failed
+    with "cannot lock ref 'refs/heads/main': is at X but expected Y". The loop only knew
+    "fetch first" and "non-fast-forward", stopped, and the session was never published."""
+    run = _daily_commit()
+    retry = next(ln for ln in run.splitlines() if "grep" in ln and "push.err" in ln)
+    for message in ("fetch first", "non-fast-forward", "cannot lock ref",
+                    "failed to update ref"):
+        assert message in retry, f"a push that fails with {message!r} is not retried"
+
+
+def test_the_push_race_retry_keeps_the_session_and_does_not_recompute_it() -> None:
+    """After a rejected push the loop resets to the new main. The batch it just wrote is
+    restored (and refused unless main's record is a prefix of it), and the database is put
+    back, because at the cutover main still tracks it and the reset would put the
+    morning's copy over the session. Rerunning `tci.run daily` on a database that already
+    holds the session would store a second revision of every print, so only the
+    published files are rebuilt."""
+    run = _daily_commit()
+    reset = run.index("git reset --hard origin/main")
+    before, after = run[:reset], run[reset:]
+    assert "cp -r data/record" in before and "data/eucri.db" in before
+    assert after.index("record restore --from") < after.index("record sync")
+    assert "tci.run daily" not in after
+    assert "_maybe_outputs" in after
+
+
+def test_the_functions_the_retry_calls_by_name_exist() -> None:
+    """The push-race retry rebuilds the published files with a one-line `python -c` that
+    names `commands.export_csv` and `commands._maybe_outputs`. A rename would surface
+    only at 11:00 UTC, on a day that lost a race; here it fails CI instead."""
+    from tci import commands
+
+    run = _daily_commit()
+    called = set(re.findall(r"commands\.(\w+)\(", run))
+    assert called >= {"export_csv", "_maybe_outputs"}
+    for name in called:
+        assert callable(getattr(commands, name, None)), f"commands.{name} no longer exists"

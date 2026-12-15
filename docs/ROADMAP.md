@@ -46,7 +46,8 @@ basis, and buyers negotiating term deals.
   takes effect 15 September, v0.5.0 on 22 September, v0.6.0 on 1 October.
 - **The headline printed $3.49/GPU-hr on 12 September on 6 providers**, after four
   sessions gapping at 4 of 5. The vast.ai per-chip fix is what restored it.
-- The daily GitHub Action runs 11:00 UTC and commits `data/eucri.db` and `site/`.
+- The daily GitHub Action runs 11:00 UTC and commits a batch under `data/record/` and `site/`
+  (until 5 December 2026 it committed `data/eucri.db` itself).
 - Pages: dashboard, basis, term, methodology, data, research, governance, notices,
   reliability.
 

@@ -3,8 +3,8 @@ name: intraday
 # Hourly reads beside the 11:00 fixing. Research only: this job appends to data/intraday/
 # and rewrites site/intraday.html, site/spot.html (whose hourly line is the same replay),
 # site/data/intraday/ and site/data/spot/. It opens data/eucri.db
-# read-only and never commits it, so nothing here can move a print. What is read when is
-# config/intraday.yaml; the conduct for it is in SOURCES.md.
+# read-only and never commits it or data/record/, so nothing here can move a print.
+# What is read when is config/intraday.yaml; the conduct for it is in SOURCES.md.
 #
 # On the hour, so the reads line up with the clock: 05:00, 06:00 and so on. GitHub starts
 # scheduled jobs late, most of all at the top of the hour, so a read's time is always the
@@ -44,6 +44,13 @@ jobs:
           python-version: "3.11"
       - name: Install
         run: pip install -e .
+      # data/eucri.db is built from data/record/ rather than checked out (about 5 s for
+      # the whole record on 4 December 2026, so it is not cached between runs). A build
+      # that fails costs the fixing's reads, not the sweep: the sweep runs without the
+      # database, as it always has when the database could not be opened.
+      - name: Build the database from the record
+        timeout-minutes: 5
+        run: python -m tci.run record sync || echo "::warning::record sync failed; sweeping without the fixing's database"
       # The sweep bounds itself (config/intraday.yaml: per-source timeout and a sweep
       # budget of 15 minutes) and writes what it has. This limit is for the case where
       # that bound itself fails.
@@ -116,6 +123,9 @@ jobs:
               echo "::error::still losing the race after 3 attempts; this hour's reads are not committed"
               exit 1
             else
+              # A reset onto the commit that stopped tracking data/eucri.db deletes it, so
+              # the page is built after making sure the database is there again.
+              python -m tci.run record sync || echo "::warning::record sync failed"
               python -m tci.run intraday build
             fi
           done

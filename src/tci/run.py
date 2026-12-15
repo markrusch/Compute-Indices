@@ -473,6 +473,40 @@ def _cmd_contrib(args: argparse.Namespace) -> int:
     return 2
 
 
+def _cmd_record(args: argparse.Namespace) -> int:
+    """The record as batch files in data/record/, and data/eucri.db built from them.
+
+    sync:    what every workflow runs first; builds or updates the cache, never at the
+             cost of a row only the cache holds (and at the cutover, starts the record).
+    commit:  write what the cache holds beyond the record as a new batch, verified.
+    build:   a new database from the record (`--db PATH`, which must not exist).
+    verify:  check the chain, rebuild from scratch, compare with the cache.
+    init:    export the whole database as the first batch; only into an empty record.
+    restore: put back batch files saved before a reset (the daily push-race step).
+    extract: the rows one database holds beyond another, as an unchained batch file.
+    """
+    from tci import record
+
+    return record.cli(args)
+
+
+def _cmd_health(args: argparse.Namespace) -> int:
+    """The stored record's problems for one session, as markdown on stdout.
+
+    Exit 0 when there is nothing to report and 3 when there is: the daily workflow keeps
+    one GitHub issue open for as long as the second holds (see tci.health for why).
+    """
+    from datetime import UTC, datetime
+
+    from tci import db, health
+
+    utc_date = args.date or datetime.now(UTC).strftime("%Y-%m-%d")
+    conn = db.connect_readonly()
+    problems = health.check(conn, utc_date)
+    print(health.report(problems, utc_date), end="")
+    return 3 if problems else 0
+
+
 def main(argv: list[str] | None = None) -> int:
     logging.basicConfig(
         level=logging.INFO, format="%(asctime)s %(name)s %(levelname)s %(message)s"
@@ -606,12 +640,34 @@ def main(argv: list[str] | None = None) -> int:
     p_con.add_argument("--to", dest="date_to", help="last as_of date (aggregate)")
     p_con.add_argument("--out", help="write the publishable aggregates here (aggregate)")
 
+    p_rec = sub.add_parser(
+        "record", help="the record (data/record/) and the database built from it"
+    )
+    p_rec.add_argument("action", choices=["sync", "commit", "build", "verify", "init",
+                                           "restore", "extract"])
+    p_rec.add_argument("--db", help="the database (default data/eucri.db); extract: the source")
+    p_rec.add_argument("--record", help="the record directory (default data/record)")
+    p_rec.add_argument("--label", help="commit, init: what wrote the batch, e.g. daily")
+    p_rec.add_argument("--from", dest="saved", help="restore: saved batch files to put back")
+    p_rec.add_argument("--base", help="extract: the database the source started from")
+    p_rec.add_argument("--out", help="extract: the file to write")
+    p_rec.add_argument("--note", help="extract: the label written into the header")
+
+    p_health = sub.add_parser(
+        "health", help="what is wrong in the stored record for a session (exit 3 if anything)"
+    )
+    p_health.add_argument("--date", help="YYYY-MM-DD (default: today UTC)")
+
     args = parser.parse_args(argv)
 
+    if args.command == "health":
+        return _cmd_health(args)
     if args.command == "contrib":
         return _cmd_contrib(args)
     if args.command == "intraday":
         return _cmd_intraday(args)
+    if args.command == "record":
+        return _cmd_record(args)
     if args.command == "migrate":
         return _cmd_migrate(args)
     if args.command == "docs":
