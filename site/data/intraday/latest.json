@@ -1,7 +1,7 @@
 {
- "generated_utc": "2026-12-17T16:09:35Z",
+ "generated_utc": "2026-12-17T17:08:08Z",
  "latest": {
-  "at_utc": "2026-12-17T16:09:27Z",
+  "at_utc": "2026-12-17T17:08:01Z",
   "constituents": {
    "EU-CRI-H100": [
     {
@@ -35,7 +35,7 @@
      "weight_pct": 10.0
     },
     {
-     "price_usd": 3.337022,
+     "price_usd": 3.335178,
      "provider": "vast.ai",
      "weight_pct": 20.0
     },
@@ -92,7 +92,7 @@
      "weight_pct": 7.142857
     },
     {
-     "price_usd": 3.337022,
+     "price_usd": 3.335178,
      "provider": "vast.ai",
      "weight_pct": 14.285714
     },
@@ -141,7 +141,7 @@
    ],
    "EU-CRI-H100-SPOT-GLOBAL": [
     {
-     "price_usd": 3.036875,
+     "price_usd": 3.038737,
      "provider": "aws",
      "weight_pct": 16.666667
     },
@@ -201,22 +201,22 @@
   },
   "origin": "intraday",
   "source_age_minutes": {
-   "azure_retail": 298,
-   "civo": 660,
-   "coreweave": 298,
-   "crusoe": 298,
-   "digitalocean": 298,
+   "azure_retail": 356,
+   "civo": 719,
+   "coreweave": 0,
+   "crusoe": 0,
+   "digitalocean": 0,
    "gpuhunt": 0,
    "hyperstack": 0,
-   "lambda_pricing": 298,
-   "latitude": 298,
-   "ovh": 298,
+   "lambda_pricing": 0,
+   "latitude": 0,
+   "ovh": 0,
    "runpod": 0,
-   "scaleway": 302,
-   "seeweb": 298,
-   "together": 298,
+   "scaleway": 0,
+   "seeweb": 0,
+   "together": 0,
    "vast_ai": 0,
-   "voltagepark": 298
+   "voltagepark": 0
   },
   "sources_missing": [],
   "values": {
@@ -1820,79 +1820,79 @@
    "last_ok_utc": "2026-12-17T11:11:04Z"
   },
   "civo": {
-   "consecutive_failures": 1,
+   "consecutive_failures": 2,
    "last_error": "RuntimeError: civo: found 0 'pricing-product nvidia-gpus' sections (need exactly 1) -- page reshaped; refusing to scan (23 lookalike pricing-table tables sit outside the fence)",
    "last_ok_utc": "2026-12-17T05:08:57Z"
   },
   "coreweave": {
    "consecutive_failures": 0,
    "last_error": null,
-   "last_ok_utc": "2026-12-17T11:11:10Z"
+   "last_ok_utc": "2026-12-17T17:07:53Z"
   },
   "crusoe": {
    "consecutive_failures": 0,
    "last_error": null,
-   "last_ok_utc": "2026-12-17T11:11:13Z"
+   "last_ok_utc": "2026-12-17T17:07:54Z"
   },
   "digitalocean": {
    "consecutive_failures": 0,
    "last_error": null,
-   "last_ok_utc": "2026-12-17T11:11:12Z"
+   "last_ok_utc": "2026-12-17T17:07:54Z"
   },
   "gpuhunt": {
    "consecutive_failures": 0,
    "last_error": null,
-   "last_ok_utc": "2026-12-17T16:09:19Z"
+   "last_ok_utc": "2026-12-17T17:07:52Z"
   },
   "hyperstack": {
    "consecutive_failures": 0,
    "last_error": null,
-   "last_ok_utc": "2026-12-17T16:09:18Z"
+   "last_ok_utc": "2026-12-17T17:07:55Z"
   },
   "lambda_pricing": {
    "consecutive_failures": 0,
    "last_error": null,
-   "last_ok_utc": "2026-12-17T11:11:13Z"
+   "last_ok_utc": "2026-12-17T17:07:54Z"
   },
   "latitude": {
    "consecutive_failures": 0,
    "last_error": null,
-   "last_ok_utc": "2026-12-17T11:11:12Z"
+   "last_ok_utc": "2026-12-17T17:07:54Z"
   },
   "ovh": {
    "consecutive_failures": 0,
    "last_error": null,
-   "last_ok_utc": "2026-12-17T11:11:09Z"
+   "last_ok_utc": "2026-12-17T17:08:01Z"
   },
   "runpod": {
    "consecutive_failures": 0,
    "last_error": null,
-   "last_ok_utc": "2026-12-17T16:09:18Z"
+   "last_ok_utc": "2026-12-17T17:07:51Z"
   },
   "scaleway": {
    "consecutive_failures": 0,
    "last_error": null,
-   "last_ok_utc": "2026-12-17T11:06:46Z"
+   "last_ok_utc": "2026-12-17T17:07:53Z"
   },
   "seeweb": {
    "consecutive_failures": 0,
    "last_error": null,
-   "last_ok_utc": "2026-12-17T11:11:04Z"
+   "last_ok_utc": "2026-12-17T17:07:52Z"
   },
   "together": {
    "consecutive_failures": 0,
    "last_error": null,
-   "last_ok_utc": "2026-12-17T11:11:04Z"
+   "last_ok_utc": "2026-12-17T17:07:52Z"
   },
   "vast_ai": {
    "consecutive_failures": 0,
    "last_error": null,
-   "last_ok_utc": "2026-12-17T16:09:27Z"
+   "last_ok_utc": "2026-12-17T17:08:00Z"
   },
   "voltagepark": {
    "consecutive_failures": 0,
    "last_error": null,
-   "last_ok_utc": "2026-12-17T11:11:12Z"
+   "last_ok_utc": "2026-12-17T17:07:54Z"
   }
  },
  "store_problems": {}
