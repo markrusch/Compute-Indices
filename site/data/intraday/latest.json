@@ -1,7 +1,7 @@
 {
- "generated_utc": "2026-12-18T04:09:53Z",
+ "generated_utc": "2026-12-18T05:08:57Z",
  "latest": {
-  "at_utc": "2026-12-18T04:09:47Z",
+  "at_utc": "2026-12-18T05:08:50Z",
   "constituents": {
    "EU-CRI-H100": [
     {
@@ -35,7 +35,7 @@
      "weight_pct": 10.0
     },
     {
-     "price_usd": 3.67037,
+     "price_usd": 3.668519,
      "provider": "vast.ai",
      "weight_pct": 20.0
     },
@@ -87,7 +87,7 @@
      "weight_pct": 7.692308
     },
     {
-     "price_usd": 3.67037,
+     "price_usd": 3.668519,
      "provider": "vast.ai",
      "weight_pct": 15.384615
     },
@@ -151,7 +151,7 @@
      "weight_pct": 20.0
     },
     {
-     "price_usd": 2.219,
+     "price_usd": 2.334,
      "provider": "nebius",
      "weight_pct": 20.0
     },
@@ -183,7 +183,7 @@
      "weight_pct": 14.285714
     },
     {
-     "price_usd": 2.219,
+     "price_usd": 2.334,
      "provider": "nebius",
      "weight_pct": 14.285714
     },
@@ -228,21 +228,21 @@
   },
   "origin": "intraday",
   "source_age_minutes": {
-   "azure_retail": 300,
-   "coreweave": 302,
-   "crusoe": 302,
-   "digitalocean": 302,
+   "azure_retail": 359,
+   "coreweave": 0,
+   "crusoe": 0,
+   "digitalocean": 0,
    "gpuhunt": 0,
    "hyperstack": 0,
-   "lambda_pricing": 302,
-   "latitude": 302,
-   "ovh": 302,
+   "lambda_pricing": 0,
+   "latitude": 0,
+   "ovh": 0,
    "runpod": 0,
-   "scaleway": 302,
-   "seeweb": 302,
-   "together": 302,
+   "scaleway": 0,
+   "seeweb": 0,
+   "together": 0,
    "vast_ai": 0,
-   "voltagepark": 302
+   "voltagepark": 0
   },
   "sources_missing": [
    "civo"
@@ -328,7 +328,7 @@
    },
    "EU-CRI-H200": {
     "flags": "insufficient_sources",
-    "n_sources": 4,
+    "n_sources": 3,
     "value_eur": null,
     "value_usd": null
    }
@@ -1848,79 +1848,79 @@
    "last_ok_utc": "2026-12-17T23:09:36Z"
   },
   "civo": {
-   "consecutive_failures": 2,
+   "consecutive_failures": 3,
    "last_error": "RuntimeError: civo: found 0 'pricing-product nvidia-gpus' sections (need exactly 1) -- page reshaped; refusing to scan (23 lookalike pricing-table tables sit outside the fence)",
    "last_ok_utc": "2026-12-17T05:08:57Z"
   },
   "coreweave": {
    "consecutive_failures": 0,
    "last_error": null,
-   "last_ok_utc": "2026-12-17T23:07:29Z"
+   "last_ok_utc": "2026-12-18T05:08:43Z"
   },
   "crusoe": {
    "consecutive_failures": 0,
    "last_error": null,
-   "last_ok_utc": "2026-12-17T23:07:30Z"
+   "last_ok_utc": "2026-12-18T05:08:44Z"
   },
   "digitalocean": {
    "consecutive_failures": 0,
    "last_error": null,
-   "last_ok_utc": "2026-12-17T23:07:29Z"
+   "last_ok_utc": "2026-12-18T05:08:44Z"
   },
   "gpuhunt": {
    "consecutive_failures": 0,
    "last_error": null,
-   "last_ok_utc": "2026-12-18T04:09:39Z"
+   "last_ok_utc": "2026-12-18T05:08:43Z"
   },
   "hyperstack": {
    "consecutive_failures": 0,
    "last_error": null,
-   "last_ok_utc": "2026-12-18T04:09:39Z"
+   "last_ok_utc": "2026-12-18T05:08:45Z"
   },
   "lambda_pricing": {
    "consecutive_failures": 0,
    "last_error": null,
-   "last_ok_utc": "2026-12-17T23:07:31Z"
+   "last_ok_utc": "2026-12-18T05:08:44Z"
   },
   "latitude": {
    "consecutive_failures": 0,
    "last_error": null,
-   "last_ok_utc": "2026-12-17T23:07:29Z"
+   "last_ok_utc": "2026-12-18T05:08:44Z"
   },
   "ovh": {
    "consecutive_failures": 0,
    "last_error": null,
-   "last_ok_utc": "2026-12-17T23:07:33Z"
+   "last_ok_utc": "2026-12-18T05:08:48Z"
   },
   "runpod": {
    "consecutive_failures": 0,
    "last_error": null,
-   "last_ok_utc": "2026-12-18T04:09:38Z"
+   "last_ok_utc": "2026-12-18T05:08:42Z"
   },
   "scaleway": {
    "consecutive_failures": 0,
    "last_error": null,
-   "last_ok_utc": "2026-12-17T23:07:28Z"
+   "last_ok_utc": "2026-12-18T05:08:43Z"
   },
   "seeweb": {
    "consecutive_failures": 0,
    "last_error": null,
-   "last_ok_utc": "2026-12-17T23:07:28Z"
+   "last_ok_utc": "2026-12-18T05:08:43Z"
   },
   "together": {
    "consecutive_failures": 0,
    "last_error": null,
-   "last_ok_utc": "2026-12-17T23:07:28Z"
+   "last_ok_utc": "2026-12-18T05:08:43Z"
   },
   "vast_ai": {
    "consecutive_failures": 0,
    "last_error": null,
-   "last_ok_utc": "2026-12-18T04:09:47Z"
+   "last_ok_utc": "2026-12-18T05:08:50Z"
   },
   "voltagepark": {
    "consecutive_failures": 0,
    "last_error": null,
-   "last_ok_utc": "2026-12-17T23:07:29Z"
+   "last_ok_utc": "2026-12-18T05:08:44Z"
   }
  },
  "store_problems": {}
