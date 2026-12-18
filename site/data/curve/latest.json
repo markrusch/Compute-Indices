@@ -1,5 +1,5 @@
 {
- "date": "2026-12-17",
+ "date": "2026-12-18",
  "forward_spot": {
   "published": false,
   "reason": "S* = PHI + pi. A forward spot curve needs market-quoted or transacted term prices and a measured term premium, and this table holds neither.",
@@ -15,6 +15,72 @@
   "min_providers": 3
  },
  "pooled": [
+  {
+   "curve": null,
+   "gpu_model": "A100_SXM",
+   "level_series": null,
+   "level_usd": null,
+   "model_class": "A100",
+   "points": [
+    {
+     "max_ratio": null,
+     "median_ratio": null,
+     "min_ratio": null,
+     "n_providers": 1,
+     "providers": [
+      "azure"
+     ],
+     "published": false,
+     "tenor_months": 12
+    },
+    {
+     "max_ratio": null,
+     "median_ratio": null,
+     "min_ratio": null,
+     "n_providers": 1,
+     "providers": [
+      "azure"
+     ],
+     "published": false,
+     "tenor_months": 36
+    }
+   ],
+   "segment": "hyperscaler",
+   "status": "no tenor has 3 panel sellers in this segment"
+  },
+  {
+   "curve": null,
+   "gpu_model": "H100_PCIE",
+   "level_series": null,
+   "level_usd": null,
+   "model_class": "H100P",
+   "points": [
+    {
+     "max_ratio": null,
+     "median_ratio": null,
+     "min_ratio": null,
+     "n_providers": 1,
+     "providers": [
+      "azure"
+     ],
+     "published": false,
+     "tenor_months": 12
+    },
+    {
+     "max_ratio": null,
+     "median_ratio": null,
+     "min_ratio": null,
+     "n_providers": 1,
+     "providers": [
+      "azure"
+     ],
+     "published": false,
+     "tenor_months": 36
+    }
+   ],
+   "segment": "hyperscaler",
+   "status": "no tenor has 3 panel sellers in this segment"
+  },
   {
    "curve": null,
    "gpu_model": "H100_PCIE",
@@ -35,6 +101,50 @@
     }
    ],
    "segment": "neocloud",
+   "status": "no tenor has 3 panel sellers in this segment"
+  },
+  {
+   "curve": null,
+   "gpu_model": "H100_SXM",
+   "level_series": "EU-CRI-H100-HS",
+   "level_usd": null,
+   "model_class": "H100",
+   "points": [
+    {
+     "max_ratio": null,
+     "median_ratio": null,
+     "min_ratio": null,
+     "n_providers": 1,
+     "providers": [
+      "azure"
+     ],
+     "published": false,
+     "tenor_months": 12
+    },
+    {
+     "max_ratio": null,
+     "median_ratio": null,
+     "min_ratio": null,
+     "n_providers": 1,
+     "providers": [
+      "azure"
+     ],
+     "published": false,
+     "tenor_months": 36
+    },
+    {
+     "max_ratio": null,
+     "median_ratio": null,
+     "min_ratio": null,
+     "n_providers": 1,
+     "providers": [
+      "azure"
+     ],
+     "published": false,
+     "tenor_months": 60
+    }
+   ],
+   "segment": "hyperscaler",
    "status": "no tenor has 3 panel sellers in this segment"
   },
   {
@@ -80,15 +190,329 @@
    ],
    "segment": "neocloud",
    "status": "no tenor has 3 panel sellers in this segment"
+  },
+  {
+   "curve": null,
+   "gpu_model": "H200_SXM",
+   "level_series": null,
+   "level_usd": null,
+   "model_class": "H200",
+   "points": [
+    {
+     "max_ratio": null,
+     "median_ratio": null,
+     "min_ratio": null,
+     "n_providers": 1,
+     "providers": [
+      "azure"
+     ],
+     "published": false,
+     "tenor_months": 12
+    },
+    {
+     "max_ratio": null,
+     "median_ratio": null,
+     "min_ratio": null,
+     "n_providers": 1,
+     "providers": [
+      "azure"
+     ],
+     "published": false,
+     "tenor_months": 36
+    }
+   ],
+   "segment": "hyperscaler",
+   "status": "no tenor has 3 panel sellers in this segment"
   }
  ],
  "price_formation": {
+  "azure": "administered_differentiated",
   "latitude": "administered_uniform",
   "ovhcloud": "administered_differentiated",
   "seeweb": "administered_untested",
   "verda": "administered_uniform"
  },
  "sellers": [
+  {
+   "currency": "USD",
+   "dropped": [],
+   "forwards": [
+    {
+     "m1": 0,
+     "m2": 12,
+     "rate": 3.1213,
+     "span_months": 12,
+     "wide_span": true
+    },
+    {
+     "m1": 12,
+     "m2": 36,
+     "rate": 1.0973,
+     "span_months": 24,
+     "wide_span": true
+    }
+   ],
+   "gpu_model": "A100_PCIE",
+   "kind": "committed",
+   "knots": [
+    {
+     "cum_cost": 0.0,
+     "observed": true,
+     "price_formation": "administered_differentiated",
+     "rate": 4.775,
+     "ratio": 1.0,
+     "tenor_months": 0
+    },
+    {
+     "cum_cost": 27343.0,
+     "observed": true,
+     "price_formation": "administered_differentiated",
+     "rate": 3.1213,
+     "ratio": 0.6537,
+     "tenor_months": 12
+    },
+    {
+     "cum_cost": 46567.25,
+     "observed": true,
+     "price_formation": "administered_differentiated",
+     "rate": 1.772,
+     "ratio": 0.3711,
+     "tenor_months": 36
+    }
+   ],
+   "provider": "azure",
+   "region_block": "EU",
+   "segment": "hyperscaler",
+   "spot": 4.775,
+   "violations": []
+  },
+  {
+   "currency": "USD",
+   "dropped": [],
+   "forwards": [
+    {
+     "m1": 0,
+     "m2": 12,
+     "rate": 3.277,
+     "span_months": 12,
+     "wide_span": true
+    },
+    {
+     "m1": 12,
+     "m2": 36,
+     "rate": 1.7409,
+     "span_months": 24,
+     "wide_span": true
+    }
+   ],
+   "gpu_model": "A100_SXM",
+   "kind": "committed",
+   "knots": [
+    {
+     "cum_cost": 0.0,
+     "observed": true,
+     "price_formation": "administered_differentiated",
+     "rate": 5.1203,
+     "ratio": 1.0,
+     "tenor_months": 0
+    },
+    {
+     "cum_cost": 28706.5,
+     "observed": true,
+     "price_formation": "administered_differentiated",
+     "rate": 3.277,
+     "ratio": 0.64,
+     "tenor_months": 12
+    },
+    {
+     "cum_cost": 59207.0,
+     "observed": true,
+     "price_formation": "administered_differentiated",
+     "rate": 2.2529,
+     "ratio": 0.44,
+     "tenor_months": 36
+    }
+   ],
+   "provider": "azure",
+   "region_block": "EU",
+   "segment": "hyperscaler",
+   "spot": 5.1203,
+   "violations": []
+  },
+  {
+   "currency": "USD",
+   "dropped": [],
+   "forwards": [
+    {
+     "m1": 0,
+     "m2": 12,
+     "rate": 6.8055,
+     "span_months": 12,
+     "wide_span": true
+    },
+    {
+     "m1": 12,
+     "m2": 36,
+     "rate": 4.0833,
+     "span_months": 24,
+     "wide_span": true
+    }
+   ],
+   "gpu_model": "H100_PCIE",
+   "kind": "committed",
+   "knots": [
+    {
+     "cum_cost": 0.0,
+     "observed": true,
+     "price_formation": "administered_differentiated",
+     "rate": 9.074,
+     "ratio": 1.0,
+     "tenor_months": 0
+    },
+    {
+     "cum_cost": 59616.0,
+     "observed": true,
+     "price_formation": "administered_differentiated",
+     "rate": 6.8055,
+     "ratio": 0.75,
+     "tenor_months": 12
+    },
+    {
+     "cum_cost": 131155.64,
+     "observed": true,
+     "price_formation": "administered_differentiated",
+     "rate": 4.9907,
+     "ratio": 0.55,
+     "tenor_months": 36
+    }
+   ],
+   "provider": "azure",
+   "region_block": "EU",
+   "segment": "hyperscaler",
+   "spot": 9.074,
+   "violations": []
+  },
+  {
+   "currency": "USD",
+   "dropped": [],
+   "forwards": [
+    {
+     "m1": 0,
+     "m2": 12,
+     "rate": 9.2028,
+     "span_months": 12,
+     "wide_span": true
+    },
+    {
+     "m1": 12,
+     "m2": 36,
+     "rate": 4.8674,
+     "span_months": 24,
+     "wide_span": true
+    },
+    {
+     "m1": 36,
+     "m2": 60,
+     "rate": 4.9105,
+     "span_months": 24,
+     "wide_span": true
+    }
+   ],
+   "gpu_model": "H100_SXM",
+   "kind": "committed",
+   "knots": [
+    {
+     "cum_cost": 0.0,
+     "observed": true,
+     "price_formation": "administered_differentiated",
+     "rate": 14.3793,
+     "ratio": 1.0,
+     "tenor_months": 0
+    },
+    {
+     "cum_cost": 80616.12,
+     "observed": true,
+     "price_formation": "administered_differentiated",
+     "rate": 9.2028,
+     "ratio": 0.64,
+     "tenor_months": 12
+    },
+    {
+     "cum_cost": 165892.88,
+     "observed": true,
+     "price_formation": "administered_differentiated",
+     "rate": 6.3125,
+     "ratio": 0.439,
+     "tenor_months": 36
+    },
+    {
+     "cum_cost": 251925.38,
+     "observed": true,
+     "price_formation": "administered_differentiated",
+     "rate": 5.7517,
+     "ratio": 0.4,
+     "tenor_months": 60
+    }
+   ],
+   "provider": "azure",
+   "region_block": "EU",
+   "segment": "hyperscaler",
+   "spot": 14.3793,
+   "violations": []
+  },
+  {
+   "currency": "USD",
+   "dropped": [],
+   "forwards": [
+    {
+     "m1": 0,
+     "m2": 12,
+     "rate": 7.5597,
+     "span_months": 12,
+     "wide_span": true
+    },
+    {
+     "m1": 12,
+     "m2": 36,
+     "rate": 6.5117,
+     "span_months": 24,
+     "wide_span": true
+    }
+   ],
+   "gpu_model": "H200_SXM",
+   "kind": "committed",
+   "knots": [
+    {
+     "cum_cost": 0.0,
+     "observed": true,
+     "price_formation": "administered_differentiated",
+     "rate": 13.78,
+     "ratio": 1.0,
+     "tenor_months": 0
+    },
+    {
+     "cum_cost": 66223.03,
+     "observed": true,
+     "price_formation": "administered_differentiated",
+     "rate": 7.5597,
+     "ratio": 0.5486,
+     "tenor_months": 12
+    },
+    {
+     "cum_cost": 180308.72,
+     "observed": true,
+     "price_formation": "administered_differentiated",
+     "rate": 6.8611,
+     "ratio": 0.4979,
+     "tenor_months": 36
+    }
+   ],
+   "provider": "azure",
+   "region_block": "EU",
+   "segment": "hyperscaler",
+   "spot": 13.78,
+   "violations": []
+  },
   {
    "currency": "USD",
    "dropped": [],
