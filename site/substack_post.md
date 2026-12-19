@@ -1,8 +1,8 @@
-# EU-CRI weekly — 2026-12-18
+# EU-CRI weekly — 2026-12-19
 
-**EU-CRI-H100: $4.39 / GPU-hour** (€4.10 at ECB 1.0711 on 2026-12-17)
+**EU-CRI-H100: $4.39 / GPU-hour** (€4.10 at ECB 1.0704 on 2026-12-18)
 
-Week-over-week: -0.5% · Month-over-month: -0.5% · Constituents: 8 (3 executable-quote)
+Week-over-week: -0.5% · Month-over-month: -0.5% · Constituents: 8 (2 executable-quote)
 
 7-day mean: $4.39
 
