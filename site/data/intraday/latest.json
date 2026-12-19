@@ -1,7 +1,7 @@
 {
- "generated_utc": "2026-12-19T05:08:47Z",
+ "generated_utc": "2026-12-19T06:12:47Z",
  "latest": {
-  "at_utc": "2026-12-19T05:08:38Z",
+  "at_utc": "2026-12-19T06:12:36Z",
   "constituents": {
    "EU-CRI-H100": [
     {
@@ -228,21 +228,21 @@
   },
   "origin": "intraday",
   "source_age_minutes": {
-   "azure_retail": 1076,
-   "coreweave": 0,
-   "crusoe": 0,
-   "digitalocean": 0,
+   "azure_retail": 1140,
+   "coreweave": 64,
+   "crusoe": 64,
+   "digitalocean": 64,
    "gpuhunt": 0,
    "hyperstack": 0,
-   "lambda_pricing": 0,
-   "latitude": 0,
-   "ovh": 0,
+   "lambda_pricing": 64,
+   "latitude": 64,
+   "ovh": 64,
    "runpod": 0,
-   "scaleway": 0,
-   "seeweb": 361,
-   "together": 0,
+   "scaleway": 64,
+   "seeweb": 425,
+   "together": 64,
    "vast_ai": 0,
-   "voltagepark": 0
+   "voltagepark": 64
   },
   "sources_missing": [
    "civo"
@@ -1850,7 +1850,7 @@
   "civo": {
    "consecutive_failures": 4,
    "last_error": "RuntimeError: civo: found 0 'pricing-product nvidia-gpus' sections (need exactly 1) -- page reshaped; refusing to scan (23 lookalike pricing-table tables sit outside the fence)",
-   "last_ok_utc": "2026-12-17T05:08:57Z"
+   "last_ok_utc": null
   },
   "coreweave": {
    "consecutive_failures": 0,
@@ -1870,12 +1870,12 @@
   "gpuhunt": {
    "consecutive_failures": 0,
    "last_error": null,
-   "last_ok_utc": "2026-12-19T05:08:08Z"
+   "last_ok_utc": "2026-12-19T06:12:28Z"
   },
   "hyperstack": {
    "consecutive_failures": 0,
    "last_error": null,
-   "last_ok_utc": "2026-12-19T05:08:11Z"
+   "last_ok_utc": "2026-12-19T06:12:28Z"
   },
   "lambda_pricing": {
    "consecutive_failures": 0,
@@ -1895,7 +1895,7 @@
   "runpod": {
    "consecutive_failures": 0,
    "last_error": null,
-   "last_ok_utc": "2026-12-19T05:08:08Z"
+   "last_ok_utc": "2026-12-19T06:12:27Z"
   },
   "scaleway": {
    "consecutive_failures": 0,
@@ -1915,7 +1915,7 @@
   "vast_ai": {
    "consecutive_failures": 0,
    "last_error": null,
-   "last_ok_utc": "2026-12-19T05:08:16Z"
+   "last_ok_utc": "2026-12-19T06:12:36Z"
   },
   "voltagepark": {
    "consecutive_failures": 0,
