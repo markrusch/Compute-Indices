@@ -1,7 +1,7 @@
 {
- "generated_utc": "2026-12-24T12:12:42Z",
+ "generated_utc": "2026-12-24T13:08:55Z",
  "latest": {
-  "at_utc": "2026-12-24T12:12:34Z",
+  "at_utc": "2026-12-24T13:08:45Z",
   "constituents": {
    "EU-CRI-H100": [
     {
@@ -35,7 +35,7 @@
      "weight_pct": 10.0
     },
     {
-     "price_usd": 3.948511,
+     "price_usd": 3.528511,
      "provider": "vast.ai",
      "weight_pct": 20.0
     },
@@ -87,7 +87,7 @@
      "weight_pct": 7.692308
     },
     {
-     "price_usd": 3.948511,
+     "price_usd": 3.528511,
      "provider": "vast.ai",
      "weight_pct": 15.384615
     },
@@ -228,21 +228,21 @@
   },
   "origin": "intraday",
   "source_age_minutes": {
-   "azure_retail": 64,
-   "coreweave": 64,
-   "crusoe": 64,
-   "digitalocean": 64,
+   "azure_retail": 120,
+   "coreweave": 120,
+   "crusoe": 120,
+   "digitalocean": 120,
    "gpuhunt": 0,
    "hyperstack": 0,
-   "lambda_pricing": 64,
-   "latitude": 64,
-   "ovh": 64,
+   "lambda_pricing": 120,
+   "latitude": 120,
+   "ovh": 120,
    "runpod": 0,
-   "scaleway": 65,
-   "seeweb": 64,
-   "together": 64,
+   "scaleway": 121,
+   "seeweb": 120,
+   "together": 120,
    "vast_ai": 0,
-   "voltagepark": 64
+   "voltagepark": 120
   },
   "sources_missing": [
    "civo"
@@ -250,7 +250,7 @@
   "values": {
    "EU-CRI-A100": {
     "flags": "insufficient_sources",
-    "n_sources": 4,
+    "n_sources": 3,
     "value_eur": null,
     "value_usd": null
    },
@@ -1870,12 +1870,12 @@
   "gpuhunt": {
    "consecutive_failures": 0,
    "last_error": null,
-   "last_ok_utc": "2026-12-24T12:12:24Z"
+   "last_ok_utc": "2026-12-24T13:08:35Z"
   },
   "hyperstack": {
    "consecutive_failures": 0,
    "last_error": null,
-   "last_ok_utc": "2026-12-24T12:12:24Z"
+   "last_ok_utc": "2026-12-24T13:08:35Z"
   },
   "lambda_pricing": {
    "consecutive_failures": 0,
@@ -1895,7 +1895,7 @@
   "runpod": {
    "consecutive_failures": 0,
    "last_error": null,
-   "last_ok_utc": "2026-12-24T12:12:24Z"
+   "last_ok_utc": "2026-12-24T13:08:34Z"
   },
   "scaleway": {
    "consecutive_failures": 0,
@@ -1915,7 +1915,7 @@
   "vast_ai": {
    "consecutive_failures": 0,
    "last_error": null,
-   "last_ok_utc": "2026-12-24T12:12:34Z"
+   "last_ok_utc": "2026-12-24T13:08:45Z"
   },
   "voltagepark": {
    "consecutive_failures": 0,
