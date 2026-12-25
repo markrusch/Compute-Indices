@@ -1,5 +1,5 @@
 {
- "date": "2026-12-24",
+ "date": "2026-12-25",
  "forward_spot": {
   "published": false,
   "reason": "S* = PHI + pi. A forward spot curve needs market-quoted or transacted term prices and a measured term premium, and this table holds neither.",
@@ -149,50 +149,6 @@
   },
   {
    "curve": null,
-   "gpu_model": "H100_SXM",
-   "level_series": "EU-CRI-H100-NC",
-   "level_usd": 4.41,
-   "model_class": "H100",
-   "points": [
-    {
-     "max_ratio": null,
-     "median_ratio": null,
-     "min_ratio": null,
-     "n_providers": 1,
-     "providers": [
-      "seeweb"
-     ],
-     "published": false,
-     "tenor_months": 3
-    },
-    {
-     "max_ratio": null,
-     "median_ratio": null,
-     "min_ratio": null,
-     "n_providers": 1,
-     "providers": [
-      "seeweb"
-     ],
-     "published": false,
-     "tenor_months": 6
-    },
-    {
-     "max_ratio": null,
-     "median_ratio": null,
-     "min_ratio": null,
-     "n_providers": 1,
-     "providers": [
-      "seeweb"
-     ],
-     "published": false,
-     "tenor_months": 12
-    }
-   ],
-   "segment": "neocloud",
-   "status": "no tenor has 3 panel sellers in this segment"
-  },
-  {
-   "curve": null,
    "gpu_model": "H200_SXM",
    "level_series": null,
    "level_usd": null,
@@ -229,7 +185,6 @@
   "azure": "administered_differentiated",
   "latitude": "administered_uniform",
   "ovhcloud": "administered_differentiated",
-  "seeweb": "administered_untested",
   "verda": "administered_uniform"
  },
  "sellers": [
@@ -1015,109 +970,41 @@
    "violations": []
   },
   {
-   "currency": "EUR",
-   "dropped": [],
-   "forwards": [
-    {
-     "m1": 0,
-     "m2": 3,
-     "rate": 1.8,
-     "span_months": 3,
-     "wide_span": false
-    },
-    {
-     "m1": 3,
-     "m2": 6,
-     "rate": 1.6,
-     "span_months": 3,
-     "wide_span": false
-    },
-    {
-     "m1": 6,
-     "m2": 12,
-     "rate": 1.52,
-     "span_months": 6,
-     "wide_span": false
-    }
-   ],
-   "gpu_model": "H100_SXM",
-   "kind": "committed",
-   "knots": [
-    {
-     "cum_cost": 0.0,
-     "observed": true,
-     "price_formation": "administered_untested",
-     "rate": 1.89,
-     "ratio": 1.0,
-     "tenor_months": 0
-    },
-    {
-     "cum_cost": 3942.0,
-     "observed": true,
-     "price_formation": "administered_untested",
-     "rate": 1.8,
-     "ratio": 0.9524,
-     "tenor_months": 3
-    },
-    {
-     "cum_cost": 7446.0,
-     "observed": true,
-     "price_formation": "administered_untested",
-     "rate": 1.7,
-     "ratio": 0.8995,
-     "tenor_months": 6
-    },
-    {
-     "cum_cost": 14103.6,
-     "observed": true,
-     "price_formation": "administered_untested",
-     "rate": 1.61,
-     "ratio": 0.8519,
-     "tenor_months": 12
-    }
-   ],
-   "provider": "seeweb",
-   "region_block": "EU",
-   "segment": "neocloud",
-   "spot": 1.89,
-   "violations": []
-  },
-  {
    "currency": "USD",
    "dropped": [],
    "forwards": [
     {
      "m1": 0,
      "m2": 1,
-     "rate": 2.1099,
+     "rate": 2.0257,
      "span_months": 1,
      "wide_span": false
     },
     {
      "m1": 1,
      "m2": 3,
-     "rate": 2.0776,
+     "rate": 1.9947,
      "span_months": 2,
      "wide_span": false
     },
     {
      "m1": 3,
      "m2": 6,
-     "rate": 2.0454,
+     "rate": 1.9637,
      "span_months": 3,
      "wide_span": false
     },
     {
      "m1": 6,
      "m2": 12,
-     "rate": 1.8946,
+     "rate": 1.819,
      "span_months": 6,
      "wide_span": false
     },
     {
      "m1": 12,
      "m2": 24,
-     "rate": 1.2487,
+     "rate": 1.1989,
      "span_months": 12,
      "wide_span": true
     }
@@ -1129,47 +1016,47 @@
      "cum_cost": 0.0,
      "observed": true,
      "price_formation": "administered_uniform",
-     "rate": 2.153,
+     "rate": 2.067,
      "ratio": 1.0,
      "tenor_months": 0
     },
     {
-     "cum_cost": 1540.26,
+     "cum_cost": 1478.73,
      "observed": true,
      "price_formation": "administered_uniform",
-     "rate": 2.1099,
+     "rate": 2.0257,
      "ratio": 0.98,
      "tenor_months": 1
     },
     {
-     "cum_cost": 4573.62,
+     "cum_cost": 4390.93,
      "observed": true,
      "price_formation": "administered_uniform",
-     "rate": 2.0884,
+     "rate": 2.005,
      "ratio": 0.97,
      "tenor_months": 3
     },
     {
-     "cum_cost": 9052.93,
+     "cum_cost": 8691.32,
      "observed": true,
      "price_formation": "administered_uniform",
-     "rate": 2.0669,
+     "rate": 1.9843,
      "ratio": 0.96,
      "tenor_months": 6
     },
     {
-     "cum_cost": 17351.46,
+     "cum_cost": 16658.37,
      "observed": true,
      "price_formation": "administered_uniform",
-     "rate": 1.9808,
+     "rate": 1.9016,
      "ratio": 0.92,
      "tenor_months": 12
     },
     {
-     "cum_cost": 28290.42,
+     "cum_cost": 27160.38,
      "observed": true,
      "price_formation": "administered_uniform",
-     "rate": 1.6147,
+     "rate": 1.5503,
      "ratio": 0.75,
      "tenor_months": 24
     }
@@ -1177,7 +1064,7 @@
    "provider": "verda",
    "region_block": "EU",
    "segment": "neocloud",
-   "spot": 2.153,
+   "spot": 2.067,
    "violations": []
   },
   {
@@ -1187,35 +1074,35 @@
     {
      "m1": 0,
      "m2": 1,
-     "rate": 1.5092,
+     "rate": 1.4786,
      "span_months": 1,
      "wide_span": false
     },
     {
      "m1": 1,
      "m2": 3,
-     "rate": 1.4861,
+     "rate": 1.4559,
      "span_months": 2,
      "wide_span": false
     },
     {
      "m1": 3,
      "m2": 6,
-     "rate": 1.463,
+     "rate": 1.4333,
      "span_months": 3,
      "wide_span": false
     },
     {
      "m1": 6,
      "m2": 12,
-     "rate": 1.3552,
+     "rate": 1.3277,
      "span_months": 6,
      "wide_span": false
     },
     {
      "m1": 12,
      "m2": 24,
-     "rate": 0.8932,
+     "rate": 0.8751,
      "span_months": 12,
      "wide_span": true
     }
@@ -1227,47 +1114,47 @@
      "cum_cost": 0.0,
      "observed": true,
      "price_formation": "administered_uniform",
-     "rate": 1.54,
+     "rate": 1.5088,
      "ratio": 1.0,
      "tenor_months": 0
     },
     {
-     "cum_cost": 1101.72,
+     "cum_cost": 1079.36,
      "observed": true,
      "price_formation": "administered_uniform",
-     "rate": 1.5092,
+     "rate": 1.4786,
      "ratio": 0.98,
      "tenor_months": 1
     },
     {
-     "cum_cost": 3271.42,
+     "cum_cost": 3205.04,
      "observed": true,
      "price_formation": "administered_uniform",
-     "rate": 1.4938,
+     "rate": 1.4635,
      "ratio": 0.97,
      "tenor_months": 3
     },
     {
-     "cum_cost": 6475.39,
+     "cum_cost": 6343.99,
      "observed": true,
      "price_formation": "administered_uniform",
-     "rate": 1.4784,
+     "rate": 1.4484,
      "ratio": 0.96,
      "tenor_months": 6
     },
     {
-     "cum_cost": 12411.17,
+     "cum_cost": 12159.32,
      "observed": true,
      "price_formation": "administered_uniform",
-     "rate": 1.4168,
+     "rate": 1.3881,
      "ratio": 0.92,
      "tenor_months": 12
     },
     {
-     "cum_cost": 20235.6,
+     "cum_cost": 19824.98,
      "observed": true,
      "price_formation": "administered_uniform",
-     "rate": 1.155,
+     "rate": 1.1316,
      "ratio": 0.75,
      "tenor_months": 24
     }
@@ -1275,7 +1162,7 @@
    "provider": "verda",
    "region_block": "EU",
    "segment": "neocloud",
-   "spot": 1.54,
+   "spot": 1.5088,
    "violations": []
   },
   {
@@ -1285,35 +1172,35 @@
     {
      "m1": 0,
      "m2": 1,
-     "rate": 9.6015,
+     "rate": 9.2169,
      "span_months": 1,
      "wide_span": false
     },
     {
      "m1": 1,
      "m2": 3,
-     "rate": 9.4546,
+     "rate": 9.0758,
      "span_months": 2,
      "wide_span": false
     },
     {
      "m1": 3,
      "m2": 6,
-     "rate": 9.3076,
+     "rate": 8.9347,
      "span_months": 3,
      "wide_span": false
     },
     {
      "m1": 6,
      "m2": 12,
-     "rate": 8.6218,
+     "rate": 8.2764,
      "span_months": 6,
      "wide_span": false
     },
     {
      "m1": 12,
      "m2": 24,
-     "rate": 5.6825,
+     "rate": 5.4549,
      "span_months": 12,
      "wide_span": true
     }
@@ -1325,47 +1212,47 @@
      "cum_cost": 0.0,
      "observed": true,
      "price_formation": "administered_uniform",
-     "rate": 9.7975,
+     "rate": 9.405,
      "ratio": 1.0,
      "tenor_months": 0
     },
     {
-     "cum_cost": 7009.13,
+     "cum_cost": 6728.34,
      "observed": true,
      "price_formation": "administered_uniform",
-     "rate": 9.6015,
+     "rate": 9.2169,
      "ratio": 0.98,
      "tenor_months": 1
     },
     {
-     "cum_cost": 20812.83,
+     "cum_cost": 19979.04,
      "observed": true,
      "price_formation": "administered_uniform",
-     "rate": 9.5036,
+     "rate": 9.1228,
      "ratio": 0.97,
      "tenor_months": 3
     },
     {
-     "cum_cost": 41196.53,
+     "cum_cost": 39546.14,
      "observed": true,
      "price_formation": "administered_uniform",
-     "rate": 9.4056,
+     "rate": 9.0288,
      "ratio": 0.96,
      "tenor_months": 6
     },
     {
-     "cum_cost": 78960.01,
+     "cum_cost": 75796.78,
      "observed": true,
      "price_formation": "administered_uniform",
-     "rate": 9.0137,
+     "rate": 8.6526,
      "ratio": 0.92,
      "tenor_months": 12
     },
     {
-     "cum_cost": 128739.15,
+     "cum_cost": 123581.7,
      "observed": true,
      "price_formation": "administered_uniform",
-     "rate": 7.3481,
+     "rate": 7.0537,
      "ratio": 0.75,
      "tenor_months": 24
     }
@@ -1373,7 +1260,7 @@
    "provider": "verda",
    "region_block": "EU",
    "segment": "neocloud",
-   "spot": 9.7975,
+   "spot": 9.405,
    "violations": []
   },
   {
