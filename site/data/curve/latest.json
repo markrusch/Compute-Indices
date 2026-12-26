@@ -1,5 +1,5 @@
 {
- "date": "2026-12-25",
+ "date": "2026-12-26",
  "forward_spot": {
   "published": false,
   "reason": "S* = PHI + pi. A forward spot curve needs market-quoted or transacted term prices and a measured term premium, and this table holds neither.",
@@ -149,6 +149,50 @@
   },
   {
    "curve": null,
+   "gpu_model": "H100_SXM",
+   "level_series": "EU-CRI-H100-NC",
+   "level_usd": 4.41,
+   "model_class": "H100",
+   "points": [
+    {
+     "max_ratio": null,
+     "median_ratio": null,
+     "min_ratio": null,
+     "n_providers": 1,
+     "providers": [
+      "seeweb"
+     ],
+     "published": false,
+     "tenor_months": 3
+    },
+    {
+     "max_ratio": null,
+     "median_ratio": null,
+     "min_ratio": null,
+     "n_providers": 1,
+     "providers": [
+      "seeweb"
+     ],
+     "published": false,
+     "tenor_months": 6
+    },
+    {
+     "max_ratio": null,
+     "median_ratio": null,
+     "min_ratio": null,
+     "n_providers": 1,
+     "providers": [
+      "seeweb"
+     ],
+     "published": false,
+     "tenor_months": 12
+    }
+   ],
+   "segment": "neocloud",
+   "status": "no tenor has 3 panel sellers in this segment"
+  },
+  {
+   "curve": null,
    "gpu_model": "H200_SXM",
    "level_series": null,
    "level_usd": null,
@@ -185,6 +229,7 @@
   "azure": "administered_differentiated",
   "latitude": "administered_uniform",
   "ovhcloud": "administered_differentiated",
+  "seeweb": "administered_untested",
   "verda": "administered_uniform"
  },
  "sellers": [
@@ -967,6 +1012,74 @@
    "region_block": "EU",
    "segment": "neocloud",
    "spot": 0.88,
+   "violations": []
+  },
+  {
+   "currency": "EUR",
+   "dropped": [],
+   "forwards": [
+    {
+     "m1": 0,
+     "m2": 3,
+     "rate": 1.8,
+     "span_months": 3,
+     "wide_span": false
+    },
+    {
+     "m1": 3,
+     "m2": 6,
+     "rate": 1.6,
+     "span_months": 3,
+     "wide_span": false
+    },
+    {
+     "m1": 6,
+     "m2": 12,
+     "rate": 1.52,
+     "span_months": 6,
+     "wide_span": false
+    }
+   ],
+   "gpu_model": "H100_SXM",
+   "kind": "committed",
+   "knots": [
+    {
+     "cum_cost": 0.0,
+     "observed": true,
+     "price_formation": "administered_untested",
+     "rate": 1.89,
+     "ratio": 1.0,
+     "tenor_months": 0
+    },
+    {
+     "cum_cost": 3942.0,
+     "observed": true,
+     "price_formation": "administered_untested",
+     "rate": 1.8,
+     "ratio": 0.9524,
+     "tenor_months": 3
+    },
+    {
+     "cum_cost": 7446.0,
+     "observed": true,
+     "price_formation": "administered_untested",
+     "rate": 1.7,
+     "ratio": 0.8995,
+     "tenor_months": 6
+    },
+    {
+     "cum_cost": 14103.6,
+     "observed": true,
+     "price_formation": "administered_untested",
+     "rate": 1.61,
+     "ratio": 0.8519,
+     "tenor_months": 12
+    }
+   ],
+   "provider": "seeweb",
+   "region_block": "EU",
+   "segment": "neocloud",
+   "spot": 1.89,
    "violations": []
   },
   {
