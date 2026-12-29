@@ -1,7 +1,7 @@
 {
- "generated_utc": "2026-12-29T04:19:38Z",
+ "generated_utc": "2026-12-29T05:13:22Z",
  "latest": {
-  "at_utc": "2026-12-29T04:19:30Z",
+  "at_utc": "2026-12-29T05:13:11Z",
   "constituents": {
    "EU-CRI-H100": [
     {
@@ -35,7 +35,7 @@
      "weight_pct": 10.0
     },
     {
-     "price_usd": 3.468511,
+     "price_usd": 3.168511,
      "provider": "vast.ai",
      "weight_pct": 20.0
     },
@@ -87,7 +87,7 @@
      "weight_pct": 7.692308
     },
     {
-     "price_usd": 3.468511,
+     "price_usd": 3.168511,
      "provider": "vast.ai",
      "weight_pct": 15.384615
     },
@@ -163,7 +163,7 @@
    ],
    "EU-CRI-H100-SPOT-GLOBAL": [
     {
-     "price_usd": 2.995862,
+     "price_usd": 2.995413,
      "provider": "aws",
      "weight_pct": 14.285714
     },
@@ -228,21 +228,21 @@
   },
   "origin": "intraday",
   "source_age_minutes": {
-   "azure_retail": 309,
-   "coreweave": 311,
-   "crusoe": 311,
-   "digitalocean": 311,
+   "azure_retail": 362,
+   "coreweave": 0,
+   "crusoe": 0,
+   "digitalocean": 0,
    "gpuhunt": 0,
    "hyperstack": 0,
-   "lambda_pricing": 311,
-   "latitude": 311,
-   "ovh": 311,
+   "lambda_pricing": 0,
+   "latitude": 0,
+   "ovh": 0,
    "runpod": 0,
-   "scaleway": 311,
-   "seeweb": 311,
-   "together": 311,
+   "scaleway": 0,
+   "seeweb": 0,
+   "together": 0,
    "vast_ai": 0,
-   "voltagepark": 311
+   "voltagepark": 0
   },
   "sources_missing": [
    "civo"
@@ -298,7 +298,7 @@
    },
    "EU-CRI-H100-PCIE": {
     "flags": "insufficient_sources",
-    "n_sources": 3,
+    "n_sources": 2,
     "value_eur": null,
     "value_usd": null
    },
@@ -328,7 +328,7 @@
    },
    "EU-CRI-H200": {
     "flags": "insufficient_sources",
-    "n_sources": 3,
+    "n_sources": 4,
     "value_eur": null,
     "value_usd": null
    }
@@ -1855,72 +1855,72 @@
   "coreweave": {
    "consecutive_failures": 0,
    "last_error": null,
-   "last_ok_utc": "2026-12-28T23:07:31Z"
+   "last_ok_utc": "2026-12-29T05:13:02Z"
   },
   "crusoe": {
    "consecutive_failures": 0,
    "last_error": null,
-   "last_ok_utc": "2026-12-28T23:07:33Z"
+   "last_ok_utc": "2026-12-29T05:13:03Z"
   },
   "digitalocean": {
    "consecutive_failures": 0,
    "last_error": null,
-   "last_ok_utc": "2026-12-28T23:07:32Z"
+   "last_ok_utc": "2026-12-29T05:13:02Z"
   },
   "gpuhunt": {
    "consecutive_failures": 0,
    "last_error": null,
-   "last_ok_utc": "2026-12-29T04:19:21Z"
+   "last_ok_utc": "2026-12-29T05:13:01Z"
   },
   "hyperstack": {
    "consecutive_failures": 0,
    "last_error": null,
-   "last_ok_utc": "2026-12-29T04:19:21Z"
+   "last_ok_utc": "2026-12-29T05:13:04Z"
   },
   "lambda_pricing": {
    "consecutive_failures": 0,
    "last_error": null,
-   "last_ok_utc": "2026-12-28T23:07:33Z"
+   "last_ok_utc": "2026-12-29T05:13:03Z"
   },
   "latitude": {
    "consecutive_failures": 0,
    "last_error": null,
-   "last_ok_utc": "2026-12-28T23:07:32Z"
+   "last_ok_utc": "2026-12-29T05:13:03Z"
   },
   "ovh": {
    "consecutive_failures": 0,
    "last_error": null,
-   "last_ok_utc": "2026-12-28T23:07:36Z"
+   "last_ok_utc": "2026-12-29T05:13:07Z"
   },
   "runpod": {
    "consecutive_failures": 0,
    "last_error": null,
-   "last_ok_utc": "2026-12-29T04:19:21Z"
+   "last_ok_utc": "2026-12-29T05:13:01Z"
   },
   "scaleway": {
    "consecutive_failures": 0,
    "last_error": null,
-   "last_ok_utc": "2026-12-28T23:07:31Z"
+   "last_ok_utc": "2026-12-29T05:13:02Z"
   },
   "seeweb": {
    "consecutive_failures": 0,
    "last_error": null,
-   "last_ok_utc": "2026-12-28T23:07:31Z"
+   "last_ok_utc": "2026-12-29T05:13:02Z"
   },
   "together": {
    "consecutive_failures": 0,
    "last_error": null,
-   "last_ok_utc": "2026-12-28T23:07:31Z"
+   "last_ok_utc": "2026-12-29T05:13:01Z"
   },
   "vast_ai": {
    "consecutive_failures": 0,
    "last_error": null,
-   "last_ok_utc": "2026-12-29T04:19:30Z"
+   "last_ok_utc": "2026-12-29T05:13:11Z"
   },
   "voltagepark": {
    "consecutive_failures": 0,
    "last_error": null,
-   "last_ok_utc": "2026-12-28T23:07:32Z"
+   "last_ok_utc": "2026-12-29T05:13:03Z"
   }
  },
  "store_problems": {}
