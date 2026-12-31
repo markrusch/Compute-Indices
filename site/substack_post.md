@@ -1,19 +1,19 @@
-# EU-CRI weekly — 2026-12-30
+# EU-CRI weekly — 2026-12-31
 
-**EU-CRI-H100: $4.41 / GPU-hour** (€4.14 at ECB 1.0662 on 2026-12-29)
+**EU-CRI-H100: $4.41 / GPU-hour** (€4.16 at ECB 1.0597 on 2026-12-30)
 
-Week-over-week: +0.0% · Month-over-month: +0.0% · Constituents: 7 (1 executable-quote)
+Week-over-week: +0.5% · Month-over-month: +0.0% · Constituents: 7 (1 executable-quote)
 
 7-day mean: $4.41
 
 <!-- EDITORIAL: lead commentary -->
 
-Dispersion: cheapest constituent $2.02, dearest $5.67 — a 2.8x spread for the same reference unit.
+Dispersion: cheapest constituent $2.00, dearest $5.67 — a 2.8x spread for the same reference unit.
 
 | provider | tier | $/GPU-hr | weight |
 |---|---|---|---|
-| seeweb | list | $2.02 | 12 |
-| scaleway | list | $3.38 | 12 |
+| seeweb | list | $2.00 | 12 |
+| scaleway | list | $3.36 | 12 |
 | runpod | executable | $4.39 | 25 |
 | digitalocean | list | $4.41 | 12 |
 | nebius | list | $4.50 | 12 |
