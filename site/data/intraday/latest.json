@@ -1,7 +1,7 @@
 {
- "generated_utc": "2027-01-01T21:11:42Z",
+ "generated_utc": "2027-01-02T02:34:00Z",
  "latest": {
-  "at_utc": "2027-01-01T21:11:33Z",
+  "at_utc": "2027-01-02T02:33:47Z",
   "constituents": {
    "EU-CRI-H100": [
     {
@@ -35,7 +35,7 @@
      "weight_pct": 10.0
     },
     {
-     "price_usd": 3.929022,
+     "price_usd": 3.883689,
      "provider": "vast.ai",
      "weight_pct": 20.0
     },
@@ -87,7 +87,7 @@
      "weight_pct": 7.692308
     },
     {
-     "price_usd": 3.929022,
+     "price_usd": 3.883689,
      "provider": "vast.ai",
      "weight_pct": 15.384615
     },
@@ -136,7 +136,7 @@
    ],
    "EU-CRI-H100-SPOT": [
     {
-     "price_usd": 3.19905,
+     "price_usd": 3.204438,
      "provider": "aws",
      "weight_pct": 20.0
     },
@@ -163,7 +163,7 @@
    ],
    "EU-CRI-H100-SPOT-GLOBAL": [
     {
-     "price_usd": 3.025113,
+     "price_usd": 3.044487,
      "provider": "aws",
      "weight_pct": 14.285714
     },
@@ -228,21 +228,21 @@
   },
   "origin": "intraday",
   "source_age_minutes": {
-   "azure_retail": 604,
-   "coreweave": 0,
-   "crusoe": 0,
-   "digitalocean": 0,
-   "gpuhunt": 0,
-   "hyperstack": 0,
-   "lambda_pricing": 0,
-   "latitude": 0,
-   "ovh": 0,
-   "runpod": 0,
-   "scaleway": 0,
-   "seeweb": 0,
-   "together": 0,
-   "vast_ai": 0,
-   "voltagepark": 0
+   "azure_retail": 926,
+   "coreweave": 322,
+   "crusoe": 322,
+   "digitalocean": 322,
+   "gpuhunt": 4,
+   "hyperstack": 4,
+   "lambda_pricing": 322,
+   "latitude": 322,
+   "ovh": 322,
+   "runpod": 5,
+   "scaleway": 322,
+   "seeweb": 322,
+   "together": 322,
+   "vast_ai": 4,
+   "voltagepark": 322
   },
   "sources_missing": [
    "civo"
@@ -298,7 +298,7 @@
    },
    "EU-CRI-H100-PCIE": {
     "flags": "insufficient_sources",
-    "n_sources": 3,
+    "n_sources": 2,
     "value_eur": null,
     "value_usd": null
    },
@@ -344,6 +344,13 @@
  "settlements": {
   "EU-CRI-A100": [
    {
+    "date": "2027-01-02",
+    "fixing_usd": null,
+    "n_points": 0,
+    "reason": "0 published value(s) in the window, 2 required",
+    "value_usd": null
+   },
+   {
     "date": "2027-01-01",
     "fixing_usd": null,
     "n_points": 0,
@@ -436,13 +443,6 @@
    },
    {
     "date": "2026-12-19",
-    "fixing_usd": null,
-    "n_points": 0,
-    "reason": "0 published value(s) in the window, 2 required",
-    "value_usd": null
-   },
-   {
-    "date": "2026-12-18",
     "fixing_usd": null,
     "n_points": 0,
     "reason": "0 published value(s) in the window, 2 required",
@@ -451,6 +451,13 @@
   ],
   "EU-CRI-B200": [
    {
+    "date": "2027-01-02",
+    "fixing_usd": null,
+    "n_points": 0,
+    "reason": "0 published value(s) in the window, 2 required",
+    "value_usd": null
+   },
+   {
     "date": "2027-01-01",
     "fixing_usd": null,
     "n_points": 0,
@@ -543,13 +550,6 @@
    },
    {
     "date": "2026-12-19",
-    "fixing_usd": null,
-    "n_points": 0,
-    "reason": "0 published value(s) in the window, 2 required",
-    "value_usd": null
-   },
-   {
-    "date": "2026-12-18",
     "fixing_usd": null,
     "n_points": 0,
     "reason": "0 published value(s) in the window, 2 required",
@@ -558,6 +558,13 @@
   ],
   "EU-CRI-B300": [
    {
+    "date": "2027-01-02",
+    "fixing_usd": null,
+    "n_points": 0,
+    "reason": "0 published value(s) in the window, 2 required",
+    "value_usd": null
+   },
+   {
     "date": "2027-01-01",
     "fixing_usd": null,
     "n_points": 0,
@@ -650,13 +657,6 @@
    },
    {
     "date": "2026-12-19",
-    "fixing_usd": null,
-    "n_points": 0,
-    "reason": "0 published value(s) in the window, 2 required",
-    "value_usd": null
-   },
-   {
-    "date": "2026-12-18",
     "fixing_usd": null,
     "n_points": 0,
     "reason": "0 published value(s) in the window, 2 required",
@@ -665,6 +665,13 @@
   ],
   "EU-CRI-H100": [
    {
+    "date": "2027-01-02",
+    "fixing_usd": null,
+    "n_points": 0,
+    "reason": "0 published value(s) in the window, 2 required",
+    "value_usd": null
+   },
+   {
     "date": "2027-01-01",
     "fixing_usd": 4.39,
     "n_points": 0,
@@ -761,17 +768,17 @@
     "n_points": 3,
     "reason": null,
     "value_usd": 4.396667
-   },
-   {
-    "date": "2026-12-18",
-    "fixing_usd": 4.39,
-    "n_points": 3,
-    "reason": null,
-    "value_usd": 4.39
    }
   ],
   "EU-CRI-H100-GLOBAL": [
    {
+    "date": "2027-01-02",
+    "fixing_usd": null,
+    "n_points": 0,
+    "reason": "0 published value(s) in the window, 2 required",
+    "value_usd": null
+   },
+   {
     "date": "2027-01-01",
     "fixing_usd": 4.39,
     "n_points": 0,
@@ -864,13 +871,6 @@
    },
    {
     "date": "2026-12-19",
-    "fixing_usd": 4.39,
-    "n_points": 3,
-    "reason": null,
-    "value_usd": 4.39
-   },
-   {
-    "date": "2026-12-18",
     "fixing_usd": 4.39,
     "n_points": 3,
     "reason": null,
@@ -879,6 +879,13 @@
   ],
   "EU-CRI-H100-HS": [
    {
+    "date": "2027-01-02",
+    "fixing_usd": null,
+    "n_points": 0,
+    "reason": "0 published value(s) in the window, 2 required",
+    "value_usd": null
+   },
+   {
     "date": "2027-01-01",
     "fixing_usd": null,
     "n_points": 0,
@@ -971,13 +978,6 @@
    },
    {
     "date": "2026-12-19",
-    "fixing_usd": null,
-    "n_points": 0,
-    "reason": "0 published value(s) in the window, 2 required",
-    "value_usd": null
-   },
-   {
-    "date": "2026-12-18",
     "fixing_usd": null,
     "n_points": 0,
     "reason": "0 published value(s) in the window, 2 required",
@@ -986,6 +986,13 @@
   ],
   "EU-CRI-H100-MKT": [
    {
+    "date": "2027-01-02",
+    "fixing_usd": null,
+    "n_points": 0,
+    "reason": "0 published value(s) in the window, 2 required",
+    "value_usd": null
+   },
+   {
     "date": "2027-01-01",
     "fixing_usd": null,
     "n_points": 0,
@@ -1082,16 +1089,16 @@
     "n_points": 0,
     "reason": "0 published value(s) in the window, 2 required",
     "value_usd": null
-   },
+   }
+  ],
+  "EU-CRI-H100-NC": [
    {
-    "date": "2026-12-18",
+    "date": "2027-01-02",
     "fixing_usd": null,
     "n_points": 0,
     "reason": "0 published value(s) in the window, 2 required",
     "value_usd": null
-   }
-  ],
-  "EU-CRI-H100-NC": [
+   },
    {
     "date": "2027-01-01",
     "fixing_usd": 4.41,
@@ -1189,16 +1196,16 @@
     "n_points": 3,
     "reason": null,
     "value_usd": 4.41
-   },
-   {
-    "date": "2026-12-18",
-    "fixing_usd": 4.41,
-    "n_points": 3,
-    "reason": null,
-    "value_usd": 4.41
    }
   ],
   "EU-CRI-H100-PCIE": [
+   {
+    "date": "2027-01-02",
+    "fixing_usd": null,
+    "n_points": 0,
+    "reason": "0 published value(s) in the window, 2 required",
+    "value_usd": null
+   },
    {
     "date": "2027-01-01",
     "fixing_usd": null,
@@ -1296,16 +1303,16 @@
     "n_points": 0,
     "reason": "0 published value(s) in the window, 2 required",
     "value_usd": null
-   },
+   }
+  ],
+  "EU-CRI-H100-SPOT": [
    {
-    "date": "2026-12-18",
+    "date": "2027-01-02",
     "fixing_usd": null,
     "n_points": 0,
     "reason": "0 published value(s) in the window, 2 required",
     "value_usd": null
-   }
-  ],
-  "EU-CRI-H100-SPOT": [
+   },
    {
     "date": "2027-01-01",
     "fixing_usd": 2.657285,
@@ -1403,16 +1410,16 @@
     "n_points": 3,
     "reason": null,
     "value_usd": 2.81
-   },
-   {
-    "date": "2026-12-18",
-    "fixing_usd": 2.81,
-    "n_points": 3,
-    "reason": null,
-    "value_usd": 2.81
    }
   ],
   "EU-CRI-H100-SPOT-GLOBAL": [
+   {
+    "date": "2027-01-02",
+    "fixing_usd": null,
+    "n_points": 0,
+    "reason": "0 published value(s) in the window, 2 required",
+    "value_usd": null
+   },
    {
     "date": "2027-01-01",
     "fixing_usd": 2.657285,
@@ -1510,16 +1517,16 @@
     "n_points": 3,
     "reason": null,
     "value_usd": 2.78
-   },
-   {
-    "date": "2026-12-18",
-    "fixing_usd": 2.78,
-    "n_points": 3,
-    "reason": null,
-    "value_usd": 2.78
    }
   ],
   "EU-CRI-H100-SPOT-US": [
+   {
+    "date": "2027-01-02",
+    "fixing_usd": null,
+    "n_points": 0,
+    "reason": "0 published value(s) in the window, 2 required",
+    "value_usd": null
+   },
    {
     "date": "2027-01-01",
     "fixing_usd": null,
@@ -1613,13 +1620,6 @@
    },
    {
     "date": "2026-12-19",
-    "fixing_usd": null,
-    "n_points": 0,
-    "reason": "0 published value(s) in the window, 2 required",
-    "value_usd": null
-   },
-   {
-    "date": "2026-12-18",
     "fixing_usd": null,
     "n_points": 0,
     "reason": "0 published value(s) in the window, 2 required",
@@ -1628,6 +1628,13 @@
   ],
   "EU-CRI-H100-US": [
    {
+    "date": "2027-01-02",
+    "fixing_usd": null,
+    "n_points": 0,
+    "reason": "0 published value(s) in the window, 2 required",
+    "value_usd": null
+   },
+   {
     "date": "2027-01-01",
     "fixing_usd": 4.41,
     "n_points": 0,
@@ -1720,13 +1727,6 @@
    },
    {
     "date": "2026-12-19",
-    "fixing_usd": 4.41,
-    "n_points": 3,
-    "reason": null,
-    "value_usd": 4.41
-   },
-   {
-    "date": "2026-12-18",
     "fixing_usd": 4.41,
     "n_points": 3,
     "reason": null,
@@ -1735,6 +1735,13 @@
   ],
   "EU-CRI-H200": [
    {
+    "date": "2027-01-02",
+    "fixing_usd": null,
+    "n_points": 0,
+    "reason": "0 published value(s) in the window, 2 required",
+    "value_usd": null
+   },
+   {
     "date": "2027-01-01",
     "fixing_usd": null,
     "n_points": 0,
@@ -1827,13 +1834,6 @@
    },
    {
     "date": "2026-12-19",
-    "fixing_usd": null,
-    "n_points": 0,
-    "reason": "0 published value(s) in the window, 2 required",
-    "value_usd": null
-   },
-   {
-    "date": "2026-12-18",
     "fixing_usd": null,
     "n_points": 0,
     "reason": "0 published value(s) in the window, 2 required",
@@ -1843,12 +1843,12 @@
  },
  "sources": {
   "azure_retail": {
-   "consecutive_failures": 0,
-   "last_error": null,
+   "consecutive_failures": 1,
+   "last_error": "timed out after 300s",
    "last_ok_utc": "2027-01-01T11:07:22Z"
   },
   "civo": {
-   "consecutive_failures": 2,
+   "consecutive_failures": 3,
    "last_error": "RuntimeError: civo: found 0 'pricing-product nvidia-gpus' sections (need exactly 1) -- page reshaped; refusing to scan (23 lookalike pricing-table tables sit outside the fence)",
    "last_ok_utc": null
   },
@@ -1870,12 +1870,12 @@
   "gpuhunt": {
    "consecutive_failures": 0,
    "last_error": null,
-   "last_ok_utc": "2027-01-01T21:11:25Z"
+   "last_ok_utc": "2027-01-02T02:28:48Z"
   },
   "hyperstack": {
    "consecutive_failures": 0,
    "last_error": null,
-   "last_ok_utc": "2027-01-01T21:11:28Z"
+   "last_ok_utc": "2027-01-02T02:28:49Z"
   },
   "lambda_pricing": {
    "consecutive_failures": 0,
@@ -1895,7 +1895,7 @@
   "runpod": {
    "consecutive_failures": 0,
    "last_error": null,
-   "last_ok_utc": "2027-01-01T21:11:24Z"
+   "last_ok_utc": "2027-01-02T02:28:47Z"
   },
   "scaleway": {
    "consecutive_failures": 0,
@@ -1915,7 +1915,7 @@
   "vast_ai": {
    "consecutive_failures": 0,
    "last_error": null,
-   "last_ok_utc": "2027-01-01T21:11:33Z"
+   "last_ok_utc": "2027-01-02T02:28:56Z"
   },
   "voltagepark": {
    "consecutive_failures": 0,
